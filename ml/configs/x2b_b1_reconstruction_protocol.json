@@ -1,0 +1,351 @@
+{
+  "protocol_schema_version": "x2b-b1-reconstruction-protocol-1.0.0",
+  "status": "frozen_before_private_database_row_access",
+  "frozen_at": "2026-08-12T00:00:00Z",
+  "reconstruction_identity": "A deterministic reconstruction of the frozen X2B B1 training protocol.",
+  "original_x2b_identity": {
+    "commit": "c6e07db53c2345f026b2b6b13a921a8795f5d956",
+    "experiment_id": "v2-sprint-3b-url-x2b-source-diverse-1",
+    "protocol_sha256": "a54bbbb348f86c945571e0daa6b37908b4ac9aea659c1e062ef3993d14413069",
+    "stage_2_sha256": "b5f0fca90b0e7305e204fabd5f55daa295297bcd8f29fef3de75ba4371265cb5",
+    "original_model_binary_retained": false,
+    "byte_identity_with_original_claim_permitted": false
+  },
+  "environment": {
+    "original_x2b": {
+      "exact_python_build": null,
+      "exact_python_build_recoverable": false,
+      "repository_environment_python_version": "3.12.13",
+      "repository_environment_platform": "Windows 11",
+      "limitation": "The committed X2B reports contain no run-specific full interpreter build string. Repository evidence at the X2B commit records Python 3.12.13, but this is not sufficient to claim the exact original build."
+    },
+    "reconstruction": {
+      "python_implementation": "CPython",
+      "python_full_build": "3.12.13 (main, Aug  7 2026, 02:26:41) [MSC v.1944 64 bit (AMD64)]",
+      "python_executable_sha256": "d8e3f0adf246db00358c0c4ed349cf714898178f9558fb0e944f79f5c07f8eaa",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "thread_count": 1,
+      "dependencies": {
+        "joblib": "1.5.3",
+        "narwhals": "2.24.0",
+        "numpy": "2.5.1",
+        "pyarrow": "25.0.0",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.18.0",
+        "threadpoolctl": "3.6.0"
+      },
+      "pinned_source_sha256": {
+        "sklearn.linear_model._stochastic_gradient.py": "2b57f21f5ecf70c5b129095e15e7577d2f61dbf542c30117c561dddb0803c338",
+        "sklearn.linear_model._logistic.py": "cd59941417485ba08ec5231ac685f95c83dfba97cf6d72bc554ada2b4ac264ce"
+      }
+    }
+  },
+  "inputs": {
+    "database_path": "ml/data/processed/x2a-url-development-1.0.0/development.sqlite3",
+    "database_sha256": "86690a2ee4a33d44a0d2aa858f2c79d38738520fe07ccf634912af380301777b",
+    "database_bytes": 1323446272,
+    "schema_snapshot_version": "x2b-reconstruction-sqlite-schema-1.0.0",
+    "schema_sha256": "b05a20d1e714c834dbc21f27851f2afa6cbeea8915cbef8c29e3bc68c1dfdcbb",
+    "schema_fingerprint_origin": "Derived without private database access from the committed X2A schema initializer plus the committed leakage-stage partition index.",
+    "required_metadata": {
+      "dataset_schema_version": "cross-source-url-development-1.0.0",
+      "feature_schema_version": "url-lexical-1.0.0",
+      "leakage_policy_version": "cross-source-url-leakage-1.0.0",
+      "privacy_policy_version": "url-text-privacy-1.0.0",
+      "raw_urls_retained": "false",
+      "source_identity_is_classifier_feature": "false",
+      "url_text_normalization_version": "url-text-normalized-1.0.0"
+    },
+    "required_schema": {
+      "tables": [
+        {
+          "name": "counters",
+          "columns": [
+            {"name": "source", "type": "TEXT", "not_null": true},
+            {"name": "key", "type": "TEXT", "not_null": true},
+            {"name": "value", "type": "INTEGER", "not_null": true}
+          ],
+          "constraint_fragments": ["PRIMARY KEY(source, key)"]
+        },
+        {
+          "name": "metadata",
+          "columns": [
+            {"name": "key", "type": "TEXT", "not_null": false},
+            {"name": "value", "type": "TEXT", "not_null": true}
+          ],
+          "constraint_fragments": ["key TEXT PRIMARY KEY"]
+        },
+        {
+          "name": "quarantine",
+          "columns": [
+            {"name": "source", "type": "TEXT", "not_null": true},
+            {"name": "record_id", "type": "TEXT", "not_null": true},
+            {"name": "label", "type": "INTEGER", "not_null": false},
+            {"name": "reason_code", "type": "TEXT", "not_null": true}
+          ],
+          "constraint_fragments": ["PRIMARY KEY(source, record_id, reason_code)"]
+        },
+        {
+          "name": "records",
+          "columns": [
+            {"name": "id", "type": "INTEGER", "not_null": false},
+            {"name": "record_id", "type": "TEXT", "not_null": true},
+            {"name": "source", "type": "TEXT", "not_null": true},
+            {"name": "label", "type": "INTEGER", "not_null": true},
+            {"name": "exact_digest", "type": "TEXT", "not_null": true},
+            {"name": "normalized_digest", "type": "TEXT", "not_null": true},
+            {"name": "registered_domain_digest", "type": "TEXT", "not_null": true},
+            {"name": "template_digest", "type": "TEXT", "not_null": true},
+            {"name": "near_signature", "type": "INTEGER", "not_null": true},
+            {"name": "target_digest", "type": "TEXT", "not_null": false},
+            {"name": "observed_month", "type": "TEXT", "not_null": false},
+            {"name": "observed_date_ordinal", "type": "INTEGER", "not_null": false},
+            {"name": "tld", "type": "TEXT", "not_null": true},
+            {"name": "features", "type": "BLOB", "not_null": true},
+            {"name": "domain_preserving_suffix_text", "type": "TEXT", "not_null": true},
+            {"name": "domain_preserving_suffix_shape", "type": "TEXT", "not_null": true},
+            {"name": "domain_preserving_suffix_removed", "type": "TEXT", "not_null": true},
+            {"name": "domain_masked_suffix_text", "type": "TEXT", "not_null": true},
+            {"name": "domain_masked_suffix_shape", "type": "TEXT", "not_null": true},
+            {"name": "domain_masked_suffix_removed", "type": "TEXT", "not_null": true},
+            {"name": "partition_name", "type": "TEXT", "not_null": false},
+            {"name": "hard_component_id", "type": "TEXT", "not_null": false},
+            {"name": "quarantine_reason", "type": "TEXT", "not_null": false}
+          ],
+          "constraint_fragments": [
+            "CHECK(source IN ('phiusiil-non-final','phreshphish-train'))",
+            "CHECK(label IN (0,1))"
+          ]
+        }
+      ],
+      "indexes": [
+        "ix_x2a_domain",
+        "ix_x2a_exact",
+        "ix_x2a_normalized",
+        "ix_x2a_partition",
+        "ix_x2a_source_label",
+        "ix_x2a_target",
+        "ix_x2a_template"
+      ]
+    },
+    "partition_source_class_counts": [
+      {"partition": "calibration", "source": "phiusiil-non-final", "label": 0, "count": 16729},
+      {"partition": "calibration", "source": "phiusiil-non-final", "label": 1, "count": 10159},
+      {"partition": "calibration", "source": "phreshphish-train", "label": 0, "count": 26986},
+      {"partition": "calibration", "source": "phreshphish-train", "label": 1, "count": 26805},
+      {"partition": "train", "source": "phiusiil-non-final", "label": 0, "count": 78067},
+      {"partition": "train", "source": "phiusiil-non-final", "label": 1, "count": 47408},
+      {"partition": "train", "source": "phreshphish-train", "label": 0, "count": 125934},
+      {"partition": "train", "source": "phreshphish-train", "label": 1, "count": 125092},
+      {"partition": "validation", "source": "phiusiil-non-final", "label": 0, "count": 16729},
+      {"partition": "validation", "source": "phiusiil-non-final", "label": 1, "count": 10159},
+      {"partition": "validation", "source": "phreshphish-train", "label": 0, "count": 26986},
+      {"partition": "validation", "source": "phreshphish-train", "label": 1, "count": 26805}
+    ]
+  },
+  "representation": {
+    "preprocessing_version": "url-text-normalized-1.0.0",
+    "privacy_policy_version": "url-text-privacy-1.0.0",
+    "feature_representation_version": "url-character-hashing-1.0.0",
+    "text_representation": "domain_preserving_suffix_text",
+    "character_ngram_range": [3, 5],
+    "hash_dimension": 1048576,
+    "hash_seed": 0,
+    "alternate_sign": false,
+    "l2_normalized": true,
+    "hash_output_dtype": "float32"
+  },
+  "estimator": {
+    "implementation": "sklearn.linear_model.SGDClassifier",
+    "parameters": {
+      "alpha": 0.000001,
+      "average": true,
+      "class_weight": null,
+      "early_stopping": false,
+      "epsilon": 0.1,
+      "eta0": 0.01,
+      "fit_intercept": true,
+      "l1_ratio": 0.15,
+      "learning_rate": "optimal",
+      "loss": "log_loss",
+      "max_iter": 1000,
+      "n_iter_no_change": 5,
+      "n_jobs": null,
+      "penalty": "l2",
+      "power_t": 0.5,
+      "random_state": 20260809,
+      "shuffle": false,
+      "tol": 0.001,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "training": {
+      "method": "partial_fit",
+      "epochs": 3,
+      "batch_rows": 2048,
+      "row_order": "record_id ascending within the train partition for each epoch",
+      "classes": [0, 1],
+      "classes_dtype": "int64",
+      "sample_weight_dtype": "float64",
+      "training_policy": "source-class-balanced",
+      "source_class_weights": {
+        "phiusiil-non-final:0": 1.20569831042566,
+        "phiusiil-non-final:1": 1.9854296743165711,
+        "phreshphish-train:0": 0.7474172979497197,
+        "phreshphish-train:1": 0.7524481981261791
+      }
+    },
+    "native_dtype_probe": {
+      "input": "float32",
+      "coef_": "float32",
+      "intercept_": "float32",
+      "_average_coef": "float32",
+      "_average_intercept": "float32",
+      "_standard_coef": "float32",
+      "_standard_intercept": "float32"
+    }
+  },
+  "calibrator": {
+    "implementation": "sklearn.linear_model.LogisticRegression",
+    "parameters": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 20260809,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "fit_partition": "calibration",
+    "input_dtype": "float64",
+    "coef_dtype": "float64",
+    "intercept_dtype": "float64",
+    "calibration_input": "uncalibrated_probability",
+    "output_semantics": "calibrated_positive_class_probability",
+    "separate_source_calibrators": false
+  },
+  "score_semantics": {
+    "pipeline": [
+      "base_linear_score",
+      "base_probability",
+      "global_logistic_calibrator_on_base_probability",
+      "calibrated_probability"
+    ],
+    "linear_score_semantics": "decision_function",
+    "score_semantics": "positive_class_probability",
+    "threshold_input": "uncalibrated_probability",
+    "calibration_input": "uncalibrated_probability",
+    "operating_threshold": 0.6245134472846985,
+    "x2b_protocol_wording_discrepancy": "The X2B JSON described a decision score, but the authoritative committed implementation passed predict_proba positive-class probabilities to both threshold selection and calibration."
+  },
+  "metric_parity_targets": {
+    "validation": {
+      "pooled": {
+        "support": 80679,
+        "confusion_matrix": {"tn": 43263, "fp": 452, "fn": 3576, "tp": 33388},
+        "precision": 0.9866430260047281,
+        "recall": 0.9032572232442376,
+        "f1": 0.9431105587254957,
+        "specificity": 0.989660299668306,
+        "fpr": 0.010339700331693926,
+        "fnr": 0.09674277675576236,
+        "pr_auc": 0.9933596045665355,
+        "roc_auc": 0.9941187510275353
+      },
+      "per_source": {
+        "phiusiil-non-final": {
+          "support": 26888,
+          "confusion_matrix": {"tn": 16723, "fp": 6, "fn": 776, "tp": 9383},
+          "recall": 0.9236145289890737,
+          "fpr": 0.00035865861677326796,
+          "pr_auc": 0.999625822864468,
+          "roc_auc": 0.9997148571616492
+        },
+        "phreshphish-train": {
+          "support": 53791,
+          "confusion_matrix": {"tn": 26540, "fp": 446, "fn": 2800, "tp": 24005},
+          "recall": 0.8955418765155755,
+          "fpr": 0.016527088119765804,
+          "pr_auc": 0.9906705610480215,
+          "roc_auc": 0.9905028677778345
+        }
+      }
+    },
+    "calibration": {
+      "overall": {
+        "support": 80679,
+        "brier_score": 0.029816440390350876,
+        "log_loss": 0.11784313273399631,
+        "expected_calibration_error": 0.014790222948936858
+      },
+      "per_source": {
+        "phiusiil-non-final": {
+          "support": 26888,
+          "brier_score": 0.00646846903827224,
+          "log_loss": 0.03954802291893754,
+          "expected_calibration_error": 0.029145054086605466
+        },
+        "phreshphish-train": {
+          "support": 53791,
+          "brier_score": 0.04148717069309093,
+          "log_loss": 0.15697977106954128,
+          "expected_calibration_error": 0.01563527043195352
+        }
+      },
+      "class_conditional": {
+        "benign": {
+          "support": 43715,
+          "brier_score": 0.019022910511242025,
+          "log_loss": 0.09447179198952,
+          "expected_calibration_error": 0.054197149455081806
+        },
+        "phishing": {
+          "support": 36964,
+          "brier_score": 0.04258126991814124,
+          "log_loss": 0.14548294878866522,
+          "expected_calibration_error": 0.06420492863471944
+        }
+      }
+    }
+  },
+  "metric_parity_tolerances": {
+    "threshold_absolute": 0.0,
+    "support_and_confusion_counts": "exact",
+    "validation_ranking_metric_absolute": 1e-10,
+    "validation_rate_metric_absolute": 1e-12,
+    "calibration_metric_absolute": 1e-9,
+    "reliability_bin_counts": "exact",
+    "reliability_bin_probability_absolute": 1e-9,
+    "failure_action": "STOP without tuning, resampling, recalibration, or threshold change"
+  },
+  "reproducibility": {
+    "run_a_run_b_artifact_bytes": "must be byte-identical to each other",
+    "original_x2b_binary_comparison": "impossible because no original binary was retained",
+    "configuration_parity": "exact",
+    "input_integrity": "exact",
+    "threshold_parity": "exact",
+    "aggregate_metric_parity": "within the predeclared tolerances",
+    "coefficient_casting_or_quantization": false
+  },
+  "state_boundaries": {
+    "private_training_row_access_before_protocol_commit": false,
+    "b1_materialization_approved": false,
+    "x2b_model_matrix_rerun": false,
+    "resampling": false,
+    "recalibration_change": false,
+    "threshold_change": false,
+    "phreshphish_test_access": false,
+    "phiusiil_final_test_access": false,
+    "new_dataset_download": false,
+    "user_facing_empirical_integration": false,
+    "production_approval": false
+  }
+}

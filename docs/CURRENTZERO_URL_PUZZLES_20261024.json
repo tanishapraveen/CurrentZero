@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-24",
+  "scope": "Small URL Detective improvements; no new game modes or full redesign",
+  "status": "IMPLEMENTED_AND_PUBLICLY_VERIFIED",
+  "changes": [
+    "Revised all 12 URL cases with distinct library, ticket, shopping, router, download, photo, account, and forwarding contexts",
+    "Kept five-question rounds and the existing Beginner/Advanced modes",
+    "Replay prioritizes least-seen cases within the selected difficulty",
+    "Correct address text is highlighted and underlined after either a correct or wrong answer",
+    "Explanation stays inline with a direct Next example button",
+    "Fixed game header and address heading overflow at 320px with 200 percent text"
+  ],
+  "content_version": "1.1.0",
+  "catalog_digest": "b84f7daa3a179ee91ce7c84371bc1cab73dca8a0f78599f64b99ff3b4917db40",
+  "unchanged": [
+    "Other three games' authored content confirmed identical to pre-change content",
+    "Lesson content and detector logic",
+    "35-second rapid round and repaired lesson interaction",
+    "Guest-only public launch and hidden screenshot analyzer",
+    "Privacy, logging, credentials, external AI, and account settings"
+  ],
+  "verification": {
+    "frontend_game_and_lesson_tests": {"passed": 78, "failed": 0},
+    "backend_catalog_tests": {"passed": 34, "failed": 0, "coverage_measured": false},
+    "static_analysis": "PASS",
+    "catalog_snapshot_parity": "PASS",
+    "release_build": "PASS",
+    "public_api_catalog_digest_version_count": "PASS",
+    "public_browser": [
+      "Beginner five-case round completed with 4 of 5 points, including one deliberate wrong answer",
+      "Correct and incorrect answers reveal the correct text in the actual displayed address",
+      "Direct Next example and Finish round work without a See why screen",
+      "Replay begins with the recipe case omitted from the preceding round",
+      "Advanced mode opens its own cases and Enter selects the zero lookalike correctly",
+      "Zero captured browser console errors"
+    ],
+    "local_database_backed_browser": "Not exercised in this change",
+    "resolved_during_testing": "Small-screen enlarged-text overflow in the shared header and address heading",
+    "nonblocking_warnings": [
+      "Existing unused Cupertino icon font build warning",
+      "Backend TestClient deprecation and pytest cache directory warning",
+      "Server/client timestamp skew during archive extraction; uploaded hashes matched",
+      "Existing systemd unit-file-on-disk warning; running service health passed"
+    ]
+  },
+  "deployment": {
+    "url": "https://currentzero.144-24-18-73.sslip.io/#/learn/games/url_detective",
+    "main_js_sha256": "c6a9885ac0db868c032b9eebfe2812347aa4edb39b73ea4a92611c5c07759ce1",
+    "web_archive_sha256": "9fa4d0557f7fed9f0e0b8666bf496541754aba1b1b5fae6b1e3d597a1e1a4f0a",
+    "snapshot_file_sha256": "9a7eb08abc5f6b0a93fe678dd40f23bb46c3beafc083195c4ab7a5af4d945888",
+    "backend_change": "Only the validated public game catalog snapshot replaced; no backend code installed",
+    "rollback_website": "/srv/currentzero/web-before-url-puzzles-20261024",
+    "rollback_catalog": "/opt/currentzero/games-before-url-puzzles-20261024.json",
+    "services": "currentzero-api and caddy active"
+  },
+  "proof_images": [
+    "tmp/currentzero-url-puzzles-20261024/answer-reveal.jpg",
+    "tmp/currentzero-url-puzzles-20261024/advanced-reveal.jpg"
+  ],
+  "cleanup": "Temporary browser test tab closed; production services kept running",
+  "git": {"branch": "codex/v2-development", "commit_created": false, "push_performed": false, "unrelated_changes_preserved": true}
+}

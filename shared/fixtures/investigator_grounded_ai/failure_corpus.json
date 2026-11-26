@@ -1,0 +1,23 @@
+{
+  "schema_version": "grounded-failure-corpus-1.0.0",
+  "corpus_id": "grounded-failure-v1",
+  "synthetic_only": true,
+  "cases": [
+    {"case_id":"provider-disabled","failure_kind":"disabled","expected_fallback":"provider_disabled","provider_call_expected":false},
+    {"case_id":"provider-unavailable","failure_kind":"missing-provider","expected_fallback":"provider_unavailable","provider_call_expected":false},
+    {"case_id":"question-private","failure_kind":"question-privacy","expected_fallback":"question_privacy","provider_call_expected":false},
+    {"case_id":"projection-invalid","failure_kind":"projection","expected_fallback":"projection_failed","provider_call_expected":false},
+    {"case_id":"input-too-large","failure_kind":"token-input","expected_fallback":"token_limit","provider_call_expected":false},
+    {"case_id":"rate-blocked","failure_kind":"rate","expected_fallback":"rate_guard","provider_call_expected":false},
+    {"case_id":"cost-blocked","failure_kind":"cost","expected_fallback":"cost_guard","provider_call_expected":false},
+    {"case_id":"circuit-open","failure_kind":"circuit","expected_fallback":"circuit_open","provider_call_expected":false},
+    {"case_id":"provider-refusal","failure_kind":"refusal","expected_fallback":"provider_refusal","provider_call_expected":true},
+    {"case_id":"provider-timeout","failure_kind":"timeout","expected_fallback":"provider_timeout","provider_call_expected":true},
+    {"case_id":"provider-rate","failure_kind":"provider-rate","expected_fallback":"provider_rate_limited","provider_call_expected":true},
+    {"case_id":"provider-transient","failure_kind":"transient","expected_fallback":"provider_transient_failure","provider_call_expected":true},
+    {"case_id":"provider-exception","failure_kind":"exception","expected_fallback":"provider_exception","provider_call_expected":true},
+    {"case_id":"malformed-output","failure_kind":"malformed","expected_fallback":"malformed_output","provider_call_expected":true},
+    {"case_id":"unknown-reference","failure_kind":"grounding","expected_fallback":"grounding_failed","provider_call_expected":true},
+    {"case_id":"unsafe-claim","failure_kind":"safety","expected_fallback":"safety_failed","provider_call_expected":true}
+  ]
+}

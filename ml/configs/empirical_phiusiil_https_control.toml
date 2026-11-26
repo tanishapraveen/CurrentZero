@@ -1,0 +1,74 @@
+config_schema_version = "empirical-url-experiment-config-1.0.0"
+experiment_id = "v2-sprint-3b-url-r-phiusiil-https-1"
+experiment_timestamp = "2026-08-07T20:57:18Z"
+source_metadata = "ml/configs/phiusiil_source_metadata.json"
+archive_path = "ml/data/external/phiusiil/phiusiil+phishing+url+dataset.zip"
+csv_path = "ml/data/raw/phiusiil/PhiUSIIL_Phishing_URL_Dataset.csv"
+work_directory = "ml/data/processed/phiusiil-https-control-lexical-1.0.0"
+run_directory = "ml/runs/v2-sprint-3b-url-r-phiusiil-https-1"
+feature_schema_version = "url-lexical-1.0.0"
+seed = 2026080701
+thread_count = 1
+csv_chunk_rows = 1000
+sqlite_batch_rows = 1000
+max_rows = 300000
+max_url_bytes = 16384
+max_archive_bytes = 30000000
+max_extracted_bytes = 100000000
+
+[privacy]
+policy_version = "url-corpus-privacy-1.0.0"
+quarantine_email_addresses = true
+quarantine_phone_numbers = true
+quarantine_embedded_credentials = true
+quarantine_sensitive_query_parameters = true
+quarantine_token_like_values = true
+quarantine_verification_codes = true
+quarantine_private_identifiers = true
+
+[leakage]
+algorithm_version = "url-leakage-groups-1.0.0"
+near_duplicate_algorithm = "token-simhash64-1.0.0"
+near_duplicate_hamming_max = 8
+near_duplicate_band_bits = 16
+near_duplicate_candidate_cap = 128
+oversized_relation_bucket_cap = 10000
+
+[split]
+algorithm_version = "group-isolated-four-way-1.0.0"
+train = 0.60
+validation = 0.15
+calibration = 0.10
+final_test = 0.15
+minimum_groups_per_class_per_split = 2
+
+[candidates]
+development_policy = true
+standardized_logistic = true
+constrained_tree = true
+bounded_random_forest = true
+class_weights = ["ordinary", "balanced"]
+logistic_c = [0.1, 1.0]
+tree_max_depth = [4, 8]
+tree_min_samples_leaf = [100, 500]
+forest_estimators = [100]
+forest_max_depth = [8, 12]
+forest_min_samples_leaf = [50, 200]
+forest_max_features = ["sqrt"]
+
+[calibration]
+default_method = "platt-logit-1.0.0"
+isotonic_minimum_independent_groups_per_class = 1000
+reliability_bins = 10
+
+[selection]
+rule_version = "multi-criterion-simpler-when-equivalent-1.0.0"
+provisional_phishing_recall_goal = 0.90
+provisional_benign_fpr_goal = 0.05
+material_pr_auc_difference = 0.01
+
+[final_test]
+sealed = true
+unseal_flag = "--authorize-final-test-unseal"
+approval_record = "ml/configs/final_test_approval_https_control.json"
+global_registry = "ml/data/processed/final-test-registry-https-control.json"

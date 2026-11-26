@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.1.0",
+  "analysis_id": "00000000-0000-4000-8000-000000000001",
+  "input_type": "url",
+  "status": "complete",
+  "stage": "passive_analysis",
+  "preliminary": false,
+  "risk": {
+    "level": "caution"
+  },
+  "confidence": {
+    "level": "moderate",
+    "rationale": "Moderate confidence in the reported URL-structure observations; the shortened or layered destination remains unverified because active checks are disabled."
+  },
+  "suspicious_evidence": [
+    {
+      "evidence_id": "known_url_shortener",
+      "category": "domain",
+      "title": "The domain is a known link shortener",
+      "explanation": "Short links hide the eventual destination. This passive check does not expand or visit the link.",
+      "observed_value": "bit.ly",
+      "importance": "medium",
+      "source": "passive_analysis",
+      "reliability": "high",
+      "user_provided": false,
+      "educational_concept": "safe_verification"
+    }
+  ],
+  "protective_evidence": [
+    {
+      "evidence_id": "https_transport",
+      "category": "url_structure",
+      "title": "The URL uses HTTPS",
+      "explanation": "HTTPS can protect traffic in transit. It does not prove who operates the destination or that the content is safe.",
+      "observed_value": "https",
+      "importance": "low",
+      "source": "passive_analysis",
+      "reliability": "high",
+      "user_provided": false,
+      "educational_concept": "safe_verification"
+    },
+    {
+      "evidence_id": "registered_domain_identified",
+      "category": "domain",
+      "title": "A registered domain was identified",
+      "explanation": "Separating the registered domain from its subdomains makes the destination easier to inspect. Identification is not a safety guarantee.",
+      "observed_value": "bit.ly",
+      "importance": "informational",
+      "source": "passive_analysis",
+      "reliability": "high",
+      "user_provided": false,
+      "educational_concept": "url_structure"
+    }
+  ],
+  "unavailable_checks": [
+    {
+      "check_id": "active_destination_inspection",
+      "title": "Active destination inspection",
+      "reason": "Disabled for V1. The server did not contact or browse the destination."
+    },
+    {
+      "check_id": "dns_and_network_location",
+      "title": "DNS and network-location checks",
+      "reason": "No DNS resolution or IP-location validation ran."
+    },
+    {
+      "check_id": "redirect_chain",
+      "title": "Redirect-chain checks",
+      "reason": "The passive analyzer did not follow redirects."
+    },
+    {
+      "check_id": "certificate_and_reputation",
+      "title": "Certificate, age, and reputation checks",
+      "reason": "No certificate, domain-age, or reputation provider was queried."
+    }
+  ],
+  "uncertainty": {
+    "summary": "This result is based on passive URL structure only and cannot establish that a destination is safe.",
+    "factors": [
+      "The server did not contact the destination or resolve its DNS.",
+      "No redirect, certificate, domain-age, or reputation check ran.",
+      "The deterministic development predictor is not trained or statistically calibrated.",
+      "Legitimate and harmful links can look similar."
+    ]
+  },
+  "recommended_action": {
+    "summary": "Pause and verify the destination before taking the requested action.",
+    "steps": [
+      "Do not use the submitted link for sign-in or payment yet.",
+      "Compare the registered domain with a trusted source.",
+      "If you are unsure, contact the sender using a number, app, or website you already trust."
+    ]
+  },
+  "user_context_summary": null,
+  "model_version": "development-rule-predictor-1.0.0",
+  "feature_schema_version": "url-lexical-1.0.0",
+  "policy_version": "passive-url-policy-1.0.0",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z"
+}

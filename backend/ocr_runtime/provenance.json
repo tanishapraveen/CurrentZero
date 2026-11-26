@@ -1,0 +1,59 @@
+{
+  "schema_version": "screenshot-ocr-runtime-provenance-1.0.0",
+  "classification": "development-private-only",
+  "platform": "linux/amd64",
+  "base_image": {
+    "name": "docker.io/library/debian:bookworm-slim",
+    "digest": "sha256:abd67ffcfa541b485a3dff59865ab629aa048a6c613e639d36e7456b0b229241",
+    "created": "2026-08-03T00:00:00Z"
+  },
+  "debian_snapshot": {
+    "debian": "20260803T000000Z",
+    "debian_security": "20260803T000000Z"
+  },
+  "source_date_epoch": 1784935622,
+  "tesseract": {
+    "version": "5.5.3",
+    "commit": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+    "archive_sha256": "9218e62793116d42a9f6d14cd9348518b27f382096eea3d0f2d1a24616bb5884",
+    "license": "Apache-2.0"
+  },
+  "leptonica": {
+    "version": "1.82.0-3",
+    "dsc_sha256": "6ff7d8f81c25ac6fe6c4ac174b300a0515bbf783edbb9fd5033797ddd328de8c",
+    "archive_sha256": "155302ee914668c27b6fe3ca9ff2da63b245f6d62f3061c8f27563774b8ae2d6",
+    "debian_patch_sha256": "d6560d999b34d479ce7f4420295fc26fef4f2fbdbe67aaee97632a1e1beffbc0",
+    "source": "Debian snapshot 20260803T000000Z"
+  },
+  "trained_data": {
+    "repository": "tesseract-ocr/tessdata_fast",
+    "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "filename": "eng.traineddata",
+    "bytes": 4113088,
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "license": "Apache-2.0"
+  },
+  "worker_input": {
+    "format": "binary-pgm-p5",
+    "maximum_axis": 8192,
+    "maximum_pixels": 4000000,
+    "maximum_bytes": 4000128
+  },
+  "build_policy": {
+    "shared_tesseract_library": false,
+    "shared_leptonica_library": false,
+    "worker_side_png": false,
+    "worker_side_jpeg": false,
+    "worker_side_tiff": false,
+    "worker_side_gif": false,
+    "worker_side_webp": false,
+    "worker_side_jpeg2000": false,
+    "training_tools": false,
+    "tests": false,
+    "libarchive": false,
+    "libcurl": false,
+    "openmp": false,
+    "native_cpu_optimization": false,
+    "runtime_download": false
+  }
+}

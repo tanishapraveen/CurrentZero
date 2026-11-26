@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "analysis_id": "00000000-0000-4000-8000-000000000001",
+  "check_id": "check_v2_known_url_shortener",
+  "concept_id": "safe_verification",
+  "selected_answer_id": "choice_2",
+  "correct_answer_id": "choice_2",
+  "correct": true,
+  "explanation": "The visible short address hides the final destination. A well-known shortening service can be used for both ordinary and harmful links.",
+  "catalog_version": "education-catalog-1.2.0"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "topic": {
+    "topic_id": "understanding_url_structure",
+    "title": "Understanding URL structure",
+    "summary": "Learn which parts of a web address identify the destination.",
+    "explanation": "Read a web address from the scheme to the host, then the path and query. The host is the destination name; paths and queries describe what is requested there.",
+    "example": "In portal.example.com/account, portal is a subdomain, example.com is the registered domain, and account is the path.",
+    "warning_signs": [
+      "An at sign that makes one name look like the destination",
+      "Very long paths or many encoded characters",
+      "An unexpected IP address instead of a familiar domain"
+    ],
+    "safer_action": "Identify the host and registered domain before acting.",
+    "concept_ids": [
+      "url_structure"
+    ],
+    "practice": {
+      "prompt": "Which part is the host in portal.example.com/account?",
+      "options": [
+        {
+          "answer_id": "portal_host",
+          "text": "portal.example.com"
+        },
+        {
+          "answer_id": "account_path",
+          "text": "account"
+        },
+        {
+          "answer_id": "visual_style",
+          "text": "The visual style"
+        }
+      ],
+      "correct_answer_id": "portal_host",
+      "explanation": "portal.example.com is the host in this safe example."
+    }
+  },
+  "catalog_version": "education-catalog-1.2.0"
+}

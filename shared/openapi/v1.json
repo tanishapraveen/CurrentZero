@@ -1,0 +1,4934 @@
+{
+  "components": {
+    "schemas": {
+      "AccountDeletionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "password": {
+            "maxLength": 256,
+            "minLength": 8,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "AccountDeletionRequest",
+        "type": "object"
+      },
+      "AnalysisResult": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConfidenceAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "feature_schema_version": {
+            "minLength": 1,
+            "title": "Feature Schema Version",
+            "type": "string"
+          },
+          "input_type": {
+            "$ref": "#/components/schemas/InputType"
+          },
+          "model_version": {
+            "minLength": 1,
+            "title": "Model Version",
+            "type": "string"
+          },
+          "policy_version": {
+            "minLength": 1,
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "preliminary": {
+            "title": "Preliminary",
+            "type": "boolean"
+          },
+          "protective_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "title": "Protective Evidence",
+            "type": "array"
+          },
+          "recommended_action": {
+            "$ref": "#/components/schemas/RecommendedAction"
+          },
+          "risk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RiskAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/AnalysisStage"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnalysisStatus"
+          },
+          "suspicious_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "title": "Suspicious Evidence",
+            "type": "array"
+          },
+          "unavailable_checks": {
+            "items": {
+              "$ref": "#/components/schemas/UnavailableCheck"
+            },
+            "title": "Unavailable Checks",
+            "type": "array"
+          },
+          "uncertainty": {
+            "$ref": "#/components/schemas/Uncertainty"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "user_context_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContextSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "analysis_id",
+          "input_type",
+          "status",
+          "stage",
+          "preliminary",
+          "risk",
+          "confidence",
+          "suspicious_evidence",
+          "protective_evidence",
+          "unavailable_checks",
+          "uncertainty",
+          "recommended_action",
+          "user_context_summary",
+          "model_version",
+          "feature_schema_version",
+          "policy_version",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "AnalysisResult",
+        "type": "object"
+      },
+      "AnalysisStage": {
+        "enum": [
+          "validation",
+          "development_fixture",
+          "passive_analysis",
+          "qr_validation",
+          "qr_decoding",
+          "content_classification",
+          "message_analysis",
+          "aggregation",
+          "result"
+        ],
+        "title": "AnalysisStage",
+        "type": "string"
+      },
+      "AnalysisStatus": {
+        "enum": [
+          "created",
+          "queued",
+          "processing",
+          "partial",
+          "complete",
+          "failed",
+          "cancelled",
+          "expired"
+        ],
+        "title": "AnalysisStatus",
+        "type": "string"
+      },
+      "AnalysisSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConfidenceLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "input_type": {
+            "$ref": "#/components/schemas/InputType"
+          },
+          "risk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "saved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saved At"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnalysisStatus"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "input_type",
+          "status",
+          "risk",
+          "confidence",
+          "created_at",
+          "saved_at"
+        ],
+        "title": "AnalysisSummary",
+        "type": "object"
+      },
+      "AnalysisVersionMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "decoder_version": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decoder Version"
+          },
+          "feature_schema_version": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feature Schema Version"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "policy_version": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Policy Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_version"
+        ],
+        "title": "AnalysisVersionMetadata",
+        "type": "object"
+      },
+      "AnonymousNativeBootstrapResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "title": "Access Token",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "token_type": {
+            "const": "Bearer",
+            "default": "Bearer",
+            "title": "Token Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access_token",
+          "expires_at"
+        ],
+        "title": "AnonymousNativeBootstrapResponse",
+        "type": "object"
+      },
+      "AnonymousWebBootstrapResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "csrf_token": {
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "title": "Csrf Token",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "csrf_token",
+          "expires_at"
+        ],
+        "title": "AnonymousWebBootstrapResponse",
+        "type": "object"
+      },
+      "ConfidenceAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "$ref": "#/components/schemas/ConfidenceLevel"
+          },
+          "rationale": {
+            "minLength": 1,
+            "title": "Rationale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "level",
+          "rationale"
+        ],
+        "title": "ConfidenceAssessment",
+        "type": "object"
+      },
+      "ConfidenceLevel": {
+        "enum": [
+          "low",
+          "moderate",
+          "high"
+        ],
+        "title": "ConfidenceLevel",
+        "type": "string"
+      },
+      "ContextualCaution": {
+        "additionalProperties": false,
+        "properties": {
+          "affects_technical_risk": {
+            "const": false,
+            "default": false,
+            "title": "Affects Technical Risk",
+            "type": "boolean"
+          },
+          "concern_ids": {
+            "items": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Concern Ids",
+            "type": "array"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "user_provided": {
+            "const": true,
+            "default": true,
+            "title": "User Provided",
+            "type": "boolean"
+          },
+          "verification_steps": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Verification Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "summary",
+          "verification_steps"
+        ],
+        "title": "ContextualCaution",
+        "type": "object"
+      },
+      "CurrentUserResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "session_expires_at": {
+            "format": "date-time",
+            "title": "Session Expires At",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserSummary"
+          }
+        },
+        "required": [
+          "user",
+          "session_expires_at"
+        ],
+        "title": "CurrentUserResponse",
+        "type": "object"
+      },
+      "EducationalConcept": {
+        "enum": [
+          "url_structure",
+          "suspicious_domains",
+          "urgency_and_social_engineering",
+          "credential_requests",
+          "qr_code_risks",
+          "safe_verification",
+          "development_limitations"
+        ],
+        "title": "EducationalConcept",
+        "type": "string"
+      },
+      "EmailVerificationCompleteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "token": {
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "EmailVerificationCompleteRequest",
+        "type": "object"
+      },
+      "EmailVerificationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 320,
+            "minLength": 3,
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "EmailVerificationRequest",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "error_type": {
+            "title": "Error Type",
+            "type": "string"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "message",
+          "error_type"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "Evidence": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/EvidenceCategory"
+          },
+          "educational_concept": {
+            "$ref": "#/components/schemas/EducationalConcept"
+          },
+          "evidence_id": {
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "explanation": {
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "importance": {
+            "$ref": "#/components/schemas/EvidenceImportance"
+          },
+          "observed_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Value"
+          },
+          "reliability": {
+            "$ref": "#/components/schemas/ConfidenceLevel"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EvidenceSource"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "user_provided": {
+            "default": false,
+            "title": "User Provided",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "category",
+          "title",
+          "explanation",
+          "importance",
+          "source",
+          "reliability",
+          "educational_concept"
+        ],
+        "title": "Evidence",
+        "type": "object"
+      },
+      "EvidenceCategory": {
+        "enum": [
+          "development_fixture",
+          "url_structure",
+          "domain",
+          "social_engineering",
+          "message_content",
+          "requested_action",
+          "url_finding",
+          "qr_content",
+          "user_context"
+        ],
+        "title": "EvidenceCategory",
+        "type": "string"
+      },
+      "EvidenceImportance": {
+        "enum": [
+          "informational",
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "title": "EvidenceImportance",
+        "type": "string"
+      },
+      "EvidenceSource": {
+        "enum": [
+          "development_fixture",
+          "passive_analysis",
+          "qr_analysis",
+          "message_analysis",
+          "url_sub_analysis",
+          "user_metadata",
+          "user_context"
+        ],
+        "title": "EvidenceSource",
+        "type": "string"
+      },
+      "FallbackReason": {
+        "enum": [
+          "provider_disabled",
+          "provider_timeout",
+          "provider_unavailable",
+          "provider_exception",
+          "malformed_output",
+          "grounding_failed",
+          "unsafe_output"
+        ],
+        "title": "FallbackReason",
+        "type": "string"
+      },
+      "GenericAccountResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "GenericAccountResponse",
+        "type": "object"
+      },
+      "GroundingStatus": {
+        "enum": [
+          "not_required",
+          "passed",
+          "fallback"
+        ],
+        "title": "GroundingStatus",
+        "type": "string"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HistoryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "analyses": {
+            "items": {
+              "$ref": "#/components/schemas/AnalysisSummary"
+            },
+            "maxItems": 50,
+            "title": "Analyses",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analyses"
+        ],
+        "title": "HistoryResponse",
+        "type": "object"
+      },
+      "InputType": {
+        "enum": [
+          "url",
+          "qr",
+          "email",
+          "sms"
+        ],
+        "title": "InputType",
+        "type": "string"
+      },
+      "InvestigatorExplanation": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "educational_concept": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EducationalConcept"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "section": {
+            "$ref": "#/components/schemas/InvestigatorSectionKind"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "uncertainty_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Uncertainty Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "claim_id",
+          "section",
+          "title",
+          "explanation"
+        ],
+        "title": "InvestigatorExplanation",
+        "type": "object"
+      },
+      "InvestigatorProviderMode": {
+        "enum": [
+          "deterministic",
+          "external"
+        ],
+        "title": "InvestigatorProviderMode",
+        "type": "string"
+      },
+      "InvestigatorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "analysis_versions": {
+            "$ref": "#/components/schemas/AnalysisVersionMetadata"
+          },
+          "catalog_version": {
+            "const": "education-catalog-1.2.0",
+            "default": "education-catalog-1.2.0",
+            "title": "Catalog Version",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConfidenceLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "explanations": {
+            "items": {
+              "$ref": "#/components/schemas/InvestigatorExplanation"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Explanations",
+            "type": "array"
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FallbackReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fallback_used": {
+            "title": "Fallback Used",
+            "type": "boolean"
+          },
+          "grounding_status": {
+            "$ref": "#/components/schemas/GroundingStatus"
+          },
+          "input_type": {
+            "$ref": "#/components/schemas/InputType"
+          },
+          "primary_explanation": {
+            "$ref": "#/components/schemas/PrimaryExplanation"
+          },
+          "provider_mode": {
+            "$ref": "#/components/schemas/InvestigatorProviderMode"
+          },
+          "recommended_action": {
+            "$ref": "#/components/schemas/RecommendedAction"
+          },
+          "recommended_action_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Recommended Action Id",
+            "type": "string"
+          },
+          "reusable_lessons": {
+            "items": {
+              "$ref": "#/components/schemas/ReusableLesson"
+            },
+            "maxItems": 3,
+            "title": "Reusable Lessons",
+            "type": "array"
+          },
+          "risk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "strategy_insights": {
+            "items": {
+              "$ref": "#/components/schemas/StrategyInsight"
+            },
+            "maxItems": 4,
+            "title": "Strategy Insights",
+            "type": "array"
+          },
+          "teaching_findings": {
+            "items": {
+              "$ref": "#/components/schemas/TeachingFinding"
+            },
+            "maxItems": 5,
+            "title": "Teaching Findings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "input_type",
+          "provider_mode",
+          "grounding_status",
+          "fallback_used",
+          "fallback_reason",
+          "risk",
+          "confidence",
+          "primary_explanation",
+          "teaching_findings",
+          "strategy_insights",
+          "reusable_lessons",
+          "explanations",
+          "recommended_action_id",
+          "recommended_action",
+          "analysis_versions"
+        ],
+        "title": "InvestigatorResponse",
+        "type": "object"
+      },
+      "InvestigatorSectionKind": {
+        "enum": [
+          "risk",
+          "confidence",
+          "evidence",
+          "uncertainty",
+          "unavailable_checks",
+          "safe_action"
+        ],
+        "title": "InvestigatorSectionKind",
+        "type": "string"
+      },
+      "KnowledgeAttemptSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Id"
+          },
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "check_id": {
+            "title": "Check Id",
+            "type": "string"
+          },
+          "concept_id": {
+            "title": "Concept Id",
+            "type": "string"
+          },
+          "correct": {
+            "title": "Correct",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "selected_answer_id": {
+            "title": "Selected Answer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "analysis_id",
+          "check_id",
+          "concept_id",
+          "selected_answer_id",
+          "correct",
+          "created_at"
+        ],
+        "title": "KnowledgeAttemptSummary",
+        "type": "object"
+      },
+      "KnowledgeCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "catalog_version": {
+            "const": "education-catalog-1.2.0",
+            "default": "education-catalog-1.2.0",
+            "title": "Catalog Version",
+            "type": "string"
+          },
+          "check_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Id"
+          },
+          "concept_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concept Id"
+          },
+          "evidence_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeCheckOption"
+            },
+            "maxItems": 4,
+            "title": "Options",
+            "type": "array"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/KnowledgeCheckStatus"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "status",
+          "check_id",
+          "concept_id",
+          "question",
+          "options",
+          "evidence_ids"
+        ],
+        "title": "KnowledgeCheck",
+        "type": "object"
+      },
+      "KnowledgeCheckAnswerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "check_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Check Id",
+            "type": "string"
+          },
+          "selected_answer_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Selected Answer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "check_id",
+          "selected_answer_id"
+        ],
+        "title": "KnowledgeCheckAnswerRequest",
+        "type": "object"
+      },
+      "KnowledgeCheckAnswerResult": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "catalog_version": {
+            "const": "education-catalog-1.2.0",
+            "default": "education-catalog-1.2.0",
+            "title": "Catalog Version",
+            "type": "string"
+          },
+          "check_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Check Id",
+            "type": "string"
+          },
+          "concept_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Concept Id",
+            "type": "string"
+          },
+          "correct": {
+            "title": "Correct",
+            "type": "boolean"
+          },
+          "correct_answer_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Correct Answer Id",
+            "type": "string"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "selected_answer_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Selected Answer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "check_id",
+          "concept_id",
+          "selected_answer_id",
+          "correct_answer_id",
+          "correct",
+          "explanation"
+        ],
+        "title": "KnowledgeCheckAnswerResult",
+        "type": "object"
+      },
+      "KnowledgeCheckOption": {
+        "additionalProperties": false,
+        "properties": {
+          "answer_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Answer Id",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer_id",
+          "text"
+        ],
+        "title": "KnowledgeCheckOption",
+        "type": "object"
+      },
+      "KnowledgeCheckStatus": {
+        "enum": [
+          "available",
+          "no_check_available"
+        ],
+        "title": "KnowledgeCheckStatus",
+        "type": "string"
+      },
+      "LearnPracticeItem": {
+        "additionalProperties": false,
+        "properties": {
+          "correct_answer_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Correct Answer Id",
+            "type": "string"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/LearnPracticeOption"
+            },
+            "minItems": 3,
+            "title": "Options",
+            "type": "array"
+          },
+          "prompt": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt",
+          "options",
+          "correct_answer_id",
+          "explanation"
+        ],
+        "title": "LearnPracticeItem",
+        "type": "object"
+      },
+      "LearnPracticeOption": {
+        "additionalProperties": false,
+        "properties": {
+          "answer_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Answer Id",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer_id",
+          "text"
+        ],
+        "title": "LearnPracticeOption",
+        "type": "object"
+      },
+      "LearnTopicDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "concept_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Concept Ids",
+            "type": "array"
+          },
+          "example": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Example",
+            "type": "string"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "practice": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LearnPracticeItem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "safer_action": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Safer Action",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "topic_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Topic Id",
+            "type": "string"
+          },
+          "warning_signs": {
+            "items": {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Warning Signs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "topic_id",
+          "title",
+          "summary",
+          "explanation",
+          "example",
+          "warning_signs",
+          "safer_action",
+          "concept_ids"
+        ],
+        "title": "LearnTopicDetail",
+        "type": "object"
+      },
+      "LearnTopicDetailResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "catalog_version": {
+            "const": "education-catalog-1.2.0",
+            "default": "education-catalog-1.2.0",
+            "title": "Catalog Version",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/LearnTopicDetail"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "title": "LearnTopicDetailResponse",
+        "type": "object"
+      },
+      "LearnTopicListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "catalog_version": {
+            "const": "education-catalog-1.2.0",
+            "default": "education-catalog-1.2.0",
+            "title": "Catalog Version",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/LearnTopicSummary"
+            },
+            "maxItems": 20,
+            "minItems": 6,
+            "title": "Topics",
+            "type": "array"
+          }
+        },
+        "required": [
+          "topics"
+        ],
+        "title": "LearnTopicListResponse",
+        "type": "object"
+      },
+      "LearnTopicSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "topic_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Topic Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic_id",
+          "title",
+          "summary"
+        ],
+        "title": "LearnTopicSummary",
+        "type": "object"
+      },
+      "LearnedConcept": {
+        "additionalProperties": false,
+        "properties": {
+          "concept_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Concept Id",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "takeaway": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "concept_id",
+          "title",
+          "takeaway",
+          "evidence_ids"
+        ],
+        "title": "LearnedConcept",
+        "type": "object"
+      },
+      "LoginRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 320,
+            "minLength": 3,
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 256,
+            "minLength": 8,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "type": "object"
+      },
+      "MessageAnalysisRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Body",
+            "type": "string"
+          },
+          "claimed_organization": {
+            "anyOf": [
+              {
+                "maxLength": 280,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claimed Organization"
+          },
+          "displayed_sender": {
+            "anyOf": [
+              {
+                "maxLength": 320,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Displayed Sender"
+          },
+          "message_type": {
+            "$ref": "#/components/schemas/MessageType"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "user_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "message_type",
+          "body"
+        ],
+        "title": "MessageAnalysisRequest",
+        "type": "object"
+      },
+      "MessageAnalysisResult": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConfidenceAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contextual_caution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContextualCaution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "feature_schema_version": {
+            "minLength": 1,
+            "title": "Feature Schema Version",
+            "type": "string"
+          },
+          "input_type": {
+            "$ref": "#/components/schemas/InputType"
+          },
+          "message_type": {
+            "$ref": "#/components/schemas/MessageType"
+          },
+          "model_version": {
+            "minLength": 1,
+            "title": "Model Version",
+            "type": "string"
+          },
+          "policy_version": {
+            "minLength": 1,
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "preliminary": {
+            "title": "Preliminary",
+            "type": "boolean"
+          },
+          "protective_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "title": "Protective Evidence",
+            "type": "array"
+          },
+          "recommended_action": {
+            "$ref": "#/components/schemas/RecommendedAction"
+          },
+          "requested_actions": {
+            "items": {
+              "$ref": "#/components/schemas/RequestedAction"
+            },
+            "title": "Requested Actions",
+            "type": "array"
+          },
+          "risk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RiskAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/AnalysisStage"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnalysisStatus"
+          },
+          "suspicious_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "title": "Suspicious Evidence",
+            "type": "array"
+          },
+          "unavailable_checks": {
+            "items": {
+              "$ref": "#/components/schemas/UnavailableCheck"
+            },
+            "title": "Unavailable Checks",
+            "type": "array"
+          },
+          "uncertainty": {
+            "$ref": "#/components/schemas/Uncertainty"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "url_analyses": {
+            "items": {
+              "$ref": "#/components/schemas/MessageUrlAnalysis"
+            },
+            "title": "Url Analyses",
+            "type": "array"
+          },
+          "url_processing": {
+            "$ref": "#/components/schemas/UrlProcessingSummary"
+          },
+          "user_context_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContextSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "analysis_id",
+          "input_type",
+          "status",
+          "stage",
+          "preliminary",
+          "risk",
+          "confidence",
+          "suspicious_evidence",
+          "protective_evidence",
+          "unavailable_checks",
+          "uncertainty",
+          "recommended_action",
+          "user_context_summary",
+          "model_version",
+          "feature_schema_version",
+          "policy_version",
+          "created_at",
+          "updated_at",
+          "message_type",
+          "requested_actions",
+          "url_processing",
+          "url_analyses",
+          "contextual_caution"
+        ],
+        "title": "MessageAnalysisResult",
+        "type": "object"
+      },
+      "MessageType": {
+        "enum": [
+          "email",
+          "sms"
+        ],
+        "title": "MessageType",
+        "type": "string"
+      },
+      "MessageUrlAnalysis": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UrlSubanalysisFailure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "occurrence_index": {
+            "minimum": 0.0,
+            "title": "Occurrence Index",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "occurrence_index",
+          "analysis",
+          "failure"
+        ],
+        "title": "MessageUrlAnalysis",
+        "type": "object"
+      },
+      "NativeLoginResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "title": "Access Token",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "token_type": {
+            "const": "Bearer",
+            "default": "Bearer",
+            "title": "Token Type",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserSummary"
+          }
+        },
+        "required": [
+          "user",
+          "access_token",
+          "expires_at"
+        ],
+        "title": "NativeLoginResponse",
+        "type": "object"
+      },
+      "PasswordResetCompleteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "new_password": {
+            "maxLength": 256,
+            "minLength": 8,
+            "title": "New Password",
+            "type": "string"
+          },
+          "token": {
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "new_password"
+        ],
+        "title": "PasswordResetCompleteRequest",
+        "type": "object"
+      },
+      "PasswordResetRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 320,
+            "minLength": 3,
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "PasswordResetRequest",
+        "type": "object"
+      },
+      "PrimaryExplanation": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "uncertainty_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Uncertainty Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "claim_id",
+          "title",
+          "explanation"
+        ],
+        "title": "PrimaryExplanation",
+        "type": "object"
+      },
+      "ProgressResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "correct_attempts": {
+            "title": "Correct Attempts",
+            "type": "integer"
+          },
+          "recent_attempts": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeAttemptSummary"
+            },
+            "maxItems": 100,
+            "title": "Recent Attempts",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/TopicProgressSummary"
+            },
+            "title": "Topics",
+            "type": "array"
+          },
+          "topics_started": {
+            "title": "Topics Started",
+            "type": "integer"
+          },
+          "total_attempts": {
+            "title": "Total Attempts",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_attempts",
+          "correct_attempts",
+          "topics_started",
+          "topics",
+          "recent_attempts"
+        ],
+        "title": "ProgressResponse",
+        "type": "object"
+      },
+      "QrAnalysisRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "declared_media_type": {
+            "$ref": "#/components/schemas/QrImageMediaType"
+          },
+          "filename": {
+            "maxLength": 255,
+            "minLength": 5,
+            "title": "Filename",
+            "type": "string"
+          },
+          "image_base64": {
+            "maxLength": 6990508,
+            "minLength": 4,
+            "title": "Image Base64",
+            "type": "string"
+          },
+          "user_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "filename",
+          "declared_media_type",
+          "image_base64"
+        ],
+        "title": "QrAnalysisRequest",
+        "type": "object"
+      },
+      "QrAnalysisResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "content": {
+            "$ref": "#/components/schemas/QrContentSummary"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decoder_version": {
+            "minLength": 1,
+            "title": "Decoder Version",
+            "type": "string"
+          },
+          "input_type": {
+            "const": "qr",
+            "default": "qr",
+            "title": "Input Type",
+            "type": "string"
+          },
+          "policy_version": {
+            "minLength": 1,
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "preliminary": {
+            "title": "Preliminary",
+            "type": "boolean"
+          },
+          "recommended_action": {
+            "$ref": "#/components/schemas/RecommendedAction"
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/AnalysisStage"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnalysisStatus"
+          },
+          "unavailable_checks": {
+            "items": {
+              "$ref": "#/components/schemas/UnavailableCheck"
+            },
+            "title": "Unavailable Checks",
+            "type": "array"
+          },
+          "uncertainty": {
+            "$ref": "#/components/schemas/Uncertainty"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "url_analysis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_context_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContextSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "analysis_id",
+          "status",
+          "stage",
+          "preliminary",
+          "content",
+          "url_analysis",
+          "unavailable_checks",
+          "uncertainty",
+          "recommended_action",
+          "user_context_summary",
+          "decoder_version",
+          "policy_version",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "QrAnalysisResponse",
+        "type": "object"
+      },
+      "QrContentSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "content_type": {
+            "$ref": "#/components/schemas/QrContentType"
+          },
+          "payload_length": {
+            "maximum": 4096.0,
+            "minimum": 0.0,
+            "title": "Payload Length",
+            "type": "integer"
+          },
+          "scheme_assumed": {
+            "default": false,
+            "title": "Scheme Assumed",
+            "type": "boolean"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "website_address": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QrWebsiteAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "content_type",
+          "summary",
+          "payload_length"
+        ],
+        "title": "QrContentSummary",
+        "type": "object"
+      },
+      "QrContentType": {
+        "enum": [
+          "url",
+          "plain_text",
+          "email_action",
+          "telephone_action",
+          "sms_action",
+          "wifi_configuration",
+          "unsupported"
+        ],
+        "title": "QrContentType",
+        "type": "string"
+      },
+      "QrImageMediaType": {
+        "enum": [
+          "image/png",
+          "image/jpeg"
+        ],
+        "title": "QrImageMediaType",
+        "type": "string"
+      },
+      "QrWebsiteAddress": {
+        "additionalProperties": false,
+        "description": "Request-lifetime learning preview, not the full decoded destination.",
+        "properties": {
+          "address": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Address",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "qr-website-address-1.0.0",
+            "default": "qr-website-address-1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "title": "QrWebsiteAddress",
+        "type": "object"
+      },
+      "RecommendedAction": {
+        "additionalProperties": false,
+        "properties": {
+          "steps": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Steps",
+            "type": "array"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "steps"
+        ],
+        "title": "RecommendedAction",
+        "type": "object"
+      },
+      "RegistrationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 320,
+            "minLength": 3,
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 256,
+            "minLength": 8,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "RegistrationRequest",
+        "type": "object"
+      },
+      "RequestedAction": {
+        "additionalProperties": false,
+        "properties": {
+          "action_id": {
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Action Id",
+            "type": "string"
+          },
+          "action_type": {
+            "$ref": "#/components/schemas/RequestedActionType"
+          },
+          "inferred": {
+            "const": true,
+            "default": true,
+            "title": "Inferred",
+            "type": "boolean"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "supporting_evidence_ids": {
+            "items": {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Supporting Evidence Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "action_id",
+          "action_type",
+          "summary",
+          "supporting_evidence_ids"
+        ],
+        "title": "RequestedAction",
+        "type": "object"
+      },
+      "RequestedActionType": {
+        "enum": [
+          "open_link",
+          "provide_credentials",
+          "provide_verification_code",
+          "make_payment",
+          "provide_personal_information",
+          "download_or_open",
+          "contact_alternate",
+          "disable_security",
+          "verify_account"
+        ],
+        "title": "RequestedActionType",
+        "type": "string"
+      },
+      "ReusableLesson": {
+        "additionalProperties": false,
+        "properties": {
+          "educational_concept": {
+            "$ref": "#/components/schemas/EducationalConcept"
+          },
+          "evidence_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "lesson_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Lesson Id",
+            "type": "string"
+          },
+          "takeaway": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Takeaway",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lesson_id",
+          "title",
+          "takeaway",
+          "evidence_ids",
+          "educational_concept"
+        ],
+        "title": "ReusableLesson",
+        "type": "object"
+      },
+      "RiskAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "$ref": "#/components/schemas/RiskLevel"
+          }
+        },
+        "required": [
+          "level"
+        ],
+        "title": "RiskAssessment",
+        "type": "object"
+      },
+      "RiskLevel": {
+        "enum": [
+          "low_risk",
+          "caution",
+          "high_risk"
+        ],
+        "title": "RiskLevel",
+        "type": "string"
+      },
+      "SaveAnalysisResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis": {
+            "$ref": "#/components/schemas/AnalysisSummary"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis"
+        ],
+        "title": "SaveAnalysisResponse",
+        "type": "object"
+      },
+      "SavedAnalysisResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis": {
+            "$ref": "#/components/schemas/TrustedAnalysisSnapshot"
+          },
+          "saved_at": {
+            "format": "date-time",
+            "title": "Saved At",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis",
+          "saved_at"
+        ],
+        "title": "SavedAnalysisResponse",
+        "type": "object"
+      },
+      "SenderRecognition": {
+        "enum": [
+          "recognized",
+          "unknown",
+          "unsure"
+        ],
+        "title": "SenderRecognition",
+        "type": "string"
+      },
+      "StrategyInsight": {
+        "additionalProperties": false,
+        "properties": {
+          "educational_concept": {
+            "$ref": "#/components/schemas/EducationalConcept"
+          },
+          "evidence_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "insight_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Insight Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "insight_id",
+          "title",
+          "explanation",
+          "evidence_ids",
+          "educational_concept"
+        ],
+        "title": "StrategyInsight",
+        "type": "object"
+      },
+      "TeachingFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "educational_concept": {
+            "$ref": "#/components/schemas/EducationalConcept"
+          },
+          "evidence_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "finding_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Finding Id",
+            "type": "string"
+          },
+          "observed": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Observed",
+            "type": "string"
+          },
+          "pattern": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Pattern",
+            "type": "string"
+          },
+          "remember": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Remember",
+            "type": "string"
+          },
+          "safer_action": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Safer Action",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "why_it_matters": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Why It Matters",
+            "type": "string"
+          }
+        },
+        "required": [
+          "finding_id",
+          "title",
+          "observed",
+          "why_it_matters",
+          "pattern",
+          "safer_action",
+          "remember",
+          "evidence_ids",
+          "educational_concept"
+        ],
+        "title": "TeachingFinding",
+        "type": "object"
+      },
+      "TodayYouLearnedResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "catalog_version": {
+            "const": "education-catalog-1.2.0",
+            "default": "education-catalog-1.2.0",
+            "title": "Catalog Version",
+            "type": "string"
+          },
+          "concepts": {
+            "items": {
+              "$ref": "#/components/schemas/LearnedConcept"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Concepts",
+            "type": "array"
+          },
+          "safe_habit": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Safe Habit",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "concepts",
+          "safe_habit"
+        ],
+        "title": "TodayYouLearnedResponse",
+        "type": "object"
+      },
+      "TopicProgressSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "concept_id": {
+            "title": "Concept Id",
+            "type": "string"
+          },
+          "correct_attempts": {
+            "title": "Correct Attempts",
+            "type": "integer"
+          },
+          "last_attempt_at": {
+            "format": "date-time",
+            "title": "Last Attempt At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "concept_id",
+          "attempts",
+          "correct_attempts",
+          "last_attempt_at"
+        ],
+        "title": "TopicProgressSummary",
+        "type": "object"
+      },
+      "TransferPreviewResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/AnalysisSummary"
+            },
+            "maxItems": 100,
+            "title": "Candidates",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "selected_analysis_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 0,
+            "title": "Selected Analysis Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "candidates"
+        ],
+        "title": "TransferPreviewResponse",
+        "type": "object"
+      },
+      "TransferRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Analysis Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "analysis_ids"
+        ],
+        "title": "TransferRequest",
+        "type": "object"
+      },
+      "TransferResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "transferred_analysis_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Transferred Analysis Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "transferred_analysis_ids"
+        ],
+        "title": "TransferResponse",
+        "type": "object"
+      },
+      "TrustedAnalysisSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "format": "uuid",
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConfidenceLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decoder_version": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decoder Version"
+          },
+          "feature_schema_version": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feature Schema Version"
+          },
+          "informational_evidence": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TrustedEvidence"
+            },
+            "title": "Informational Evidence",
+            "type": "array"
+          },
+          "input_type": {
+            "$ref": "#/components/schemas/InputType"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "policy_version": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "preliminary": {
+            "title": "Preliminary",
+            "type": "boolean"
+          },
+          "protective_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/TrustedEvidence"
+            },
+            "title": "Protective Evidence",
+            "type": "array"
+          },
+          "qr_content_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QrContentType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qr_scheme_assumed": {
+            "default": false,
+            "title": "Qr Scheme Assumed",
+            "type": "boolean"
+          },
+          "recommended_action": {
+            "$ref": "#/components/schemas/RecommendedAction"
+          },
+          "requested_actions": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TrustedRequestedAction"
+            },
+            "title": "Requested Actions",
+            "type": "array"
+          },
+          "risk": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RiskLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "snapshot_version": {
+            "const": "trusted-analysis-snapshot-1.0.0",
+            "default": "trusted-analysis-snapshot-1.0.0",
+            "title": "Snapshot Version",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnalysisStatus"
+          },
+          "suspicious_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/TrustedEvidence"
+            },
+            "title": "Suspicious Evidence",
+            "type": "array"
+          },
+          "unavailable_checks": {
+            "items": {
+              "$ref": "#/components/schemas/UnavailableCheck"
+            },
+            "title": "Unavailable Checks",
+            "type": "array"
+          },
+          "uncertainty": {
+            "$ref": "#/components/schemas/Uncertainty"
+          },
+          "user_context_provided": {
+            "title": "User Context Provided",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "input_type",
+          "status",
+          "preliminary",
+          "risk",
+          "confidence",
+          "suspicious_evidence",
+          "protective_evidence",
+          "unavailable_checks",
+          "uncertainty",
+          "recommended_action",
+          "user_context_provided",
+          "policy_version"
+        ],
+        "title": "TrustedAnalysisSnapshot",
+        "type": "object"
+      },
+      "TrustedEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/EvidenceCategory"
+          },
+          "educational_concept": {
+            "$ref": "#/components/schemas/EducationalConcept"
+          },
+          "evidence_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "importance": {
+            "$ref": "#/components/schemas/EvidenceImportance"
+          },
+          "reliability": {
+            "$ref": "#/components/schemas/ConfidenceLevel"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EvidenceSource"
+          },
+          "title": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "user_provided": {
+            "title": "User Provided",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "category",
+          "title",
+          "explanation",
+          "importance",
+          "source",
+          "reliability",
+          "user_provided",
+          "educational_concept"
+        ],
+        "title": "TrustedEvidence",
+        "type": "object"
+      },
+      "TrustedRequestedAction": {
+        "additionalProperties": false,
+        "properties": {
+          "action_id": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Action Id",
+            "type": "string"
+          },
+          "action_type": {
+            "$ref": "#/components/schemas/RequestedActionType"
+          },
+          "summary": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "supporting_evidence_ids": {
+            "items": {
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            "title": "Supporting Evidence Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "action_id",
+          "action_type",
+          "summary",
+          "supporting_evidence_ids"
+        ],
+        "title": "TrustedRequestedAction",
+        "type": "object"
+      },
+      "UnavailableCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "check_id": {
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Check Id",
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "check_id",
+          "title",
+          "reason"
+        ],
+        "title": "UnavailableCheck",
+        "type": "object"
+      },
+      "Uncertainty": {
+        "additionalProperties": false,
+        "properties": {
+          "factors": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Factors",
+            "type": "array"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "factors"
+        ],
+        "title": "Uncertainty",
+        "type": "object"
+      },
+      "UrlAnalysisRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          },
+          "user_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "UrlAnalysisRequest",
+        "type": "object"
+      },
+      "UrlProcessingSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "analyzed_count": {
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Analyzed Count",
+            "type": "integer"
+          },
+          "detected_count": {
+            "minimum": 0.0,
+            "title": "Detected Count",
+            "type": "integer"
+          },
+          "failed_count": {
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Failed Count",
+            "type": "integer"
+          },
+          "limit": {
+            "const": 10,
+            "default": 10,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "skipped_count": {
+            "minimum": 0.0,
+            "title": "Skipped Count",
+            "type": "integer"
+          },
+          "unique_count": {
+            "minimum": 0.0,
+            "title": "Unique Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "detected_count",
+          "unique_count",
+          "analyzed_count",
+          "skipped_count",
+          "failed_count"
+        ],
+        "title": "UrlProcessingSummary",
+        "type": "object"
+      },
+      "UrlSubanalysisFailure": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Code",
+            "type": "string"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "summary"
+        ],
+        "title": "UrlSubanalysisFailure",
+        "type": "object"
+      },
+      "UserContext": {
+        "additionalProperties": false,
+        "properties": {
+          "expected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "requested_action": {
+            "anyOf": [
+              {
+                "maxLength": 280,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Action"
+          },
+          "sender_claim": {
+            "anyOf": [
+              {
+                "maxLength": 280,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sender Claim"
+          },
+          "sender_recognition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SenderRecognition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_description": {
+            "anyOf": [
+              {
+                "maxLength": 280,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Description"
+          }
+        },
+        "title": "UserContext",
+        "type": "object"
+      },
+      "UserContextSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "provided": {
+            "default": true,
+            "title": "Provided",
+            "type": "boolean"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "user_provided": {
+            "default": true,
+            "title": "User Provided",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "summary"
+        ],
+        "title": "UserContextSummary",
+        "type": "object"
+      },
+      "UserSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "email_verified": {
+            "title": "Email Verified",
+            "type": "boolean"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "email",
+          "email_verified",
+          "created_at"
+        ],
+        "title": "UserSummary",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WebLoginResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "csrf_token": {
+            "maxLength": 43,
+            "minLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "title": "Csrf Token",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserSummary"
+          }
+        },
+        "required": [
+          "user",
+          "csrf_token",
+          "expires_at"
+        ],
+        "title": "WebLoginResponse",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Security Analyzer V1 API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/analyses/message": {
+      "post": {
+        "operationId": "analyze_message_api_v1_analyses_message_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-QuishGuard-Temporary-Session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quishguard-Temporary-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageAnalysisResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Analyze Message",
+        "tags": [
+          "analyses"
+        ]
+      }
+    },
+    "/api/v1/analyses/qr": {
+      "post": {
+        "operationId": "analyze_qr_api_v1_analyses_qr_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-QuishGuard-Temporary-Session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quishguard-Temporary-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QrAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QrAnalysisResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Analyze Qr",
+        "tags": [
+          "analyses"
+        ]
+      }
+    },
+    "/api/v1/analyses/url": {
+      "post": {
+        "operationId": "analyze_url_api_v1_analyses_url_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-QuishGuard-Temporary-Session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quishguard-Temporary-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UrlAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Analyze Url",
+        "tags": [
+          "analyses"
+        ]
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/investigator": {
+      "post": {
+        "operationId": "investigate_api_v1_analyses__analysis_id__investigator_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "analysis_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Analysis Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-QuishGuard-Temporary-Session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quishguard-Temporary-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigatorResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Investigate",
+        "tags": [
+          "education"
+        ]
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/knowledge-check": {
+      "get": {
+        "operationId": "get_knowledge_check_api_v1_analyses__analysis_id__knowledge_check_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "analysis_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Analysis Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-QuishGuard-Temporary-Session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quishguard-Temporary-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeCheck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Get Knowledge Check",
+        "tags": [
+          "education"
+        ]
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/knowledge-check/answer": {
+      "post": {
+        "operationId": "answer_knowledge_check_api_v1_analyses__analysis_id__knowledge_check_answer_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "analysis_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Analysis Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-QuishGuard-Temporary-Session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quishguard-Temporary-Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeCheckAnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeCheckAnswerResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Answer Knowledge Check",
+        "tags": [
+          "education"
+        ]
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/save": {
+      "post": {
+        "operationId": "save_analysis_api_v1_analyses__analysis_id__save_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "analysis_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Analysis Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveAnalysisResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Analysis",
+        "tags": [
+          "history and progress"
+        ]
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/today-you-learned": {
+      "get": {
+        "operationId": "get_today_you_learned_api_v1_analyses__analysis_id__today_you_learned_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "analysis_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Analysis Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-QuishGuard-Temporary-Session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Quishguard-Temporary-Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TodayYouLearnedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Get Today You Learned",
+        "tags": [
+          "education"
+        ]
+      }
+    },
+    "/api/v1/anonymous/native": {
+      "post": {
+        "operationId": "bootstrap_native_anonymous_api_v1_anonymous_native_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnonymousNativeBootstrapResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "Bootstrap Native Anonymous",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/anonymous/web": {
+      "post": {
+        "operationId": "bootstrap_web_anonymous_api_v1_anonymous_web_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnonymousWebBootstrapResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "Bootstrap Web Anonymous",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/anonymous/web/session": {
+      "post": {
+        "operationId": "restore_web_anonymous_api_v1_anonymous_web_session_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnonymousWebBootstrapResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Restore Web Anonymous",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/email-verification/complete": {
+      "post": {
+        "operationId": "complete_email_verification_api_v1_auth_email_verification_complete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailVerificationCompleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete Email Verification",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/email-verification/request": {
+      "post": {
+        "operationId": "request_email_verification_api_v1_auth_email_verification_request_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailVerificationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "Request Email Verification",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/native/account-deletion": {
+      "post": {
+        "operationId": "delete_native_account_api_v1_auth_native_account_deletion_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountDeletionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Native Account",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/native/login": {
+      "post": {
+        "operationId": "login_native_api_v1_auth_native_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NativeLoginResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "Login Native",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/native/logout": {
+      "post": {
+        "operationId": "logout_native_api_v1_auth_native_logout_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Logout Native",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/native/me": {
+      "get": {
+        "operationId": "current_native_user_api_v1_auth_native_me_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentUserResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Current Native User",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/password-reset/complete": {
+      "post": {
+        "operationId": "complete_password_reset_api_v1_auth_password_reset_complete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetCompleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete Password Reset",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/password-reset/request": {
+      "post": {
+        "operationId": "request_password_reset_api_v1_auth_password_reset_request_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Password Reset",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "Register",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/web/account-deletion": {
+      "post": {
+        "operationId": "delete_web_account_api_v1_auth_web_account_deletion_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountDeletionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Web Account",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/web/login": {
+      "post": {
+        "operationId": "login_web_api_v1_auth_web_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebLoginResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        },
+        "summary": "Login Web",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/web/logout": {
+      "post": {
+        "operationId": "logout_web_api_v1_auth_web_logout_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericAccountResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Logout Web",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/web/me": {
+      "get": {
+        "operationId": "current_web_user_api_v1_auth_web_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentUserResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Current Web User",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/auth/web/session": {
+      "post": {
+        "operationId": "restore_web_authenticated_session_api_v1_auth_web_session_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebLoginResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Restore Web Authenticated Session",
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Api V1 Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "operationId": "history_api_v1_history_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "History",
+        "tags": [
+          "history and progress"
+        ]
+      }
+    },
+    "/api/v1/history/{analysis_id}": {
+      "get": {
+        "operationId": "history_detail_api_v1_history__analysis_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "analysis_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Analysis Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAnalysisResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History Detail",
+        "tags": [
+          "history and progress"
+        ]
+      }
+    },
+    "/api/v1/learn/topics": {
+      "get": {
+        "operationId": "list_learn_topics_api_v1_learn_topics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearnTopicListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Learn Topics",
+        "tags": [
+          "learn"
+        ]
+      }
+    },
+    "/api/v1/learn/topics/{topic_id}": {
+      "get": {
+        "operationId": "get_learn_topic_api_v1_learn_topics__topic_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "topic_id",
+            "required": true,
+            "schema": {
+              "title": "Topic Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearnTopicDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Learn Topic",
+        "tags": [
+          "learn"
+        ]
+      }
+    },
+    "/api/v1/progress": {
+      "get": {
+        "operationId": "progress_api_v1_progress_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Progress",
+        "tags": [
+          "history and progress"
+        ]
+      }
+    },
+    "/api/v1/transfer": {
+      "post": {
+        "operationId": "transfer_api_v1_transfer_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 32,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Anonymous-Authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Anonymous-Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Transfer",
+        "tags": [
+          "history and progress"
+        ]
+      }
+    },
+    "/api/v1/transfer/preview": {
+      "get": {
+        "operationId": "transfer_preview_api_v1_transfer_preview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferPreviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Transfer Preview",
+        "tags": [
+          "history and progress"
+        ]
+      }
+    }
+  }
+}

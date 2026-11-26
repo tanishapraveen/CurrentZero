@@ -1,0 +1,121 @@
+{
+  "schema_version": "result-experience-2.2.0",
+  "input_type": "url",
+  "provider_mode": "deterministic",
+  "grounding_status": "not_required",
+  "fallback_used": false,
+  "fallback_reason": "provider_disabled",
+  "risk": "caution",
+  "confidence": "moderate",
+  "primary_explanation": {
+    "claim_id": "primary_finding",
+    "title": "The requested action should be checked another way",
+    "explanation": "Check the request using an app or contact details you already know, not the link or number in the message.",
+    "evidence_ids": [
+      "known_url_shortener"
+    ],
+    "uncertainty_ids": [
+      "active_destination_inspection",
+      "dns_and_network_location"
+    ]
+  },
+  "immediate_safe_action": {
+    "action_id": "immediate_safe_action",
+    "summary": "Pause and verify the destination before taking the requested action.",
+    "source_action_id": "detector_recommended_action",
+    "source_step_index": null,
+    "wording_version": "immediate-action-wording-1.0.0"
+  },
+  "teaching_cards": [
+    {
+      "finding_id": "teaching_finding_1",
+      "title": "Check the request another way",
+      "observed": "The message asks you to do something worth checking another way.",
+      "why_it_matters": "A suspicious message can control its links, phone numbers, and reply instructions.",
+      "pattern": "A questionable request may try to keep every verification step inside channels and contact details it supplied.",
+      "safer_action": "Use a saved bookmark, official app, statement, or known phone number to check the request.",
+      "remember": "Start with contact information you chose, not information in the questionable request.",
+      "evidence_ids": [
+        "known_url_shortener"
+      ],
+      "educational_concept": "safe_verification"
+    }
+  ],
+  "next_steps": [
+    {
+      "step_id": "next_step_1",
+      "text": "Do not use the submitted link for sign-in or payment yet.",
+      "source_action_id": "detector_recommended_action",
+      "source_step_index": 0
+    },
+    {
+      "step_id": "next_step_2",
+      "text": "Compare the registered domain with a trusted source.",
+      "source_action_id": "detector_recommended_action",
+      "source_step_index": 1
+    },
+    {
+      "step_id": "next_step_3",
+      "text": "If you are unsure, contact the sender using a number, app, or website you already trust.",
+      "source_action_id": "detector_recommended_action",
+      "source_step_index": 2
+    }
+  ],
+  "attack_anatomy": {
+    "status": "empty",
+    "items": [],
+    "empty_reason": "The available evidence does not support a reliable interaction pattern, so no Attack Anatomy was created."
+  },
+  "strategy": null,
+  "reusable_lessons": [
+    {
+      "lesson_id": "lesson_1",
+      "title": "Check without using the message's link",
+      "takeaway": "Open the company's app yourself or call a number you already know.",
+      "evidence_ids": [
+        "known_url_shortener"
+      ],
+      "educational_concept": "safe_verification"
+    }
+  ],
+  "safer_example": {
+    "example_id": "safer_example_safe_verification",
+    "concept_id": "safe_verification",
+    "title": "A notice you can check in your usual app",
+    "synthetic": true,
+    "example_text": "Example Service has a notice for you. Open the official app from your device and review the notice there; no reply is requested.",
+    "differences": [
+      {
+        "difference_id": "no_supplied_contact",
+        "title": "No reply needed",
+        "explanation": "The notice does not ask the reader to reply or switch channels."
+      },
+      {
+        "difference_id": "independent_start",
+        "title": "Your usual app",
+        "explanation": "You open an app you already use, not a link from the sender."
+      }
+    ],
+    "evidence_ids": [
+      "known_url_shortener"
+    ],
+    "disclaimer": "This example shows clearer communication patterns, but clear wording alone does not prove that a message is legitimate."
+  },
+  "recommended_action_id": "detector_recommended_action",
+  "recommended_action": {
+    "summary": "Pause and verify the destination before taking the requested action.",
+    "steps": [
+      "Do not use the submitted link for sign-in or payment yet.",
+      "Compare the registered domain with a trusted source.",
+      "If you are unsure, contact the sender using a number, app, or website you already trust."
+    ]
+  },
+  "analysis_versions": {
+    "model_version": "development-rule-predictor-1.0.0",
+    "feature_schema_version": "url-lexical-1.0.0",
+    "decoder_version": null,
+    "policy_version": "passive-url-policy-1.0.0"
+  },
+  "catalog_version": "education-catalog-1.2.0",
+  "composition_policy_version": "result-composition-policy-2.2.2"
+}

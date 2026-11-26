@@ -1,0 +1,405 @@
+{
+  "schema_version": "history-claims-1.0.0",
+  "incident_id": "wannacry_2017",
+  "ledger_version": "wannacry-claims-1.0.0",
+  "review_date": "2026-10-11",
+  "sources": [
+    {
+      "id": "MS-ANALYSIS",
+      "title": "WannaCrypt ransomware worm targets out-of-date systems",
+      "url": "https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/",
+      "source_type": "primary_vendor_incident_analysis",
+      "publication_date": "2017-05-12",
+      "access_date": "2026-10-11",
+      "reviewed_scope": "Attack vector, dropper reachability behavior, ransomware behavior, spreading capability. Contemporary initial-entry hypotheses are not treated as established history."
+    },
+    {
+      "id": "MS-UPDATE",
+      "title": "Microsoft Security Bulletin MS17-010",
+      "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010",
+      "source_type": "primary_vendor_security_bulletin",
+      "publication_date": "2017-03-14",
+      "access_date": "2026-10-11",
+      "reviewed_scope": "Publication date, executive summary, affected-software boundaries; no operational detail reproduced."
+    },
+    {
+      "id": "NAO-NHS",
+      "title": "Investigation: WannaCry cyber attack and the NHS",
+      "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/",
+      "source_type": "government_audit",
+      "publication_date": "2017-10-27",
+      "access_date": "2026-10-11",
+      "reviewed_scope": "Report landing-page key findings: affected vs infected organizations; recorded vs estimated cancellations; response and preparedness."
+    },
+    {
+      "id": "NCSC-PHISH",
+      "title": "WannaCry ransomware: guidance updates",
+      "url": "https://www.ncsc.gov.uk/blog-post/wannacry-ransomware-guidance-updates",
+      "source_type": "primary_government_incident_guidance",
+      "publication_date": "2017-05-19",
+      "access_date": "2026-10-11",
+      "reviewed_scope": "No evidence to date for phishing spread; legacy-device isolation; avoid blaming users."
+    },
+    {
+      "id": "NCSC-NCA",
+      "title": "The cyber threat to UK business, 2017-2018 report",
+      "url": "https://www.ncsc.gov.uk/files/ncsc_nca_report.pdf",
+      "source_type": "government_retrospective_report",
+      "publication_date": "2018",
+      "publication_date_precision": "year",
+      "access_date": "2026-10-11",
+      "reviewed_scope": "Official search-index excerpt of printed p.8 WannaCry case study: researcher registered domain; successful contact means no further action. Direct PDF retrieval failed; full-document review is not claimed. Do not adopt its global count or actor attribution."
+    },
+    {
+      "id": "NHS-ALERT",
+      "title": "WannaCry Ransomware Using SMB Vulnerability (CC-1411)",
+      "url": "https://digital.nhs.uk/cyber-alerts/2017/cc-1411",
+      "source_type": "primary_health_service_incident_alert",
+      "publication_date": "2017-05-12",
+      "access_date": "2026-10-11",
+      "reviewed_scope": "Archived evolving incident alert, historical ransomware/containment corroboration only. The page warns of potentially outdated or inaccurate information; not standalone current guidance. Tentative frequency and initial-vector suggestions not frozen into film."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "W01",
+      "claim": "Outbreak date: 12 May 2017.",
+      "source_refs": [
+        {
+          "source_id": "NAO-NHS",
+          "locator": "Opening chronology"
+        },
+        {
+          "source_id": "MS-ANALYSIS",
+          "locator": "Opening chronology"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Not the exact first patient, workstation, organization or launch time.",
+      "scenes": [
+        1
+      ]
+    },
+    {
+      "claim_id": "W02",
+      "claim": "WannaCry made affected files unreadable through encryption and demanded payment.",
+      "source_refs": [
+        {
+          "source_id": "MS-ANALYSIS",
+          "locator": "Ransomware behavior"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Not every file or machine was affected identically; payment is not a recovery guarantee.",
+      "scenes": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "claim_id": "W03",
+      "claim": "Encryption transforms readable information into a form requiring the appropriate unlocking information.",
+      "source_refs": [
+        {
+          "source_id": "MS-ANALYSIS",
+          "locator": "Educational abstraction of described encryption behavior"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Abstract marks are not actual ciphertext; encryption also has legitimate protective uses.",
+      "scenes": [
+        3
+      ]
+    },
+    {
+      "claim_id": "W04",
+      "claim": "Its worm component could reach vulnerable Windows computers through network connections.",
+      "source_refs": [
+        {
+          "source_id": "MS-ANALYSIS",
+          "locator": "Spreading capability"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Not every connected device was vulnerable; network paths are illustrative, not measured routes.",
+      "scenes": [
+        5,
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "claim_id": "W05",
+      "claim": "The relevant spread exploited a weakness in Windows file sharing.",
+      "source_refs": [
+        {
+          "source_id": "MS-ANALYSIS",
+          "locator": "Attack vector; executive summary"
+        },
+        {
+          "source_id": "MS-UPDATE",
+          "locator": "Attack vector; executive summary"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "No exploit code, commands, ports or reproductions. Patch applicability is version-specific.",
+      "scenes": [
+        7,
+        8
+      ]
+    },
+    {
+      "claim_id": "W06",
+      "claim": "Microsoft published MS17-010 on 14 March 2017.",
+      "source_refs": [
+        {
+          "source_id": "MS-UPDATE",
+          "locator": "Published date"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "59 days before 12 May. March release covered then-supported systems; older unsupported platforms had different update timing.",
+      "scenes": [
+        8,
+        18
+      ]
+    },
+    {
+      "claim_id": "W07",
+      "claim": "The update fixed the specific weakness used by this spreading mechanism.",
+      "source_refs": [
+        {
+          "source_id": "MS-UPDATE",
+          "locator": "Executive summary; attack vector"
+        },
+        {
+          "source_id": "MS-ANALYSIS",
+          "locator": "Executive summary; attack vector"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Does not make a computer invulnerable or automatically decrypt files.",
+      "scenes": [
+        8,
+        9,
+        18,
+        19
+      ]
+    },
+    {
+      "claim_id": "W08",
+      "claim": "NCSC reported no evidence to date that phishing was the spread route.",
+      "source_refs": [
+        {
+          "source_id": "NCSC-PHISH",
+          "locator": "Final observation"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Time-bounded statement, not proof of the first infection route. No invented email opening.",
+      "scenes": [
+        7
+      ]
+    },
+    {
+      "claim_id": "W09",
+      "claim": "At least 81 NHS trusts in England were affected.",
+      "source_refs": [
+        {
+          "source_id": "NAO-NHS",
+          "locator": "Key finding on organizational impact"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Affected includes disruption, not just direct infection. Do not relabel all 81 as infected.",
+      "scenes": [
+        11,
+        12
+      ]
+    },
+    {
+      "claim_id": "W10",
+      "claim": "595 GP practices were among the infected organizations.",
+      "source_refs": [
+        {
+          "source_id": "NAO-NHS",
+          "locator": "Key finding on organizational impact"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Not 595 hospitals or all GP practices. Screen label defines GP practice as a local doctor's practice.",
+      "scenes": [
+        12
+      ]
+    },
+    {
+      "claim_id": "W11",
+      "claim": "NHS England recorded 6,912 cancelled appointments; its estimate of the wider total was higher.",
+      "source_refs": [
+        {
+          "source_id": "NAO-NHS",
+          "locator": "Key finding on cancellations"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Partial recorded count for 12-18 May, not a final total or count of deaths.",
+      "scenes": [
+        12
+      ]
+    },
+    {
+      "claim_id": "W12",
+      "claim": "Service disruption changed staff coordination and everyday care workflows.",
+      "source_refs": [
+        {
+          "source_id": "NAO-NHS",
+          "locator": "Response/communication findings"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Reconstructed staff have no claimed real identities or personal medical outcomes.",
+      "scenes": [
+        11,
+        13
+      ]
+    },
+    {
+      "claim_id": "W13",
+      "claim": "A researcher registered the domain involved in the malware's connection check.",
+      "source_refs": [
+        {
+          "source_id": "NCSC-NCA",
+          "locator": "Printed p.8 WannaCry case study"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Describe actual reachability, not mere existence; real address deliberately omitted.",
+      "scenes": [
+        14,
+        15
+      ]
+    },
+    {
+      "claim_id": "W14",
+      "claim": "Successful contact caused the checked malware to stop further action, limiting new spread.",
+      "source_refs": [
+        {
+          "source_id": "MS-ANALYSIS",
+          "locator": "Dropper; printed p.8"
+        },
+        {
+          "source_id": "NCSC-NCA",
+          "locator": "Dropper; printed p.8"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Not all variants, networks or systems instantly repaired; no universal off switch.",
+      "scenes": [
+        15,
+        16
+      ]
+    },
+    {
+      "claim_id": "W15",
+      "claim": "Containing spread and recovering affected systems were separate tasks.",
+      "source_refs": [
+        {
+          "source_id": "NAO-NHS",
+          "locator": "Response findings; stop-execution semantics"
+        },
+        {
+          "source_id": "MS-ANALYSIS",
+          "locator": "Response findings; stop-execution semantics"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Synthesis: stopping new execution is not decryption. Restoration only where possible.",
+      "scenes": [
+        16,
+        17,
+        20
+      ]
+    },
+    {
+      "claim_id": "W16",
+      "claim": "Older systems and preparedness gaps complicated organizational response.",
+      "source_refs": [
+        {
+          "source_id": "NCSC-PHISH",
+          "locator": "Obsolete-platform guidance; preparedness findings"
+        },
+        {
+          "source_id": "NAO-NHS",
+          "locator": "Obsolete-platform guidance; preparedness findings"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "No claim that all victims used Windows XP or that an individual worker caused the outbreak.",
+      "scenes": [
+        18,
+        19
+      ]
+    },
+    {
+      "claim_id": "W17",
+      "claim": "Disruption and response extended beyond a single organization.",
+      "source_refs": [
+        {
+          "source_id": "NAO-NHS",
+          "locator": "Outbreak scope; case study"
+        },
+        {
+          "source_id": "NCSC-NCA",
+          "locator": "Outbreak scope; case study"
+        }
+      ],
+      "confidence": "high_for_bounded_wording",
+      "status": "supported",
+      "uncertainty": "Use worldwide warning without a global victim or loss counter.",
+      "scenes": [
+        10,
+        21
+      ]
+    }
+  ],
+  "excluded_claims": [
+    {
+      "claim": "Millions of systems forced to pay attention",
+      "reason": "Unbounded implied scale; owner-approved worldwide warning used instead."
+    },
+    {
+      "claim": "Phishing email was the first infection",
+      "reason": "Not established."
+    },
+    {
+      "claim": "The kill switch unlocked already-encrypted files",
+      "reason": "False equivalence between containment and recovery."
+    }
+  ],
+  "source_limitations": [
+    {
+      "url": "https://www.ncsc.gov.uk/blog-post/finding-kill-switch-stop-spread-ransomware-0",
+      "status": "page_removed",
+      "action": "Not used as retrieved evidence; government retrospective plus vendor behavior used."
+    }
+  ],
+  "narrative_status": "Owner-script factual review passed with approved scene 15 correction and bounded interpretations. Final film remains unrendered/unapproved."
+}

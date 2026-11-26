@@ -1,0 +1,138 @@
+{
+  "fixture_version": "url-feature-vector-fixture-1.0.0",
+  "source_url": "https://user@paypal-login.example.com:8443/verify/account%2Flogin?confirm=value",
+  "feature_schema_version": "url-lexical-1.1.0",
+  "preprocessing_version": "url-numeric-identity-1.0.0",
+  "features": [
+    {
+      "name": "scheme_is_https",
+      "logical_type": "boolean",
+      "value": 1.0
+    },
+    {
+      "name": "used_assumed_scheme",
+      "logical_type": "boolean",
+      "value": 0.0
+    },
+    {
+      "name": "url_length",
+      "logical_type": "non_negative_count",
+      "value": 74.0
+    },
+    {
+      "name": "hostname_length",
+      "logical_type": "non_negative_count",
+      "value": 24.0
+    },
+    {
+      "name": "path_length",
+      "logical_type": "non_negative_count",
+      "value": 23.0
+    },
+    {
+      "name": "query_length",
+      "logical_type": "non_negative_count",
+      "value": 13.0
+    },
+    {
+      "name": "hostname_label_count",
+      "logical_type": "non_negative_count",
+      "value": 3.0
+    },
+    {
+      "name": "subdomain_count",
+      "logical_type": "non_negative_count",
+      "value": 1.0
+    },
+    {
+      "name": "path_segment_count",
+      "logical_type": "non_negative_count",
+      "value": 2.0
+    },
+    {
+      "name": "query_parameter_count",
+      "logical_type": "non_negative_count",
+      "value": 1.0
+    },
+    {
+      "name": "digit_count_hostname",
+      "logical_type": "non_negative_count",
+      "value": 0.0
+    },
+    {
+      "name": "hyphen_count_hostname",
+      "logical_type": "non_negative_count",
+      "value": 1.0
+    },
+    {
+      "name": "encoded_character_count",
+      "logical_type": "non_negative_count",
+      "value": 1.0
+    },
+    {
+      "name": "suspicious_character_count",
+      "logical_type": "non_negative_count",
+      "value": 2.0
+    },
+    {
+      "name": "punycode_label_count",
+      "logical_type": "non_negative_count",
+      "value": 0.0
+    },
+    {
+      "name": "has_userinfo",
+      "logical_type": "boolean",
+      "value": 1.0
+    },
+    {
+      "name": "has_password",
+      "logical_type": "boolean",
+      "value": 0.0
+    },
+    {
+      "name": "is_ip_hostname",
+      "logical_type": "boolean",
+      "value": 0.0
+    },
+    {
+      "name": "uses_idn",
+      "logical_type": "boolean",
+      "value": 0.0
+    },
+    {
+      "name": "has_non_default_port",
+      "logical_type": "boolean",
+      "value": 1.0
+    },
+    {
+      "name": "has_excessive_subdomains",
+      "logical_type": "boolean",
+      "value": 0.0
+    },
+    {
+      "name": "has_long_url",
+      "logical_type": "boolean",
+      "value": 0.0
+    },
+    {
+      "name": "has_unusual_path_separator",
+      "logical_type": "boolean",
+      "value": 0.0
+    },
+    {
+      "name": "is_known_shortener",
+      "logical_type": "boolean",
+      "value": 0.0
+    },
+    {
+      "name": "suspicious_token_count",
+      "logical_type": "non_negative_count",
+      "value": 4.0
+    },
+    {
+      "name": "mismatched_brand_count",
+      "logical_type": "non_negative_count",
+      "value": 1.0
+    }
+  ]
+}

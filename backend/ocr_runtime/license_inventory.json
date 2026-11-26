@@ -1,0 +1,98 @@
+{
+  "schema_version": "screenshot-ocr-license-inventory-1.0.0",
+  "engineering_status": "ENGINEERING_LICENSE_INVENTORY_PASS",
+  "redistribution_status": "HUMAN_LICENSE_REVIEW_REQUIRED",
+  "public_distribution_allowed": false,
+  "runtime_sbom_sha256": "a3e41236586f8e27859c0b3151c984b4216d2243235dddef1cdb94771566245f",
+  "components": [
+    {
+      "component": "ocr-entrypoint",
+      "version": "1.0.0",
+      "relationship": "project source",
+      "license_classification": "project-source-not-separately-licensed",
+      "notice_path": null,
+      "redistribution_note": "Requires project-owner review before external distribution."
+    },
+    {
+      "component": "tesseract",
+      "version": "5.5.3",
+      "relationship": "statically linked executable component",
+      "license_classification": "Apache-2.0",
+      "notice_path": "/usr/share/screenshot-ocr-governance/licenses/tesseract/LICENSE",
+      "notice_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "component": "tessdata-fast-eng",
+      "version": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "relationship": "runtime model data",
+      "license_classification": "Apache-2.0",
+      "notice_path": "/usr/share/screenshot-ocr-governance/licenses/tessdata-fast/LICENSE",
+      "notice_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "component": "leptonica",
+      "version": "1.82.0-3",
+      "relationship": "statically linked",
+      "license_classification": "BSD-2-Clause",
+      "notice_path": "/usr/share/screenshot-ocr-governance/licenses/leptonica/LICENSE",
+      "notice_sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+    },
+    {
+      "component": "libc6",
+      "version": "2.36-9+deb12u14",
+      "relationship": "dynamically linked runtime library and loader",
+      "license_classification": "multiple-see-Debian-copyright",
+      "notice_path": "/usr/share/screenshot-ocr-governance/licenses/libc6/copyright",
+      "notice_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987",
+      "standard_license_references": [
+        "GPL-2",
+        "LGPL-2.1"
+      ]
+    },
+    {
+      "component": "libgcc-s1",
+      "version": "12.2.0-14+deb12u1",
+      "relationship": "dynamically linked runtime support library",
+      "license_classification": "multiple-with-runtime-exceptions-see-Debian-copyright",
+      "notice_path": "/usr/share/screenshot-ocr-governance/licenses/libgcc-s1/copyright",
+      "notice_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3",
+      "standard_license_references": [
+        "Artistic",
+        "GFDL-1.2",
+        "GPL-2",
+        "GPL-3",
+        "LGPL-2.1"
+      ]
+    },
+    {
+      "component": "libstdc++6",
+      "version": "12.2.0-14+deb12u1",
+      "relationship": "dynamically linked C++ runtime library",
+      "license_classification": "multiple-with-runtime-exceptions-see-Debian-copyright",
+      "notice_path": "/usr/share/screenshot-ocr-governance/licenses/libstdc++6/copyright",
+      "notice_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3",
+      "standard_license_references": [
+        "Artistic",
+        "GFDL-1.2",
+        "GPL-2",
+        "GPL-3",
+        "LGPL-2.1"
+      ]
+    }
+  ],
+  "removed_components": [
+    "giflib",
+    "jbigkit",
+    "lerc",
+    "libdeflate",
+    "libjpeg-turbo",
+    "libpng1.6",
+    "libwebp",
+    "libzstd",
+    "openjpeg2",
+    "tiff",
+    "xz-utils",
+    "zlib"
+  ],
+  "interpretation_boundary": "This inventory is engineering evidence, not legal advice or public redistribution approval."
+}

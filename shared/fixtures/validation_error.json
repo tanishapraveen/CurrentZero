@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1.0",
+  "error": {
+    "code": "validation_error",
+    "message": "Check the submitted fields and try again.",
+    "request_id": "00000000000000000000000000000000",
+    "details": [
+      {
+        "field": "url",
+        "message": "Value error, Enter a URL without spaces or control characters",
+        "error_type": "value_error"
+      }
+    ]
+  }
+}

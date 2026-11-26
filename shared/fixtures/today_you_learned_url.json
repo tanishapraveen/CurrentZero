@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "analysis_id": "00000000-0000-4000-8000-000000000001",
+  "concepts": [
+    {
+      "concept_id": "safe_verification",
+      "title": "Check the request another way",
+      "takeaway": "Use contact information you already trust. Do not rely on details from the questionable request.",
+      "evidence_ids": [
+        "known_url_shortener"
+      ]
+    }
+  ],
+  "safe_habit": "Use a saved bookmark, official app, statement, or known phone number to check the request.",
+  "catalog_version": "education-catalog-1.2.0"
+}

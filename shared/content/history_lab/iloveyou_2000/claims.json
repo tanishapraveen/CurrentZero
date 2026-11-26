@@ -1,0 +1,244 @@
+{
+  "schema_version": "history-claims-1.0.0",
+  "sources": [
+    {
+      "id": "GAO-171",
+      "title": "ILOVEYOU Computer Virus Emphasizes Critical Need for Agency and Governmentwide Improvements",
+      "url": "https://www.gao.gov/assets/t-aimd-00-171.pdf",
+      "source_type": "contemporaneous_government_testimony",
+      "publication_date": "2000-05-10",
+      "access_date": "2026-10-09",
+      "reviewed_scope": "Printed pages 1-4 and recommendations on pages 6-7; not a forensic census."
+    },
+    {
+      "id": "GAO-181",
+      "title": "ILOVEYOU Computer Virus Highlights Need for Improved Alert and Coordination Capabilities",
+      "url": "https://www.gao.gov/assets/t-aimd-00-181.pdf",
+      "source_type": "contemporaneous_government_testimony",
+      "publication_date": "2000-05-18",
+      "access_date": "2026-10-09",
+      "reviewed_scope": "Printed pages 1-5: mechanism, international reports, response timeline and estimate uncertainty."
+    },
+    {
+      "id": "FBI-2001",
+      "title": "Cyber Security testimony by Leslie G. Wiser Jr.",
+      "url": "https://archives.fbi.gov/archives/news/testimony/cyber-security",
+      "source_type": "retrospective_government_testimony",
+      "publication_date": "2001-08-29",
+      "access_date": "2026-10-09",
+      "reviewed_scope": "ILOVEYOU / Love Bug case paragraph, not unrelated worm statistics."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "H01",
+      "wording": "Initial reports surfaced in Asia on May 4, 2000.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed p.2"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "This does not establish the exact first transmission, person or inbox.",
+      "pilot_use": true
+    },
+    {
+      "claim_id": "H02",
+      "wording": "ILOVEYOU spread rapidly across countries.",
+      "source_refs": [
+        {
+          "source_id": "GAO-181",
+          "locator": "printed pp.2-4"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "No exact global count, measured growth curve or country sequence is frozen.",
+      "pilot_use": true
+    },
+    {
+      "claim_id": "H03",
+      "wording": "Messages could appear to come from someone the recipient knew.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed p.1"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "Do not invent a sender name, private message, relationship or victim's thoughts.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H04",
+      "wording": "The attachment was a script file named LOVE-LETTER-FOR-YOU.TXT.VBS.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed p.1"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "Only inert lettering is allowed; no script file or executable sample.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H05",
+      "wording": "The email attachment had to be opened and allowed to run for this mechanism to act.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed pp.1-2"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "Receipt of email alone must not be shown as executing the attachment.",
+      "pilot_use": true
+    },
+    {
+      "claim_id": "H06",
+      "wording": "The affected program attempted to email copies through Outlook to address-book contacts.",
+      "source_refs": [
+        {
+          "source_id": "GAO-181",
+          "locator": "printed p.1"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "Contacts means the stored list of people someone could email; not automatic infection of every recipient.",
+      "pilot_use": true
+    },
+    {
+      "claim_id": "H07",
+      "wording": "It could overwrite or replace certain files.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed p.2"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "Do not imply every file or every computer was destroyed.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H08",
+      "wording": "Organizations experienced overloaded email and interrupted communications.",
+      "source_refs": [
+        {
+          "source_id": "GAO-181",
+          "locator": "printed pp.1,4"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "Impact differed across organizations; no universal shutdown claim.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H09",
+      "wording": "Some organizations took email or networks offline during their response.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed p.3"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "Not a counterfactual defense or guarantee; this describes reported actions.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H10",
+      "wording": "FBI testimony traced the source to the Philippines.",
+      "source_refs": [
+        {
+          "source_id": "FBI-2001",
+          "locator": "ILOVEYOU/Love Bug paragraph"
+        }
+      ],
+      "confidence": "moderate",
+      "status": "attributed_only",
+      "uncertainty": "Source attribution is not proof of the exact first transmission; no origin pinpoint or named-person scene in this spike.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H11",
+      "wording": "GAO reported widely differing loss estimates and could not validate an overall total.",
+      "source_refs": [
+        {
+          "source_id": "GAO-181",
+          "locator": "printed pp.4-5"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "Hold all exact damage totals. The often-repeated dramatic totals are not established facts here.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H12",
+      "wording": "Specific places appear in contemporaneous reports of impact.",
+      "source_refs": [
+        {
+          "source_id": "GAO-181",
+          "locator": "printed p.4"
+        }
+      ],
+      "confidence": "moderate",
+      "status": "held",
+      "uncertainty": "Named points, routes and timestamps are deliberately not used. Each needs a separate source-to-visual review.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H13",
+      "wording": "The incident exposed weaknesses in coordinated warning and information sharing.",
+      "source_refs": [
+        {
+          "source_id": "GAO-181",
+          "locator": "printed pp.1,5"
+        }
+      ],
+      "confidence": "high",
+      "status": "supported",
+      "uncertainty": "A reported institutional lesson, not a claim that one person or one action could prevent the event.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H14",
+      "wording": "The complete worldwide number of affected computers is not established by this ledger.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed pp.2-3"
+        }
+      ],
+      "confidence": "high",
+      "status": "held",
+      "uncertainty": "Reported hosts, messages, direct reports and infections are different measures. Do not turn them into a universal infection counter.",
+      "pilot_use": false
+    },
+    {
+      "claim_id": "H15",
+      "wording": "FBI testimony described legal and investigative aftermath in the Philippines.",
+      "source_refs": [
+        {
+          "source_id": "FBI-2001",
+          "locator": "ILOVEYOU/Love Bug paragraph"
+        }
+      ],
+      "confidence": "moderate",
+      "status": "held",
+      "uncertainty": "No legal dates or case-outcome copy frozen. Verify contemporaneous Philippine primary records before including such detail.",
+      "pilot_use": false
+    }
+  ]
+}

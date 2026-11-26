@@ -1,0 +1,30 @@
+{
+  "artwork_revision": "anchor-refinement-2",
+  "retrieved_at": "2026-10-09",
+  "geography": {
+    "publisher": "Natural Earth",
+    "dataset": "1:110m land, including major islands",
+    "repository_revision": "693f11422f4e08d2da4566b854dda53eb7c39fb3",
+    "revision_message": "v4.1.0 geojsons",
+    "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson/ne_110m_land.geojson",
+    "local_file": "ne_110m_land.geojson",
+    "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+    "bytes": 138160,
+    "license": "public domain",
+    "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "feature_count": 127,
+    "transform": "Natural Earth 1 projection, central meridian 0, scale 169, center 500/300; RDP tolerance 0.2 source pixels, coordinates rounded to 0.1px; relative encoding calculated from rounded absolute coordinates",
+    "historical_evidence": false,
+    "meaning": "Geographic base only; no political borders, outbreak markers, routes or intensity data. Land gradients are decorative."
+  },
+  "projection_formula": {
+    "source": "d3-geo naturalEarth1Raw",
+    "source_url": "https://github.com/d3/d3-geo/blob/main/src/projection/naturalEarth1.js",
+    "adapted_in": "scripts/build_history_artwork.py",
+    "license_file": "D3-GEO-LICENSE.txt",
+    "dependency_installed": false
+  },
+  "other_artwork": "Original project vectors. No third-party fonts, logos, user content, malware, stock imagery or AI-generated raster artwork.",
+  "jitter_authored": false,
+  "runtime_bundled": false
+}

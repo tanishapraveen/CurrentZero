@@ -1,0 +1,3389 @@
+{
+  "schema_version": "2.0.0",
+  "catalog_version": "learning-studio-catalog-2.0.0",
+  "locale": "en-US",
+  "concepts": [
+    {
+      "concept_id": "phishing_foundations",
+      "title": "Phishing foundations",
+      "summary": "Recognize how deceptive messages try to turn trust into an unsafe action.",
+      "v1_concept_ids": [
+        "development_limitations"
+      ]
+    },
+    {
+      "concept_id": "social_engineering",
+      "title": "Social engineering",
+      "summary": "Understand how attention, emotion, authority, and habit can influence decisions.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "risk_confidence",
+      "title": "Risk and confidence",
+      "summary": "Keep the estimated danger separate from how complete or reliable the available evidence is.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "verification_skills",
+      "title": "Safe verification",
+      "summary": "Check a claim through a contact method or destination you find independently.",
+      "v1_concept_ids": [
+        "safe_verification"
+      ]
+    },
+    {
+      "concept_id": "account_security",
+      "title": "Password and account security",
+      "summary": "Protect account credentials and respond safely when an account may be exposed.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "mfa",
+      "title": "Multi-factor authentication",
+      "summary": "Use an additional factor to reduce the harm of a stolen password without sharing approval codes.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "personal_information_safety",
+      "title": "Personal information safety",
+      "summary": "Recognize how ordinary personal details can support impersonation or account recovery abuse.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "url_analysis",
+      "title": "Suspicious URL analysis",
+      "summary": "Read destination structure before trusting familiar words elsewhere in an address.",
+      "v1_concept_ids": [
+        "url_structure"
+      ]
+    },
+    {
+      "concept_id": "domain_impersonation",
+      "title": "Domain impersonation",
+      "summary": "Notice lookalike names and misleading brand placement without assuming appearance proves ownership.",
+      "v1_concept_ids": [
+        "suspicious_domains"
+      ]
+    },
+    {
+      "concept_id": "urgency_pressure",
+      "title": "Urgency and pressure",
+      "summary": "Recognize language designed to reduce the time available for independent checking.",
+      "v1_concept_ids": [
+        "urgency_and_social_engineering"
+      ]
+    },
+    {
+      "concept_id": "credential_safety",
+      "title": "Credential requests",
+      "summary": "Treat unexpected password, verification-code, and sign-in requests as sensitive actions.",
+      "v1_concept_ids": [
+        "credential_requests"
+      ]
+    },
+    {
+      "concept_id": "payment_scams",
+      "title": "Payment scams",
+      "summary": "Pause when an unexpected request turns a problem, reward, or obligation into a payment.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "delivery_scams",
+      "title": "Delivery scams",
+      "summary": "Verify delivery problems through an independently opened carrier account or official contact route.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "qr_security",
+      "title": "QR-code security",
+      "summary": "Treat a QR code as concealed content that needs decoding and destination checks.",
+      "v1_concept_ids": [
+        "qr_code_risks"
+      ]
+    },
+    {
+      "concept_id": "message_impersonation",
+      "title": "Email and SMS impersonation",
+      "summary": "Evaluate identity claims using evidence beyond names, logos, and familiar wording.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "screenshot_scams",
+      "title": "Screenshot-based scams",
+      "summary": "Separate visible clues in a screenshot from technical checks that an image cannot provide.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "domain_structure",
+      "title": "Domain structure",
+      "summary": "Distinguish subdomains, registered domains, suffixes, paths, and queries.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "url_encoding",
+      "title": "URL encoding",
+      "summary": "Recognize that encoded characters can be normal while also making an address harder to inspect.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "idn_homoglyphs",
+      "title": "Homoglyphs and IDNs",
+      "summary": "Understand how visually similar Unicode characters can make different domains look alike.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "redirect_awareness",
+      "title": "Redirect awareness",
+      "summary": "Understand that shortened or redirecting links can conceal a later destination.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "supply_chain_security",
+      "title": "Supply-chain security",
+      "summary": "Understand how trust in a supplier or update can create downstream risk.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "malware_phishing",
+      "title": "Malware and phishing",
+      "summary": "Distinguish a delivery or persuasion method from harmful software behavior.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "network_security",
+      "title": "Network security basics",
+      "summary": "Use segmentation, least privilege, monitoring, and isolation as layered protections.",
+      "v1_concept_ids": []
+    },
+    {
+      "concept_id": "incident_response",
+      "title": "Incident response basics",
+      "summary": "Prioritize containment, trusted reporting, recovery, and evidence preservation after a suspected incident.",
+      "v1_concept_ids": []
+    }
+  ],
+  "paths": [
+    {
+      "path_id": "foundations",
+      "title": "Foundations",
+      "summary": "Build calm habits for recognizing deceptive requests and protecting accounts.",
+      "order": 1,
+      "lesson_ids": [
+        "phishing_basics",
+        "social_engineering_basics",
+        "risk_vs_confidence",
+        "safe_verification",
+        "password_account_security",
+        "mfa_basics",
+        "personal_information_safety"
+      ]
+    },
+    {
+      "path_id": "detection_skills",
+      "title": "Detection Skills",
+      "summary": "Practice reading URLs, messages, QR situations, and screenshots as structured evidence.",
+      "order": 2,
+      "lesson_ids": [
+        "suspicious_urls",
+        "lookalike_domains",
+        "urgency_and_pressure",
+        "credential_requests",
+        "payment_scams",
+        "delivery_scams",
+        "qr_phishing",
+        "message_impersonation",
+        "screenshot_scams"
+      ]
+    },
+    {
+      "path_id": "advanced",
+      "title": "Advanced",
+      "summary": "Explore deeper domain, network, supply-chain, and incident-response concepts.",
+      "order": 3,
+      "lesson_ids": [
+        "domain_structure",
+        "url_encoding",
+        "homoglyphs_idn",
+        "redirect_concepts",
+        "supply_chain_risk",
+        "malware_vs_phishing",
+        "network_security",
+        "incident_response_basics"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "phishing_basics",
+      "version": "1.1.0",
+      "path_id": "foundations",
+      "order": 1,
+      "title": "What phishing is",
+      "summary": "Learn how phishing uses a believable story to prompt an unsafe action.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [],
+      "concept_ids": [
+        "phishing_foundations"
+      ],
+      "components": [
+        {
+          "component_id": "phishing_basics_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "phishing_foundations"
+          ],
+          "heading": "Start here",
+          "body": "Phishing is a deceptive attempt to persuade someone to reveal information, send money, open harmful content, or take another unsafe action. A message can look polished and still be deceptive, so focus on the claim, the requested action, and how you can verify it."
+        },
+        {
+          "component_id": "phishing_basics_key_idea",
+          "kind": "KEY_IDEA",
+          "concept_ids": [
+            "phishing_foundations"
+          ],
+          "title": "Look past the costume",
+          "body": "A convincing appearance is part of the story, not proof of identity. Ask what the message wants you to do and whether you can verify the claim without following its instructions."
+        },
+        {
+          "component_id": "phishing_basics_practice",
+          "concept_ids": [
+            "phishing_foundations"
+          ],
+          "kind": "RED_FLAG_REVEAL",
+          "title": "Open the message clues",
+          "example_text": "Cloud Photos: Storage full. Sign in now with this button to keep every photo.",
+          "targets": [
+            {
+              "target_id": "claim",
+              "label": "Cloud Photos",
+              "explanation": "A familiar name is a claim, not proof of who sent it.",
+              "concept_id": "phishing_foundations"
+            },
+            {
+              "target_id": "pressure",
+              "label": "keep every photo",
+              "explanation": "Fear of losing photos can push someone to act quickly.",
+              "concept_id": "phishing_foundations"
+            },
+            {
+              "target_id": "action",
+              "label": "Sign in now",
+              "explanation": "The message asks for a sensitive action through its own route.",
+              "concept_id": "phishing_foundations"
+            }
+          ],
+          "text_alternative": "The message uses a familiar name, fear of loss, and a sign-in request."
+        },
+        {
+          "component_id": "phishing_basics_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "phishing_foundations"
+          ],
+          "question": "A storage warning asks you to sign in with a button in the message. What is the safest first step?",
+          "options": [
+            {
+              "answer_id": "button",
+              "text": "Use the button because the warning looks official"
+            },
+            {
+              "answer_id": "service",
+              "text": "Open the storage service from your saved app or bookmark"
+            },
+            {
+              "answer_id": "reply",
+              "text": "Reply and ask the sender if the button is real"
+            }
+          ],
+          "correct_answer_id": "service",
+          "explanation": "Open the real service yourself. That keeps the message from choosing where you sign in."
+        },
+        {
+          "component_id": "phishing_basics_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "phishing_foundations"
+          ],
+          "title": "Remember",
+          "points": [
+            "Phishing is about deceptive action, not just bad spelling.",
+            "Appearance alone does not authenticate a sender.",
+            "Verify sensitive requests independently."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Learn how phishing uses a believable story to prompt an unsafe action.",
+        "screen_reader_summary": "What phishing is. Learn how phishing uses a believable story to prompt an unsafe action. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "social_engineering_basics",
+      "version": "1.0.0",
+      "path_id": "foundations",
+      "order": 2,
+      "title": "Social engineering basics",
+      "summary": "See how an attacker may combine a hook, pressure, and a requested action.",
+      "estimated_minutes": 6,
+      "prerequisite_ids": [
+        "phishing_basics"
+      ],
+      "concept_ids": [
+        "social_engineering"
+      ],
+      "components": [
+        {
+          "component_id": "social_engineering_basics_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "social_engineering"
+          ],
+          "heading": "Start here",
+          "body": "Social engineering tries to shape a decision. A message may borrow trust, create a strong feeling, or make a strange request seem normal. One odd phrase does not prove phishing, so look at the whole message."
+        },
+        {
+          "component_id": "social_engineering_basics_practice",
+          "kind": "INTERACTIVE_EXAMPLE",
+          "concept_ids": [
+            "social_engineering"
+          ],
+          "title": "Make the call",
+          "prompt": "A school-looking message says your account closes today unless you confirm your password. Which response keeps you in control?",
+          "options": [
+            {
+              "answer_id": "reply",
+              "text": "Reply and ask whether it is real"
+            },
+            {
+              "answer_id": "link",
+              "text": "Use the supplied sign-in button"
+            },
+            {
+              "answer_id": "independent",
+              "text": "Open the school portal independently or contact the help desk using saved details"
+            }
+          ],
+          "best_answer_id": "independent",
+          "explanation": "Use a contact route you already trust. Do not let the message tell you how to check its own claim."
+        },
+        {
+          "component_id": "social_sequence",
+          "kind": "DIAGRAM",
+          "concept_ids": [
+            "social_engineering"
+          ],
+          "title": "How pressure can shape a decision",
+          "nodes": [
+            {
+              "node_id": "hook",
+              "label": "Hook",
+              "detail": "A familiar role or problem gets attention.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "pressure",
+              "label": "Pressure",
+              "detail": "A deadline or consequence shortens thinking time.",
+              "accent": "pink"
+            },
+            {
+              "node_id": "action",
+              "label": "Requested action",
+              "detail": "The message asks for a sensitive next step.",
+              "accent": "yellow"
+            },
+            {
+              "node_id": "defense",
+              "label": "Independent check",
+              "detail": "A trusted route puts the decision back in your hands.",
+              "accent": "green"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "hook",
+              "to_node_id": "pressure",
+              "label": "builds emotion"
+            },
+            {
+              "from_node_id": "pressure",
+              "to_node_id": "action",
+              "label": "pushes action"
+            },
+            {
+              "from_node_id": "action",
+              "to_node_id": "defense",
+              "label": "pause and verify"
+            }
+          ],
+          "text_alternative": "A four-step sequence: a familiar hook creates attention, pressure reduces thinking time, a sensitive action is requested, and an independent check interrupts the sender-controlled path."
+        },
+        {
+          "component_id": "social_red_flags",
+          "kind": "RED_FLAG_REVEAL",
+          "concept_ids": [
+            "social_engineering"
+          ],
+          "title": "Reveal the influence pattern",
+          "example_text": "School security: Your account closes today. Confirm your password now through this message.",
+          "targets": [
+            {
+              "target_id": "authority",
+              "label": "School security",
+              "explanation": "The message borrows the authority of a trusted institution without proving the sender's identity.",
+              "concept_id": "social_engineering"
+            },
+            {
+              "target_id": "deadline",
+              "label": "closes today",
+              "explanation": "The deadline may reduce time for independent checking.",
+              "concept_id": "social_engineering"
+            },
+            {
+              "target_id": "credentials",
+              "label": "Confirm your password",
+              "explanation": "A password request turns the story into a sensitive action.",
+              "concept_id": "social_engineering"
+            }
+          ],
+          "text_alternative": "The example combines an unverified authority claim, a same-day deadline, and a password request."
+        },
+        {
+          "component_id": "social_technical",
+          "kind": "TECHNICAL_DEEP_DIVE",
+          "concept_ids": [
+            "social_engineering"
+          ],
+          "title": "Technical Deep Dive",
+          "body": "A detector can identify linguistic and requested-action indicators, but those features are evidence rather than proof of intent. Confidence should fall when identity metadata or sender headers are unavailable."
+        },
+        {
+          "component_id": "social_try",
+          "kind": "TRY_THIS_SKILL",
+          "concept_ids": [
+            "social_engineering"
+          ],
+          "title": "Try this skill",
+          "description": "Analyze a synthetic message and compare its hook, pressure, requested action, and safe next step.",
+          "action_label": "Open SMS analyzer",
+          "internal_route": "/analyze/sms"
+        },
+        {
+          "component_id": "social_engineering_basics_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "social_engineering"
+          ],
+          "question": "A person claiming to be the principal asks for gift cards before a meeting ends. What should you do?",
+          "options": [
+            {
+              "answer_id": "buy",
+              "text": "Buy them now so you do not delay the meeting"
+            },
+            {
+              "answer_id": "verify",
+              "text": "Call the school office using a number you already trust"
+            },
+            {
+              "answer_id": "reply",
+              "text": "Reply to the message and ask for more details"
+            }
+          ],
+          "correct_answer_id": "verify",
+          "explanation": "The urgent request and borrowed authority create pressure. A separate school contact can verify the claim."
+        },
+        {
+          "component_id": "social_engineering_basics_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "social_engineering"
+          ],
+          "title": "Remember",
+          "points": [
+            "A hook attracts attention.",
+            "Pressure reduces time to think.",
+            "Independent verification breaks the sender-controlled path."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "See how an attacker may combine a hook, pressure, and a requested action.",
+        "screen_reader_summary": "Social engineering basics. See how an attacker may combine a hook, pressure, and a requested action. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "risk_vs_confidence",
+      "version": "1.1.0",
+      "path_id": "foundations",
+      "order": 3,
+      "title": "Risk vs Confidence",
+      "summary": "Understand why a result can estimate danger while remaining uncertain.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "phishing_basics"
+      ],
+      "concept_ids": [
+        "risk_confidence"
+      ],
+      "components": [
+        {
+          "component_id": "risk_vs_confidence_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "risk_confidence"
+          ],
+          "heading": "Start here",
+          "body": "Risk describes how concerning the observed pattern is. Confidence describes how complete and reliable the evidence is. A High Risk result can have limited confidence, and a Low Risk result never becomes a guarantee of safety."
+        },
+        {
+          "component_id": "risk_vs_confidence_practice",
+          "concept_ids": [
+            "risk_confidence"
+          ],
+          "kind": "FLASHCARD_SET",
+          "title": "Separate the two questions",
+          "cards": [
+            {
+              "front": "What could go wrong?",
+              "back": "That is risk: the possible harm.",
+              "card_id": "risk_vs_confidence_practice_card_1",
+              "concept_ids": [
+                "risk_confidence"
+              ],
+              "difficulty": "beginner"
+            },
+            {
+              "front": "How much evidence do we have?",
+              "back": "That is confidence: how certain the result can be.",
+              "card_id": "risk_vs_confidence_practice_card_2",
+              "concept_ids": [
+                "risk_confidence"
+              ],
+              "difficulty": "beginner"
+            }
+          ]
+        },
+        {
+          "component_id": "risk_vs_confidence_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "risk_confidence"
+          ],
+          "question": "A QR code asks for a payment, but you do not know who posted it. Which statement fits best?",
+          "options": [
+            {
+              "answer_id": "safe",
+              "text": "The missing details make it low risk"
+            },
+            {
+              "answer_id": "separate",
+              "text": "The payment request may be risky, while confidence about the sender is limited"
+            },
+            {
+              "answer_id": "proof",
+              "text": "Confidence is high because the code scans clearly"
+            }
+          ],
+          "correct_answer_id": "separate",
+          "explanation": "Risk describes possible harm. Confidence describes how much evidence is available. They are different."
+        },
+        {
+          "component_id": "risk_vs_confidence_remember",
+          "kind": "REMEMBER_CARD",
+          "concept_ids": [
+            "risk_confidence"
+          ],
+          "title": "Keep the two questions separate",
+          "takeaway": "Risk asks how concerning the evidence is. Confidence asks how much dependable evidence was available. Neither one guarantees safety."
+        },
+        {
+          "component_id": "risk_vs_confidence_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "risk_confidence"
+          ],
+          "title": "Remember",
+          "points": [
+            "Risk and confidence answer different questions.",
+            "Unavailable checks should be visible.",
+            "Low Risk is not the same as safe."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Understand why a result can estimate danger while remaining uncertain.",
+        "screen_reader_summary": "Risk vs Confidence. Understand why a result can estimate danger while remaining uncertain. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "safe_verification",
+      "version": "1.1.0",
+      "path_id": "foundations",
+      "order": 4,
+      "title": "Safe verification",
+      "summary": "Practice checking a claim without using contact details supplied by the claim.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "social_engineering_basics"
+      ],
+      "concept_ids": [
+        "verification_skills"
+      ],
+      "components": [
+        {
+          "component_id": "safe_verification_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "verification_skills"
+          ],
+          "heading": "Start here",
+          "body": "Independent verification means finding a trusted route yourself: a saved app, a bookmarked site, a number on a physical card, or a known person. Replying to the message or using its link keeps the sender in control of the check."
+        },
+        {
+          "component_id": "safe_verification_practice",
+          "kind": "INTERACTIVE_EXAMPLE",
+          "concept_ids": [
+            "verification_skills"
+          ],
+          "title": "Make the call",
+          "prompt": "A bank alert provides a phone number. What is the strongest verification route?",
+          "options": [
+            {
+              "answer_id": "provided",
+              "text": "Call the number in the alert"
+            },
+            {
+              "answer_id": "official",
+              "text": "Use the number on your bank card or open the saved banking app"
+            },
+            {
+              "answer_id": "reply",
+              "text": "Reply with a question"
+            }
+          ],
+          "best_answer_id": "official",
+          "explanation": "A route found independently is less likely to lead back to an impersonator."
+        },
+        {
+          "component_id": "safe_verification_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "verification_skills"
+          ],
+          "question": "A streaming-service alert says your card failed. How should you check it?",
+          "options": [
+            {
+              "answer_id": "saved",
+              "text": "Open the service from your saved app or bookmark"
+            },
+            {
+              "answer_id": "message",
+              "text": "Use the account button in the alert"
+            },
+            {
+              "answer_id": "reply",
+              "text": "Reply with the last four digits of your card"
+            }
+          ],
+          "correct_answer_id": "saved",
+          "explanation": "A saved route lets you check the claim without trusting the alert's link or reply address."
+        },
+        {
+          "component_id": "safe_verification_choice",
+          "kind": "MULTIPLE_CHOICE",
+          "concept_ids": [
+            "verification_skills"
+          ],
+          "question": "A school message asks you to call the number in the message about an account problem. Which choice is independent verification?",
+          "options": [
+            {
+              "answer_id": "message_number",
+              "text": "Call the number in the message"
+            },
+            {
+              "answer_id": "school_directory",
+              "text": "Use the number in the school's official directory"
+            },
+            {
+              "answer_id": "reply",
+              "text": "Reply and ask whether the message is real"
+            }
+          ],
+          "correct_answer_id": "school_directory",
+          "explanation": "The official directory gives you a route that the unverified message did not control."
+        },
+        {
+          "component_id": "safe_verification_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "verification_skills"
+          ],
+          "title": "Remember",
+          "points": [
+            "Do not let a suspicious message supply its own proof.",
+            "Use a route you already trust.",
+            "Report suspicious messages through official channels."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Practice checking a claim without using contact details supplied by the claim.",
+        "screen_reader_summary": "Safe verification. Practice checking a claim without using contact details supplied by the claim. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "password_account_security",
+      "version": "1.1.0",
+      "path_id": "foundations",
+      "order": 5,
+      "title": "Password and account security",
+      "summary": "Use a different password for each account and recover accounts through the real service.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "safe_verification"
+      ],
+      "concept_ids": [
+        "account_security"
+      ],
+      "components": [
+        {
+          "component_id": "password_account_security_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "account_security"
+          ],
+          "heading": "Start here",
+          "body": "A different password for each account limits the harm if one is stolen. A password manager can create and store strong passwords. If a password may be exposed, open the real service yourself, change it, and review recent sign-ins."
+        },
+        {
+          "component_id": "password_account_security_practice",
+          "concept_ids": [
+            "account_security"
+          ],
+          "kind": "DIAGRAM",
+          "title": "Recover in a safe order",
+          "nodes": [
+            {
+              "node_id": "real",
+              "label": "Open real service",
+              "detail": "Use a saved app or address, not the questionable page.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "change",
+              "label": "Change password",
+              "detail": "Create a new password that is not reused.",
+              "accent": "yellow"
+            },
+            {
+              "node_id": "review",
+              "label": "Review activity",
+              "detail": "Check sessions and recovery details, then report anything unfamiliar.",
+              "accent": "green"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "real",
+              "to_node_id": "change",
+              "label": "then"
+            },
+            {
+              "from_node_id": "change",
+              "to_node_id": "review",
+              "label": "then"
+            }
+          ],
+          "text_alternative": "Open the real service, change the password, and review recent account activity."
+        },
+        {
+          "component_id": "password_account_security_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "account_security"
+          ],
+          "question": "A site reports a breach, and you reused that password on your email. What should you do?",
+          "options": [
+            {
+              "answer_id": "email",
+              "text": "Change the email password through the real email service, then replace other reused copies"
+            },
+            {
+              "answer_id": "wait",
+              "text": "Change the breached site's password, but leave the reused email password"
+            },
+            {
+              "answer_id": "small",
+              "text": "Replace the old password with the same new password on every account"
+            }
+          ],
+          "correct_answer_id": "email",
+          "explanation": "Protect the most important reused account first, then give every account a different password."
+        },
+        {
+          "component_id": "password_account_security_scenario",
+          "kind": "SCENARIO_DECISION",
+          "concept_ids": [
+            "account_security"
+          ],
+          "title": "Choose a recovery move",
+          "scenario": "You entered a reused password into a page that may have been fake. What should you do first?",
+          "options": [
+            {
+              "answer_id": "official_reset",
+              "text": "Open the real service independently and change the password"
+            },
+            {
+              "answer_id": "wait",
+              "text": "Wait to see whether anything happens"
+            },
+            {
+              "answer_id": "fake_page",
+              "text": "Return to the questionable page to change it there"
+            }
+          ],
+          "recommended_answer_id": "official_reset",
+          "explanation": "Use the real service's recovery controls, then change that reused password anywhere else it was used."
+        },
+        {
+          "component_id": "password_account_security_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "account_security"
+          ],
+          "title": "Remember",
+          "points": [
+            "Use unique passwords.",
+            "Recover through the real service.",
+            "Review sessions and recovery settings after suspected exposure."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Use a different password for each account and recover accounts through the real service.",
+        "screen_reader_summary": "Password and account security. Use a different password for each account and recover accounts through the real service. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "mfa_basics",
+      "version": "1.0.0",
+      "path_id": "foundations",
+      "order": 6,
+      "title": "MFA basics",
+      "summary": "Learn how an extra sign-in step helps and why approval codes stay private.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "password_account_security"
+      ],
+      "concept_ids": [
+        "mfa"
+      ],
+      "components": [
+        {
+          "component_id": "mfa_basics_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "mfa"
+          ],
+          "heading": "Start here",
+          "body": "Multi-factor authentication, or MFA, adds another sign-in step after the password. It can stop some account attacks. Unexpected approval prompts and requests for your code can still be dangerous."
+        },
+        {
+          "component_id": "mfa_basics_practice",
+          "concept_ids": [
+            "mfa"
+          ],
+          "kind": "RED_FLAG_REVEAL",
+          "title": "Inspect the sign-in prompt",
+          "example_text": "Approve sign-in? Location: Unknown. Device: New browser. This request expires soon.",
+          "targets": [
+            {
+              "target_id": "unexpected",
+              "label": "Approve sign-in?",
+              "explanation": "You did not start a sign-in, so do not approve it.",
+              "concept_id": "mfa"
+            },
+            {
+              "target_id": "device",
+              "label": "New browser",
+              "explanation": "An unfamiliar device is another reason to review the account.",
+              "concept_id": "mfa"
+            },
+            {
+              "target_id": "pressure",
+              "label": "expires soon",
+              "explanation": "A short timer is not a reason to approve an unknown request.",
+              "concept_id": "mfa"
+            }
+          ],
+          "text_alternative": "The prompt is unexpected, names a new device, and uses a timer."
+        },
+        {
+          "component_id": "mfa_basics_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "mfa"
+          ],
+          "question": "Several sign-in approval prompts appear while you are not logging in. What should you do?",
+          "options": [
+            {
+              "answer_id": "deny",
+              "text": "Deny them and review the account in the official app"
+            },
+            {
+              "answer_id": "approve",
+              "text": "Approve one so the prompts stop"
+            },
+            {
+              "answer_id": "code",
+              "text": "Ask the person messaging you about the prompts whether to approve them"
+            }
+          ],
+          "correct_answer_id": "deny",
+          "explanation": "An unexpected approval request may mean someone has your password. Deny it and check the real account."
+        },
+        {
+          "component_id": "mfa_basics_cards",
+          "kind": "FLASHCARD_SET",
+          "concept_ids": [
+            "mfa"
+          ],
+          "title": "Quick MFA review",
+          "cards": [
+            {
+              "card_id": "mfa_factor_card",
+              "concept_ids": [
+                "mfa"
+              ],
+              "difficulty": "beginner",
+              "front": "What does MFA add to a password?",
+              "back": "A separate proof, such as a security key or device approval, that can reduce harm if the password is stolen."
+            },
+            {
+              "card_id": "mfa_prompt_card",
+              "concept_ids": [
+                "mfa"
+              ],
+              "difficulty": "beginner",
+              "front": "What should you do with an unexpected approval prompt?",
+              "back": "Deny it, then review the account through the official app or site."
+            }
+          ]
+        },
+        {
+          "component_id": "mfa_basics_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "mfa"
+          ],
+          "title": "Remember",
+          "points": [
+            "MFA adds protection but is not magic.",
+            "Never share one-time codes.",
+            "Treat unexpected prompts as a reason to investigate."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Learn how an extra sign-in step helps and why approval codes stay private.",
+        "screen_reader_summary": "MFA basics. Learn how an extra sign-in step helps and why approval codes stay private. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "personal_information_safety",
+      "version": "1.1.0",
+      "path_id": "foundations",
+      "order": 7,
+      "title": "Personal information safety",
+      "summary": "Recognize why ordinary details can become useful pieces of an impersonation attempt.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "social_engineering_basics"
+      ],
+      "concept_ids": [
+        "personal_information_safety"
+      ],
+      "components": [
+        {
+          "component_id": "personal_information_safety_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "personal_information_safety"
+          ],
+          "heading": "Start here",
+          "body": "An address, birth date, school, or family detail may seem less sensitive than a password. Combined with other information, it can help someone personalize a scam or attempt account recovery."
+        },
+        {
+          "component_id": "personal_information_safety_practice",
+          "kind": "INTERACTIVE_EXAMPLE",
+          "concept_ids": [
+            "personal_information_safety"
+          ],
+          "title": "Make the call",
+          "prompt": "An unknown caller already knows your name and asks for your birth date to verify you. What should you do?",
+          "options": [
+            {
+              "answer_id": "confirm",
+              "text": "Confirm it because they knew your name"
+            },
+            {
+              "answer_id": "independent",
+              "text": "End the call and contact the organization independently"
+            },
+            {
+              "answer_id": "partial",
+              "text": "Give only the month and day"
+            }
+          ],
+          "best_answer_id": "independent",
+          "explanation": "Known personal details do not authenticate the caller. Verify the organization through a trusted route."
+        },
+        {
+          "component_id": "personal_information_safety_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "personal_information_safety"
+          ],
+          "question": "A club form sent in a group chat asks for your government ID number. What is the safest response?",
+          "options": [
+            {
+              "answer_id": "form",
+              "text": "Enter it because the club name is familiar"
+            },
+            {
+              "answer_id": "known",
+              "text": "Ask the organizer through a school contact you already know"
+            },
+            {
+              "answer_id": "partial",
+              "text": "Enter only part of the number"
+            }
+          ],
+          "correct_answer_id": "known",
+          "explanation": "Check why sensitive information is needed before sharing any part of it."
+        },
+        {
+          "component_id": "personal_information_safety_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "personal_information_safety"
+          ],
+          "title": "Remember",
+          "points": [
+            "Familiar details do not prove identity.",
+            "Share only what is necessary.",
+            "Verify before continuing a sensitive conversation."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Recognize why ordinary details can become useful pieces of an impersonation attempt.",
+        "screen_reader_summary": "Personal information safety. Recognize why ordinary details can become useful pieces of an impersonation attempt. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "suspicious_urls",
+      "version": "1.0.0",
+      "path_id": "detection_skills",
+      "order": 1,
+      "title": "Suspicious URLs",
+      "summary": "Break a web address into meaningful parts and identify the actual destination.",
+      "estimated_minutes": 6,
+      "prerequisite_ids": [
+        "phishing_basics"
+      ],
+      "concept_ids": [
+        "url_analysis"
+      ],
+      "components": [
+        {
+          "component_id": "suspicious_urls_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "heading": "Start here",
+          "body": "A URL can contain reassuring words in a subdomain, path, or query. The registered domain is the central ownership clue, while the full address may reveal additional caution indicators. Passive structure checks do not verify who operates the site."
+        },
+        {
+          "component_id": "suspicious_urls_practice",
+          "kind": "INTERACTIVE_EXAMPLE",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "title": "Make the call",
+          "prompt": "In login.school.example.com, which portion is the registered domain?",
+          "options": [
+            {
+              "answer_id": "login",
+              "text": "login"
+            },
+            {
+              "answer_id": "school",
+              "text": "school.example.com"
+            },
+            {
+              "answer_id": "example",
+              "text": "example.com"
+            }
+          ],
+          "best_answer_id": "example",
+          "explanation": "For this reserved example, example.com is the registered domain; login.school is placed before it."
+        },
+        {
+          "component_id": "url_anatomy",
+          "kind": "DIAGRAM",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "title": "Read a URL in sections",
+          "nodes": [
+            {
+              "node_id": "scheme",
+              "label": "Scheme",
+              "detail": "How the request would be sent.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "subdomain",
+              "label": "Subdomain",
+              "detail": "Labels before the registered domain.",
+              "accent": "pink"
+            },
+            {
+              "node_id": "registered",
+              "label": "Registered domain",
+              "detail": "The central destination-ownership clue.",
+              "accent": "green"
+            },
+            {
+              "node_id": "path",
+              "label": "Path and query",
+              "detail": "Content after the host; brand words here do not identify the owner.",
+              "accent": "yellow"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "scheme",
+              "to_node_id": "subdomain",
+              "label": "then"
+            },
+            {
+              "from_node_id": "subdomain",
+              "to_node_id": "registered",
+              "label": "read toward"
+            },
+            {
+              "from_node_id": "registered",
+              "to_node_id": "path",
+              "label": "followed by"
+            }
+          ],
+          "text_alternative": "A URL is shown as scheme, subdomain, registered domain, then path and query. The registered domain is the central ownership clue."
+        },
+        {
+          "component_id": "url_red_flags",
+          "kind": "RED_FLAG_REVEAL",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "title": "Reveal the structural clues",
+          "example_text": "support.example.com.security-check.invalid/account",
+          "targets": [
+            {
+              "target_id": "brand_words",
+              "label": "support.example.com",
+              "explanation": "Familiar-looking words are placed in the subdomain area.",
+              "concept_id": "url_analysis"
+            },
+            {
+              "target_id": "real_domain",
+              "label": "security-check.invalid",
+              "explanation": "This is the registered domain in the synthetic example.",
+              "concept_id": "url_analysis"
+            },
+            {
+              "target_id": "path_word",
+              "label": "account",
+              "explanation": "A reassuring path word does not authenticate the destination.",
+              "concept_id": "url_analysis"
+            }
+          ],
+          "text_alternative": "The synthetic address places familiar words before the actual registered domain security-check.invalid and adds an account path."
+        },
+        {
+          "component_id": "url_technical",
+          "kind": "TECHNICAL_DEEP_DIVE",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "title": "Technical Deep Dive",
+          "body": "Registered-domain extraction uses a public-suffix-aware parser. It is more reliable than assuming the last two labels always form the registered domain, because public suffix structures vary."
+        },
+        {
+          "component_id": "url_try",
+          "kind": "TRY_THIS_SKILL",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "title": "Try this skill",
+          "description": "Paste a reserved documentation URL into the passive analyzer and compare the parsed hostname, registered domain, and unavailable checks.",
+          "action_label": "Open Link analyzer",
+          "internal_route": "/analyze/link"
+        },
+        {
+          "component_id": "suspicious_urls_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "question": "You see portal.school.example.account-help.invalid. Which part controls where it goes?",
+          "options": [
+            {
+              "answer_id": "school",
+              "text": "school.example"
+            },
+            {
+              "answer_id": "invalid",
+              "text": "account-help.invalid"
+            },
+            {
+              "answer_id": "portal",
+              "text": "portal"
+            }
+          ],
+          "correct_answer_id": "invalid",
+          "explanation": "Read from the end. The registered domain is account-help.invalid; the school-looking words come before it."
+        },
+        {
+          "component_id": "suspicious_urls_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "title": "Remember",
+          "points": [
+            "Read the hostname from right to left.",
+            "Find the registered domain before trusting brand words.",
+            "Never open a suspicious URL just to inspect it."
+          ]
+        }
+      ],
+      "game_links": [
+        "url_detective"
+      ],
+      "accessibility": {
+        "plain_language_summary": "Break a web address into meaningful parts and identify the actual destination.",
+        "screen_reader_summary": "Suspicious URLs. Break a web address into meaningful parts and identify the actual destination. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "lookalike_domains",
+      "version": "1.1.0",
+      "path_id": "detection_skills",
+      "order": 2,
+      "title": "Lookalike domains",
+      "summary": "Spot names designed to resemble a trusted brand without being its domain.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "suspicious_urls"
+      ],
+      "concept_ids": [
+        "domain_impersonation"
+      ],
+      "components": [
+        {
+          "component_id": "lookalike_domains_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "domain_impersonation"
+          ],
+          "heading": "Start here",
+          "body": "Lookalike domains may add words, swap characters, or place a brand name before an unrelated registered domain. Visual similarity is a reason to inspect carefully, not proof of who registered the address."
+        },
+        {
+          "component_id": "lookalike_domains_practice",
+          "kind": "INTERACTIVE_EXAMPLE",
+          "concept_ids": [
+            "domain_impersonation"
+          ],
+          "title": "Make the call",
+          "prompt": "Which address deserves more caution based on brand placement?",
+          "options": [
+            {
+              "answer_id": "plain",
+              "text": "account.example.com"
+            },
+            {
+              "answer_id": "misleading",
+              "text": "example.login-check.invalid"
+            },
+            {
+              "answer_id": "both",
+              "text": "Both are proven malicious"
+            }
+          ],
+          "best_answer_id": "misleading",
+          "explanation": "The brand-like word appears before the registered domain login-check.invalid. That structural clue deserves caution, though it does not prove intent."
+        },
+        {
+          "component_id": "lookalike_domains_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "domain_impersonation"
+          ],
+          "question": "Which clue matters most in library.example.net.verify-access.invalid?",
+          "options": [
+            {
+              "answer_id": "library",
+              "text": "It begins with library"
+            },
+            {
+              "answer_id": "domain",
+              "text": "The registered domain is verify-access.invalid"
+            },
+            {
+              "answer_id": "dots",
+              "text": "It has several dots"
+            }
+          ],
+          "correct_answer_id": "domain",
+          "explanation": "A familiar name before the registered domain can be used as a disguise."
+        },
+        {
+          "component_id": "lookalike_domains_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "domain_impersonation"
+          ],
+          "title": "Remember",
+          "points": [
+            "Brand words can appear anywhere in a URL.",
+            "The registered domain matters more than visual resemblance.",
+            "Use a known destination instead of the supplied link."
+          ]
+        }
+      ],
+      "game_links": [
+        "url_detective"
+      ],
+      "accessibility": {
+        "plain_language_summary": "Spot names designed to resemble a trusted brand without being its domain.",
+        "screen_reader_summary": "Lookalike domains. Spot names designed to resemble a trusted brand without being its domain. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "urgency_and_pressure",
+      "version": "1.1.0",
+      "path_id": "detection_skills",
+      "order": 3,
+      "title": "Urgency and pressure",
+      "summary": "Notice language that tries to shorten your decision time.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "social_engineering_basics"
+      ],
+      "concept_ids": [
+        "urgency_pressure"
+      ],
+      "components": [
+        {
+          "component_id": "urgency_and_pressure_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "urgency_pressure"
+          ],
+          "heading": "Start here",
+          "body": "Deadlines, threats, and limited-time rewards can push people to act before checking. Urgency can be legitimate, so combine the wording with the identity claim, requested action, and available technical evidence."
+        },
+        {
+          "component_id": "urgency_and_pressure_practice",
+          "concept_ids": [
+            "urgency_pressure"
+          ],
+          "kind": "RED_FLAG_REVEAL",
+          "title": "Find the pressure words",
+          "example_text": "FINAL NOTICE: Verify in 10 minutes or your account will be locked.",
+          "targets": [
+            {
+              "target_id": "final",
+              "label": "FINAL NOTICE",
+              "explanation": "The headline tries to raise alarm.",
+              "concept_id": "urgency_pressure"
+            },
+            {
+              "target_id": "timer",
+              "label": "in 10 minutes",
+              "explanation": "The short deadline reduces time to think.",
+              "concept_id": "urgency_pressure"
+            },
+            {
+              "target_id": "threat",
+              "label": "account will be locked",
+              "explanation": "The consequence adds fear to the request.",
+              "concept_id": "urgency_pressure"
+            }
+          ],
+          "text_alternative": "The message uses an alarm headline, a ten-minute deadline, and an account threat."
+        },
+        {
+          "component_id": "urgency_and_pressure_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "urgency_pressure"
+          ],
+          "question": "A payroll message says you have 15 minutes to fix your deposit. What is the safest move?",
+          "options": [
+            {
+              "answer_id": "pause",
+              "text": "Pause and open the payroll portal from the school or workplace site"
+            },
+            {
+              "answer_id": "link",
+              "text": "Use the message link before time runs out"
+            },
+            {
+              "answer_id": "details",
+              "text": "Reply with bank details so support can help"
+            }
+          ],
+          "correct_answer_id": "pause",
+          "explanation": "A deadline can make you rush. A trusted route lets you check without following the message."
+        },
+        {
+          "component_id": "urgency_and_pressure_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "urgency_pressure"
+          ],
+          "title": "Remember",
+          "points": [
+            "Pressure is a decision tactic, not proof.",
+            "Sensitive actions deserve a pause.",
+            "Independent verification is still useful when a deadline sounds real."
+          ]
+        }
+      ],
+      "game_links": [
+        "spot_the_red_flags"
+      ],
+      "accessibility": {
+        "plain_language_summary": "Notice language that tries to shorten your decision time.",
+        "screen_reader_summary": "Urgency and pressure. Notice language that tries to shorten your decision time. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "credential_requests",
+      "version": "1.1.0",
+      "path_id": "detection_skills",
+      "order": 4,
+      "title": "Credential requests",
+      "summary": "Treat passwords, sign-in prompts, and verification codes as high-impact requests.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "social_engineering_basics"
+      ],
+      "concept_ids": [
+        "credential_safety"
+      ],
+      "components": [
+        {
+          "component_id": "credential_requests_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "credential_safety"
+          ],
+          "heading": "Start here",
+          "body": "Credentials can unlock accounts and may be reused against other services. Legitimate support should not need your password or one-time approval code. Open the service yourself when a sign-in request is unexpected."
+        },
+        {
+          "component_id": "credential_requests_practice",
+          "concept_ids": [
+            "credential_safety"
+          ],
+          "kind": "RED_FLAG_REVEAL",
+          "title": "Find the secret being requested",
+          "example_text": "Support agent: Send me the six-digit code that just appeared so I can fix your account.",
+          "targets": [
+            {
+              "target_id": "role",
+              "label": "Support agent",
+              "explanation": "The role is claimed inside the same message.",
+              "concept_id": "credential_safety"
+            },
+            {
+              "target_id": "code",
+              "label": "six-digit code",
+              "explanation": "A sign-in code is private. Do not share it.",
+              "concept_id": "credential_safety"
+            },
+            {
+              "target_id": "reason",
+              "label": "fix your account",
+              "explanation": "A helpful-sounding reason does not make the request safe.",
+              "concept_id": "credential_safety"
+            }
+          ],
+          "text_alternative": "The sender claims to be support and asks for a private sign-in code."
+        },
+        {
+          "component_id": "credential_requests_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "credential_safety"
+          ],
+          "question": "A coworker asks for a one-time sign-in code in chat. What should you do?",
+          "options": [
+            {
+              "answer_id": "refuse",
+              "text": "Do not share it; contact the coworker another way"
+            },
+            {
+              "answer_id": "chat",
+              "text": "Share it because the name and photo match"
+            },
+            {
+              "answer_id": "later",
+              "text": "Share it after the code is almost expired"
+            }
+          ],
+          "correct_answer_id": "refuse",
+          "explanation": "A one-time code can unlock your account. Do not share it with another person."
+        },
+        {
+          "component_id": "credential_requests_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "credential_safety"
+          ],
+          "title": "Remember",
+          "points": [
+            "Passwords and codes are sensitive.",
+            "Unexpected sign-in links deserve caution.",
+            "Secure the account through official controls."
+          ]
+        }
+      ],
+      "game_links": [
+        "phish_or_legit"
+      ],
+      "accessibility": {
+        "plain_language_summary": "Treat passwords, sign-in prompts, and verification codes as high-impact requests.",
+        "screen_reader_summary": "Credential requests. Treat passwords, sign-in prompts, and verification codes as high-impact requests. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "payment_scams",
+      "version": "1.1.0",
+      "path_id": "detection_skills",
+      "order": 5,
+      "title": "Payment scams",
+      "summary": "Recognize when a small fee, reward, or threat is used to start a financial interaction.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "social_engineering_basics"
+      ],
+      "concept_ids": [
+        "payment_scams"
+      ],
+      "components": [
+        {
+          "component_id": "payment_scams_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "payment_scams"
+          ],
+          "heading": "Start here",
+          "body": "Payment scams may use believable invoices, refunds, prizes, or tiny fees. The amount does not determine legitimacy; check whether the request was expected and verify through the organization's real service."
+        },
+        {
+          "component_id": "payment_scams_practice",
+          "kind": "INTERACTIVE_EXAMPLE",
+          "concept_ids": [
+            "payment_scams"
+          ],
+          "title": "Make the call",
+          "prompt": "A prize message asks for a small processing fee. What is the best next step?",
+          "options": [
+            {
+              "answer_id": "pay",
+              "text": "Pay because the amount is small"
+            },
+            {
+              "answer_id": "verify",
+              "text": "Do not use the message; verify the promotion independently"
+            },
+            {
+              "answer_id": "card",
+              "text": "Send card details but not the security code"
+            }
+          ],
+          "best_answer_id": "verify",
+          "explanation": "Small amounts can lower hesitation and begin a larger scam. Verify independently before any payment."
+        },
+        {
+          "component_id": "payment_scams_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "payment_scams"
+          ],
+          "question": "A supplier email says future invoices must use a new bank account. What should you do?",
+          "options": [
+            {
+              "answer_id": "known",
+              "text": "Confirm the change with a known supplier contact before paying"
+            },
+            {
+              "answer_id": "email",
+              "text": "Use the new details because the invoice looks normal"
+            },
+            {
+              "answer_id": "reply",
+              "text": "Reply and ask the same email account to confirm"
+            }
+          ],
+          "correct_answer_id": "known",
+          "explanation": "Payment changes deserve a separate check with a contact you already trust."
+        },
+        {
+          "component_id": "payment_scams_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "payment_scams"
+          ],
+          "title": "Remember",
+          "points": [
+            "A small fee can still be a warning.",
+            "Unexpected rewards need verification.",
+            "Never send payment details to prove eligibility."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Recognize when a small fee, reward, or threat is used to start a financial interaction.",
+        "screen_reader_summary": "Payment scams. Recognize when a small fee, reward, or threat is used to start a financial interaction. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "delivery_scams",
+      "version": "1.1.0",
+      "path_id": "detection_skills",
+      "order": 6,
+      "title": "Delivery scams",
+      "summary": "Handle package problems without letting a message choose the destination.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "safe_verification"
+      ],
+      "concept_ids": [
+        "delivery_scams"
+      ],
+      "components": [
+        {
+          "component_id": "delivery_scams_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "delivery_scams"
+          ],
+          "heading": "Start here",
+          "body": "Delivery scams often pair an expected everyday event with a deadline or small fee. A short link and vague package details add uncertainty. Open the carrier's saved app or type its known address yourself."
+        },
+        {
+          "component_id": "delivery_scams_practice",
+          "concept_ids": [
+            "delivery_scams"
+          ],
+          "kind": "RED_FLAG_REVEAL",
+          "title": "Inspect the delivery text",
+          "example_text": "Package held. Pay a small redelivery fee today: bit dot ly slash parcel-help",
+          "targets": [
+            {
+              "target_id": "problem",
+              "label": "Package held",
+              "explanation": "An unexpected problem gets attention.",
+              "concept_id": "delivery_scams"
+            },
+            {
+              "target_id": "fee",
+              "label": "Pay a small redelivery fee",
+              "explanation": "A small payment can still expose card details.",
+              "concept_id": "delivery_scams"
+            },
+            {
+              "target_id": "short",
+              "label": "bit dot ly",
+              "explanation": "The shortened address hides the final destination.",
+              "concept_id": "delivery_scams"
+            }
+          ],
+          "text_alternative": "The text uses a delivery problem, a fee, and a shortened destination."
+        },
+        {
+          "component_id": "delivery_scams_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "delivery_scams"
+          ],
+          "question": "A door tag has a QR code for a delivery fee you did not expect. What should you do?",
+          "options": [
+            {
+              "answer_id": "app",
+              "text": "Check your orders in the carrier's official app or site"
+            },
+            {
+              "answer_id": "scan",
+              "text": "Scan it because it is printed on a tag"
+            },
+            {
+              "answer_id": "pay",
+              "text": "Pay first and dispute it later"
+            }
+          ],
+          "correct_answer_id": "app",
+          "explanation": "Unexpected fees and QR codes need a separate check through the real carrier."
+        },
+        {
+          "component_id": "delivery_scams_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "delivery_scams"
+          ],
+          "title": "Remember",
+          "points": [
+            "Delivery stories are common because they feel routine.",
+            "Short links conceal the destination.",
+            "Verify through your own tracking record."
+          ]
+        }
+      ],
+      "game_links": [
+        "what_would_you_do"
+      ],
+      "accessibility": {
+        "plain_language_summary": "Handle package problems without letting a message choose the destination.",
+        "screen_reader_summary": "Delivery scams. Handle package problems without letting a message choose the destination. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "qr_phishing",
+      "version": "1.0.0",
+      "path_id": "detection_skills",
+      "order": 7,
+      "title": "QR phishing",
+      "summary": "Understand what a QR code hides and how passive analysis helps.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "suspicious_urls"
+      ],
+      "concept_ids": [
+        "qr_security"
+      ],
+      "components": [
+        {
+          "component_id": "qr_phishing_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "qr_security"
+          ],
+          "heading": "Start here",
+          "body": "A QR code is a container for text, a URL, or another action. You cannot judge its destination from the pattern alone. Decode it without automatically opening the result, then inspect the content and URL structure."
+        },
+        {
+          "component_id": "qr_phishing_practice",
+          "concept_ids": [
+            "qr_security"
+          ],
+          "kind": "DIAGRAM",
+          "title": "Pause before scanning",
+          "nodes": [
+            {
+              "node_id": "place",
+              "label": "Check the setting",
+              "detail": "Look for stickers, damage, or a code placed over another code.",
+              "accent": "yellow"
+            },
+            {
+              "node_id": "preview",
+              "label": "Read the preview",
+              "detail": "Check the shown destination before opening it.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "route",
+              "label": "Use a trusted route",
+              "detail": "If money or sign-in is involved, use the official app or ask staff.",
+              "accent": "green"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "place",
+              "to_node_id": "preview",
+              "label": "then"
+            },
+            {
+              "from_node_id": "preview",
+              "to_node_id": "route",
+              "label": "if unsure"
+            }
+          ],
+          "text_alternative": "Check where the QR code appears, read the preview, and use a trusted route for sensitive actions."
+        },
+        {
+          "component_id": "qr_phishing_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "qr_security"
+          ],
+          "question": "A restaurant table has a QR sticker covering the printed menu code. What should you do?",
+          "options": [
+            {
+              "answer_id": "staff",
+              "text": "Ask staff for the menu or use the restaurant's known site"
+            },
+            {
+              "answer_id": "scan",
+              "text": "Scan it because it is inside the restaurant"
+            },
+            {
+              "answer_id": "camera",
+              "text": "Check that the scanned address starts with HTTPS, then use it"
+            }
+          ],
+          "correct_answer_id": "staff",
+          "explanation": "A sticker can replace the original code. Ask for another trusted way to reach the menu."
+        },
+        {
+          "component_id": "qr_phishing_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "qr_security"
+          ],
+          "title": "Remember",
+          "points": [
+            "QR appearance does not reveal destination.",
+            "Decode without opening automatically.",
+            "Physical placement and context can add useful caution."
+          ]
+        }
+      ],
+      "game_links": [
+        "phish_or_legit"
+      ],
+      "accessibility": {
+        "plain_language_summary": "Understand what a QR code hides and how passive analysis helps.",
+        "screen_reader_summary": "QR phishing. Understand what a QR code hides and how passive analysis helps. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "message_impersonation",
+      "version": "1.1.0",
+      "path_id": "detection_skills",
+      "order": 8,
+      "title": "Email and SMS impersonation",
+      "summary": "Evaluate identity claims using evidence beyond a display name or message style.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "social_engineering_basics"
+      ],
+      "concept_ids": [
+        "message_impersonation"
+      ],
+      "components": [
+        {
+          "component_id": "message_impersonation_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "message_impersonation"
+          ],
+          "heading": "Start here",
+          "body": "A sender can copy names, logos, signatures, and conversation tone. Without complete headers or a known contact route, those cues may support a story but cannot authenticate it."
+        },
+        {
+          "component_id": "message_impersonation_practice",
+          "concept_ids": [
+            "message_impersonation"
+          ],
+          "kind": "RED_FLAG_REVEAL",
+          "title": "Separate the name from the proof",
+          "example_text": "Coach Rivera (new number): I am in a meeting. Buy two gift cards now and send the codes here.",
+          "targets": [
+            {
+              "target_id": "new",
+              "label": "new number",
+              "explanation": "The contact route is unfamiliar.",
+              "concept_id": "message_impersonation"
+            },
+            {
+              "target_id": "busy",
+              "label": "I am in a meeting",
+              "explanation": "The story discourages a normal call.",
+              "concept_id": "message_impersonation"
+            },
+            {
+              "target_id": "cards",
+              "label": "send the codes",
+              "explanation": "Gift-card codes work like cash and are hard to recover.",
+              "concept_id": "message_impersonation"
+            }
+          ],
+          "text_alternative": "The message uses a new number, blocks a phone call, and asks for gift-card codes."
+        },
+        {
+          "component_id": "message_impersonation_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "message_impersonation"
+          ],
+          "question": "A new number uses your coach's name and asks you to buy gift cards. How should you verify it?",
+          "options": [
+            {
+              "answer_id": "known",
+              "text": "Call the coach using the number already saved in your contacts"
+            },
+            {
+              "answer_id": "reply",
+              "text": "Reply to the new number and ask if it is really them"
+            },
+            {
+              "answer_id": "logo",
+              "text": "Trust it if the profile photo matches"
+            }
+          ],
+          "correct_answer_id": "known",
+          "explanation": "Names and photos can be copied. Use contact details you already trust."
+        },
+        {
+          "component_id": "message_impersonation_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "message_impersonation"
+          ],
+          "title": "Remember",
+          "points": [
+            "Display names are claims, not proof.",
+            "Unusual requests deserve a second channel.",
+            "Missing headers should lower confidence."
+          ]
+        }
+      ],
+      "game_links": [
+        "spot_the_red_flags"
+      ],
+      "accessibility": {
+        "plain_language_summary": "Evaluate identity claims using evidence beyond a display name or message style.",
+        "screen_reader_summary": "Email and SMS impersonation. Evaluate identity claims using evidence beyond a display name or message style. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "screenshot_scams",
+      "version": "1.1.0",
+      "path_id": "detection_skills",
+      "order": 9,
+      "title": "Screenshot-based scams",
+      "summary": "Use visible screenshot clues while recognizing what an image cannot prove.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "risk_vs_confidence"
+      ],
+      "concept_ids": [
+        "screenshot_scams"
+      ],
+      "components": [
+        {
+          "component_id": "screenshot_scams_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "screenshot_scams"
+          ],
+          "heading": "Start here",
+          "body": "A screenshot can preserve visible wording, URLs, QR codes, and layout clues. It usually cannot provide sender headers, live destination behavior, or proof that the image was not edited."
+        },
+        {
+          "component_id": "screenshot_scams_practice",
+          "concept_ids": [
+            "screenshot_scams"
+          ],
+          "kind": "FLASHCARD_SET",
+          "title": "What a picture can and cannot prove",
+          "cards": [
+            {
+              "front": "A screenshot shows a lock icon.",
+              "back": "It proves only that the picture contains a lock icon.",
+              "card_id": "screenshot_scams_practice_card_1",
+              "concept_ids": [
+                "screenshot_scams"
+              ],
+              "difficulty": "beginner"
+            },
+            {
+              "front": "A screenshot shows 'Payment sent.'",
+              "back": "Check the real account. Images can be old or edited.",
+              "card_id": "screenshot_scams_practice_card_2",
+              "concept_ids": [
+                "screenshot_scams"
+              ],
+              "difficulty": "beginner"
+            }
+          ]
+        },
+        {
+          "component_id": "screenshot_scams_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "screenshot_scams"
+          ],
+          "question": "A screenshot shows that an invoice was paid. What can you safely conclude?",
+          "options": [
+            {
+              "answer_id": "image",
+              "text": "Only that the image shows a paid status"
+            },
+            {
+              "answer_id": "money",
+              "text": "The money is definitely in the account"
+            },
+            {
+              "answer_id": "sender",
+              "text": "The sender owns the account shown"
+            }
+          ],
+          "correct_answer_id": "image",
+          "explanation": "A screenshot can be old or edited. Check the real account before trusting the payment claim."
+        },
+        {
+          "component_id": "screenshot_scams_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "screenshot_scams"
+          ],
+          "title": "Remember",
+          "points": [
+            "Screenshots provide visible, not live, evidence.",
+            "Unavailable checks should be named.",
+            "Do not mistake polished design for authentication."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Use visible screenshot clues while recognizing what an image cannot prove.",
+        "screen_reader_summary": "Screenshot-based scams. Use visible screenshot clues while recognizing what an image cannot prove. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "domain_structure",
+      "version": "1.1.0",
+      "path_id": "advanced",
+      "order": 1,
+      "title": "Domain structure",
+      "summary": "Learn how suffixes, registered domains, and subdomains relate.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "suspicious_urls"
+      ],
+      "concept_ids": [
+        "domain_structure"
+      ],
+      "components": [
+        {
+          "component_id": "domain_structure_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "domain_structure"
+          ],
+          "heading": "Start here",
+          "body": "In a hostname, the public suffix appears at the right. The registered domain combines the registrable label with that suffix. Labels further left are subdomains controlled under that registered domain."
+        },
+        {
+          "component_id": "domain_structure_practice",
+          "concept_ids": [
+            "domain_structure"
+          ],
+          "kind": "DIAGRAM",
+          "title": "Read the address from the end",
+          "nodes": [
+            {
+              "node_id": "suffix",
+              "label": ".org",
+              "detail": "This is the ending, sometimes called the public suffix.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "registered",
+              "label": "example.org",
+              "detail": "This registered domain usually tells you who controls the address.",
+              "accent": "yellow"
+            },
+            {
+              "node_id": "sub",
+              "label": "files.portal",
+              "detail": "These subdomains come before the registered domain.",
+              "accent": "pink"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "suffix",
+              "to_node_id": "registered",
+              "label": "add owner label"
+            },
+            {
+              "from_node_id": "registered",
+              "to_node_id": "sub",
+              "label": "then read left"
+            }
+          ],
+          "text_alternative": "In files.portal.example.org, example.org is the registered domain and files.portal is the subdomain."
+        },
+        {
+          "component_id": "domain_structure_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "domain_structure"
+          ],
+          "question": "In alerts.accounts.example.org, which part is the registered domain?",
+          "options": [
+            {
+              "answer_id": "registered",
+              "text": "example.org"
+            },
+            {
+              "answer_id": "subdomain",
+              "text": "alerts.accounts"
+            },
+            {
+              "answer_id": "suffix",
+              "text": "org"
+            }
+          ],
+          "correct_answer_id": "registered",
+          "explanation": "example.org is the registered domain. The words before it are subdomains."
+        },
+        {
+          "component_id": "domain_structure_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "domain_structure"
+          ],
+          "title": "Remember",
+          "points": [
+            "Structure is read from the right.",
+            "Subdomains do not change the registered domain.",
+            "Paths and queries are not hostname ownership."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Learn how suffixes, registered domains, and subdomains relate.",
+        "screen_reader_summary": "Domain structure. Learn how suffixes, registered domains, and subdomains relate. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "url_encoding",
+      "version": "1.0.0",
+      "path_id": "advanced",
+      "order": 2,
+      "title": "URL encoding",
+      "summary": "Understand why percent-encoded characters appear and when they deserve extra inspection.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "domain_structure"
+      ],
+      "concept_ids": [
+        "url_encoding"
+      ],
+      "components": [
+        {
+          "component_id": "url_encoding_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "url_encoding"
+          ],
+          "heading": "Start here",
+          "body": "URLs use percent encoding to represent characters that may not appear directly. Encoding can be normal, but heavy or unexpected encoding may make a destination or path harder to read. Decode only with safe local tools."
+        },
+        {
+          "component_id": "url_encoding_practice",
+          "concept_ids": [
+            "url_encoding"
+          ],
+          "kind": "FLASHCARD_SET",
+          "title": "Decode the clue",
+          "cards": [
+            {
+              "front": "%20",
+              "back": "Often represents a space. It is not dangerous by itself.",
+              "card_id": "url_encoding_practice_card_1",
+              "concept_ids": [
+                "url_encoding"
+              ],
+              "difficulty": "beginner"
+            },
+            {
+              "front": "%2F",
+              "back": "Often represents a slash. Check whether encoding hides the real structure.",
+              "card_id": "url_encoding_practice_card_2",
+              "concept_ids": [
+                "url_encoding"
+              ],
+              "difficulty": "beginner"
+            }
+          ]
+        },
+        {
+          "component_id": "url_encoding_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "url_encoding"
+          ],
+          "question": "A long link contains %2F. What should you do with that clue?",
+          "options": [
+            {
+              "answer_id": "context",
+              "text": "Treat it as one clue and inspect the rest of the URL"
+            },
+            {
+              "answer_id": "proof",
+              "text": "Use the percent codes as the main reason to reject the link"
+            },
+            {
+              "answer_id": "safe",
+              "text": "Recognize the code and stop checking the rest of the address"
+            }
+          ],
+          "correct_answer_id": "context",
+          "explanation": "Encoding has normal uses. It matters more when it helps hide other suspicious parts."
+        },
+        {
+          "component_id": "url_encoding_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "url_encoding"
+          ],
+          "title": "Remember",
+          "points": [
+            "Encoding is not automatically malicious.",
+            "Obfuscation and normal formatting can look similar.",
+            "Use passive analysis instead of visiting the destination."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Understand why percent-encoded characters appear and when they deserve extra inspection.",
+        "screen_reader_summary": "URL encoding. Understand why percent-encoded characters appear and when they deserve extra inspection. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "homoglyphs_idn",
+      "version": "1.1.0",
+      "path_id": "advanced",
+      "order": 3,
+      "title": "Homoglyphs and IDNs",
+      "summary": "See how different Unicode characters can look nearly identical.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "domain_structure"
+      ],
+      "concept_ids": [
+        "idn_homoglyphs"
+      ],
+      "components": [
+        {
+          "component_id": "homoglyphs_idn_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "idn_homoglyphs"
+          ],
+          "heading": "Start here",
+          "body": "Internationalized domain names allow many languages to work on the web. Some characters from different writing systems resemble one another, which can be abused for lookalikes. Safe normalization makes the underlying representation visible without treating all IDNs as dangerous."
+        },
+        {
+          "component_id": "homoglyphs_idn_practice",
+          "kind": "INTERACTIVE_EXAMPLE",
+          "concept_ids": [
+            "idn_homoglyphs"
+          ],
+          "title": "Make the call",
+          "prompt": "What is the safest interpretation of a Unicode domain?",
+          "options": [
+            {
+              "answer_id": "malicious",
+              "text": "All Unicode domains are malicious"
+            },
+            {
+              "answer_id": "inspect",
+              "text": "Normalize and inspect it while considering context"
+            },
+            {
+              "answer_id": "safe",
+              "text": "Unicode proves the owner is verified"
+            }
+          ],
+          "best_answer_id": "inspect",
+          "explanation": "Many IDNs are legitimate. Normalization helps reveal structure while avoiding unfair assumptions."
+        },
+        {
+          "component_id": "homoglyphs_idn_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "idn_homoglyphs"
+          ],
+          "question": "A domain looks familiar, but one letter comes from another writing system. What is safest?",
+          "options": [
+            {
+              "answer_id": "known",
+              "text": "Type the known address yourself or use a saved app"
+            },
+            {
+              "answer_id": "looks",
+              "text": "Trust it because the word looks right"
+            },
+            {
+              "answer_id": "ban",
+              "text": "Assume every international domain is harmful"
+            }
+          ],
+          "correct_answer_id": "known",
+          "explanation": "Lookalike letters deserve care, but they do not make every international domain malicious."
+        },
+        {
+          "component_id": "homoglyphs_idn_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "idn_homoglyphs"
+          ],
+          "title": "Remember",
+          "points": [
+            "Visual similarity can hide different characters.",
+            "IDNs support legitimate languages.",
+            "Normalize safely and avoid blanket labels."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "See how different Unicode characters can look nearly identical.",
+        "screen_reader_summary": "Homoglyphs and IDNs. See how different Unicode characters can look nearly identical. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "redirect_concepts",
+      "version": "1.1.0",
+      "path_id": "advanced",
+      "order": 4,
+      "title": "Redirect concepts",
+      "summary": "Understand how one URL can lead to another destination.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "suspicious_urls"
+      ],
+      "concept_ids": [
+        "redirect_awareness"
+      ],
+      "components": [
+        {
+          "component_id": "redirect_concepts_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "redirect_awareness"
+          ],
+          "heading": "Start here",
+          "body": "Redirects are common for sign-in flows, marketing, and shortened links. They can also conceal where a click eventually leads. Passive analysis can flag a known shortener but cannot reveal the final destination without controlled active inspection."
+        },
+        {
+          "component_id": "redirect_concepts_practice",
+          "concept_ids": [
+            "redirect_awareness"
+          ],
+          "kind": "DIAGRAM",
+          "title": "What a redirect changes",
+          "nodes": [
+            {
+              "node_id": "shown",
+              "label": "Shown link",
+              "detail": "This is the address you can see first.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "redirect",
+              "label": "Redirect",
+              "detail": "The server may send the browser somewhere else.",
+              "accent": "yellow"
+            },
+            {
+              "node_id": "final",
+              "label": "Final destination",
+              "detail": "If it was not checked, it must stay unknown.",
+              "accent": "pink"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "shown",
+              "to_node_id": "redirect",
+              "label": "may lead to"
+            },
+            {
+              "from_node_id": "redirect",
+              "to_node_id": "final",
+              "label": "lands at"
+            }
+          ],
+          "text_alternative": "A shown link may redirect to a different final destination. If no redirect check ran, the final destination is unknown."
+        },
+        {
+          "component_id": "redirect_concepts_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "redirect_awareness"
+          ],
+          "question": "A short link hides its final destination, and the app does not follow it. How should the result describe that?",
+          "options": [
+            {
+              "answer_id": "unknown",
+              "text": "The final destination was not checked"
+            },
+            {
+              "answer_id": "safe",
+              "text": "The short-link service has checked the final website"
+            },
+            {
+              "answer_id": "malicious",
+              "text": "A hidden destination is enough to confirm a scam"
+            }
+          ],
+          "correct_answer_id": "unknown",
+          "explanation": "An unavailable check should stay unavailable. It should not become a safety claim."
+        },
+        {
+          "component_id": "redirect_concepts_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "redirect_awareness"
+          ],
+          "title": "Remember",
+          "points": [
+            "Redirects can be legitimate or deceptive.",
+            "Shorteners reduce destination visibility.",
+            "Passive-only limitations must remain explicit."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Understand how one URL can lead to another destination.",
+        "screen_reader_summary": "Redirect concepts. Understand how one URL can lead to another destination. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "supply_chain_risk",
+      "version": "1.0.0",
+      "path_id": "advanced",
+      "order": 5,
+      "title": "Supply-chain risk",
+      "summary": "See how one trusted supplier can affect many customers.",
+      "estimated_minutes": 6,
+      "prerequisite_ids": [
+        "network_security"
+      ],
+      "concept_ids": [
+        "supply_chain_security"
+      ],
+      "components": [
+        {
+          "component_id": "supply_chain_risk_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "heading": "Start here",
+          "body": "Organizations depend on software, services, and vendors. If a trusted part of that chain is compromised, risk may reach customers that did not directly interact with the original attacker. Layered controls help limit that trust."
+        },
+        {
+          "component_id": "supply_chain_risk_practice",
+          "kind": "INTERACTIVE_EXAMPLE",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "title": "Make the call",
+          "prompt": "Which control best limits what a compromised vendor account can reach?",
+          "options": [
+            {
+              "answer_id": "shared",
+              "text": "Give vendors broad shared access"
+            },
+            {
+              "answer_id": "least",
+              "text": "Use least privilege, segmentation, and monitoring"
+            },
+            {
+              "answer_id": "trust",
+              "text": "Skip monitoring for trusted suppliers"
+            }
+          ],
+          "best_answer_id": "least",
+          "explanation": "Trust does not remove the need to limit access and watch for unusual behavior."
+        },
+        {
+          "component_id": "supply_chain_flow",
+          "kind": "DIAGRAM",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "title": "Trust can travel downstream",
+          "nodes": [
+            {
+              "node_id": "supplier",
+              "label": "Supplier",
+              "detail": "Creates software or provides access.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "update",
+              "label": "Trusted update or service",
+              "detail": "Organizations accept it through an established relationship.",
+              "accent": "yellow"
+            },
+            {
+              "node_id": "organizations",
+              "label": "Organizations",
+              "detail": "Multiple customers may depend on the same component.",
+              "accent": "pink"
+            },
+            {
+              "node_id": "layers",
+              "label": "Layered defenses",
+              "detail": "Integrity checks, least privilege, and monitoring limit trust.",
+              "accent": "green"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "supplier",
+              "to_node_id": "update",
+              "label": "provides"
+            },
+            {
+              "from_node_id": "update",
+              "to_node_id": "organizations",
+              "label": "reaches"
+            },
+            {
+              "from_node_id": "organizations",
+              "to_node_id": "layers",
+              "label": "protected by"
+            }
+          ],
+          "text_alternative": "A supplier provides a trusted update or service to organizations. Integrity checks, least privilege, and monitoring add defenses around that trusted relationship."
+        },
+        {
+          "component_id": "supply_red_flags",
+          "kind": "RED_FLAG_REVEAL",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "title": "Reveal the trust assumptions",
+          "example_text": "A long-approved vendor account can reach every internal system, and its activity is excluded from alerts.",
+          "targets": [
+            {
+              "target_id": "broad_access",
+              "label": "reach every internal system",
+              "explanation": "Broad access increases the possible impact of one compromised relationship.",
+              "concept_id": "supply_chain_security"
+            },
+            {
+              "target_id": "monitoring_gap",
+              "label": "excluded from alerts",
+              "explanation": "Trust should not remove independent monitoring.",
+              "concept_id": "supply_chain_security"
+            }
+          ],
+          "text_alternative": "The example shows two risk multipliers: overly broad vendor access and a monitoring exception."
+        },
+        {
+          "component_id": "supply_technical",
+          "kind": "TECHNICAL_DEEP_DIVE",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "title": "Technical Deep Dive",
+          "body": "Software provenance, signed builds, restricted service identities, segmented access, and behavioral monitoring address different parts of supply-chain risk. A signature confirms integrity only relative to the signing process; it does not make every upstream process trustworthy."
+        },
+        {
+          "component_id": "supply_history",
+          "kind": "HISTORICAL_CONNECTION",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "title": "History connection",
+          "body": "The Cyber History Lab will later examine a documented software supply-chain incident. This lesson stays conceptual and does not claim that every affected customer experienced the same follow-on activity.",
+          "incident_id": "solarwinds_2020"
+        },
+        {
+          "component_id": "supply_try",
+          "kind": "TRY_THIS_SKILL",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "title": "Try this skill",
+          "description": "Review safe verification again and compare individual-message trust with organizational supplier trust.",
+          "action_label": "Review safe verification",
+          "internal_route": "/learn/lesson/safe_verification"
+        },
+        {
+          "component_id": "supply_chain_risk_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "question": "A vendor sends an unexpected update. Which plan limits possible harm?",
+          "options": [
+            {
+              "answer_id": "staged",
+              "text": "Verify it, test it on a small group, and watch for unusual behavior"
+            },
+            {
+              "answer_id": "all",
+              "text": "Install it everywhere because the vendor is trusted"
+            },
+            {
+              "answer_id": "monitor",
+              "text": "Install it on all devices, then watch for warnings"
+            }
+          ],
+          "correct_answer_id": "staged",
+          "explanation": "Trust is not all-or-nothing. Verification, limited rollout, and monitoring add separate safety layers."
+        },
+        {
+          "component_id": "supply_chain_risk_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "supply_chain_security"
+          ],
+          "title": "Remember",
+          "points": [
+            "Supply-chain risk travels through trusted relationships.",
+            "Least privilege limits reach.",
+            "Monitoring and build integrity add independent layers."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "See how one trusted supplier can affect many customers.",
+        "screen_reader_summary": "Supply-chain risk. See how one trusted supplier can affect many customers. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "malware_vs_phishing",
+      "version": "1.0.0",
+      "path_id": "advanced",
+      "order": 6,
+      "title": "Malware vs phishing",
+      "summary": "Separate a persuasion method from software designed to cause harm.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "phishing_basics"
+      ],
+      "concept_ids": [
+        "malware_phishing"
+      ],
+      "components": [
+        {
+          "component_id": "malware_vs_phishing_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "malware_phishing"
+          ],
+          "heading": "Start here",
+          "body": "Phishing describes a deceptive delivery or persuasion technique. Malware describes software intended to disrupt, spy, steal, or gain unauthorized control. A phishing message may deliver malware, but either can exist without the other."
+        },
+        {
+          "component_id": "malware_vs_phishing_practice",
+          "concept_ids": [
+            "malware_phishing"
+          ],
+          "kind": "FLASHCARD_SET",
+          "title": "Name the behavior",
+          "cards": [
+            {
+              "front": "A message tricks someone into sharing a password.",
+              "back": "That is phishing behavior. It does not prove malware.",
+              "card_id": "malware_vs_phishing_practice_card_1",
+              "concept_ids": [
+                "malware_phishing"
+              ],
+              "difficulty": "beginner"
+            },
+            {
+              "front": "A file runs harmful code on a device.",
+              "back": "That is malware behavior. Evidence is needed before making that claim.",
+              "card_id": "malware_vs_phishing_practice_card_2",
+              "concept_ids": [
+                "malware_phishing"
+              ],
+              "difficulty": "beginner"
+            }
+          ]
+        },
+        {
+          "component_id": "malware_vs_phishing_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "malware_phishing"
+          ],
+          "question": "A fake invoice asks you to install a file and then sign in. What may be happening?",
+          "options": [
+            {
+              "answer_id": "both",
+              "text": "It may combine phishing and malware, but evidence is still needed"
+            },
+            {
+              "answer_id": "phish",
+              "text": "It can only be phishing"
+            },
+            {
+              "answer_id": "malware",
+              "text": "It can only be malware"
+            }
+          ],
+          "correct_answer_id": "both",
+          "explanation": "A deceptive message and harmful software can appear together. Do not claim either without evidence."
+        },
+        {
+          "component_id": "malware_vs_phishing_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "malware_phishing"
+          ],
+          "title": "Remember",
+          "points": [
+            "Phishing and malware are different concepts.",
+            "One can deliver the other.",
+            "Do not claim malware without evidence."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Separate a persuasion method from software designed to cause harm.",
+        "screen_reader_summary": "Malware vs phishing. Separate a persuasion method from software designed to cause harm. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "network_security",
+      "version": "1.1.0",
+      "path_id": "advanced",
+      "order": 7,
+      "title": "Network security basics",
+      "summary": "Learn how separate networks can limit where a problem spreads.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "phishing_basics"
+      ],
+      "concept_ids": [
+        "network_security"
+      ],
+      "components": [
+        {
+          "component_id": "network_security_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "network_security"
+          ],
+          "heading": "Start here",
+          "body": "Segmentation separates systems by purpose. Least privilege limits access. Monitoring helps detect unusual activity, and isolation can contain a suspected incident. No single control removes all risk."
+        },
+        {
+          "component_id": "network_security_practice",
+          "concept_ids": [
+            "network_security"
+          ],
+          "kind": "DIAGRAM",
+          "title": "See how separation limits spread",
+          "nodes": [
+            {
+              "node_id": "guest",
+              "label": "Guest device",
+              "detail": "It can use the internet but does not need student records.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "barrier",
+              "label": "Access barrier",
+              "detail": "Rules block paths the guest device does not need.",
+              "accent": "yellow"
+            },
+            {
+              "node_id": "records",
+              "label": "Student records",
+              "detail": "Sensitive systems stay on a more restricted network.",
+              "accent": "green"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "guest",
+              "to_node_id": "barrier",
+              "label": "limited by"
+            },
+            {
+              "from_node_id": "barrier",
+              "to_node_id": "records",
+              "label": "protects"
+            }
+          ],
+          "text_alternative": "A barrier limits the path from a guest device to sensitive student records."
+        },
+        {
+          "component_id": "network_security_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "network_security"
+          ],
+          "question": "A guest device becomes infected. What helps keep it away from student records?",
+          "options": [
+            {
+              "answer_id": "separate",
+              "text": "Keep guest devices on a separate network with limited access"
+            },
+            {
+              "answer_id": "admin",
+              "text": "Use one network with a strong Wi-Fi password for everyone"
+            },
+            {
+              "answer_id": "same",
+              "text": "Update guest devices but leave shared records accessible to them"
+            }
+          ],
+          "correct_answer_id": "separate",
+          "explanation": "Separate networks reduce the paths an infected device can use."
+        },
+        {
+          "component_id": "network_security_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "network_security"
+          ],
+          "title": "Remember",
+          "points": [
+            "Segmentation limits paths.",
+            "Least privilege limits capability.",
+            "Monitoring and isolation support response."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Learn how separate networks can limit where a problem spreads.",
+        "screen_reader_summary": "Network security basics. Learn how separate networks can limit where a problem spreads. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    },
+    {
+      "lesson_id": "incident_response_basics",
+      "version": "1.1.0",
+      "path_id": "advanced",
+      "order": 8,
+      "title": "Incident response basics",
+      "summary": "Practice calm first steps after a suspected security incident.",
+      "estimated_minutes": 4,
+      "prerequisite_ids": [
+        "network_security"
+      ],
+      "concept_ids": [
+        "incident_response"
+      ],
+      "components": [
+        {
+          "component_id": "incident_response_basics_intro",
+          "kind": "TEXT_BLOCK",
+          "concept_ids": [
+            "incident_response"
+          ],
+          "heading": "Start here",
+          "body": "A useful response begins by reducing harm, contacting the approved support route, preserving relevant evidence, and following a recovery plan. Rushed deletion or investigation on your own can remove evidence or increase damage."
+        },
+        {
+          "component_id": "incident_response_basics_practice",
+          "concept_ids": [
+            "incident_response"
+          ],
+          "kind": "DIAGRAM",
+          "title": "Respond in a calm order",
+          "nodes": [
+            {
+              "node_id": "stop",
+              "label": "Stop",
+              "detail": "Do not keep clicking or test random fixes.",
+              "accent": "yellow"
+            },
+            {
+              "node_id": "report",
+              "label": "Report",
+              "detail": "Use the school's approved help route.",
+              "accent": "blue"
+            },
+            {
+              "node_id": "share",
+              "label": "Share facts",
+              "detail": "Tell the responder what you saw and what you clicked.",
+              "accent": "green"
+            }
+          ],
+          "edges": [
+            {
+              "from_node_id": "stop",
+              "to_node_id": "report",
+              "label": "then"
+            },
+            {
+              "from_node_id": "report",
+              "to_node_id": "share",
+              "label": "then"
+            }
+          ],
+          "text_alternative": "Stop interacting, report the problem through the approved route, and share what happened."
+        },
+        {
+          "component_id": "incident_response_basics_check",
+          "kind": "KNOWLEDGE_CHECK",
+          "concept_ids": [
+            "incident_response"
+          ],
+          "question": "You opened an unfamiliar attachment on your personal laptop. It still works normally. What should you do next?",
+          "options": [
+            {
+              "answer_id": "report",
+              "text": "Stop using the file and contact trusted technical support with the details"
+            },
+            {
+              "answer_id": "hide",
+              "text": "Delete the file and wait to see whether the laptop develops problems"
+            },
+            {
+              "answer_id": "experiment",
+              "text": "Reopen the file to collect more details before asking for help"
+            }
+          ],
+          "correct_answer_id": "report",
+          "explanation": "A device can look normal even when something is wrong. Ask trusted support promptly. Deleting the file can remove useful details, and reopening it can add risk; neither is needed before asking for help."
+        },
+        {
+          "component_id": "incident_response_basics_summary",
+          "kind": "SUMMARY",
+          "concept_ids": [
+            "incident_response"
+          ],
+          "title": "Remember",
+          "points": [
+            "Contain before exploring.",
+            "Use the approved reporting path.",
+            "Preserve evidence and follow the recovery plan."
+          ]
+        }
+      ],
+      "game_links": [],
+      "accessibility": {
+        "plain_language_summary": "Practice calm first steps after a suspected security incident.",
+        "screen_reader_summary": "Incident response basics. Practice calm first steps after a suspected security incident. The lesson uses labeled controls, text feedback, and a written alternative for every visual."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    }
+  ],
+  "flashcard_decks": [
+    {
+      "deck_id": "core_safety_habits",
+      "version": "1.0.0",
+      "title": "Core safety habits",
+      "summary": "A quick session-only review of the habits used across Learning Studio.",
+      "concept_ids": [
+        "phishing_foundations",
+        "verification_skills",
+        "credential_safety",
+        "url_analysis",
+        "qr_security",
+        "risk_confidence"
+      ],
+      "cards": [
+        {
+          "card_id": "risk_card",
+          "concept_ids": [
+            "risk_confidence"
+          ],
+          "difficulty": "beginner",
+          "front": "What is the difference between risk and confidence?",
+          "back": "Risk estimates how concerning the observed pattern is. Confidence describes how complete and reliable the available evidence is.",
+          "example": "High Risk can still have limited confidence."
+        },
+        {
+          "card_id": "domain_card",
+          "concept_ids": [
+            "url_analysis"
+          ],
+          "difficulty": "intermediate",
+          "front": "Which URL part is the central ownership clue?",
+          "back": "The registered domain. Familiar words in subdomains, paths, or queries do not change it.",
+          "technical_detail": "A public-suffix-aware parser is needed because suffix structures vary."
+        },
+        {
+          "card_id": "verify_card",
+          "concept_ids": [
+            "verification_skills"
+          ],
+          "difficulty": "beginner",
+          "front": "What makes verification independent?",
+          "back": "You find the contact route or destination yourself instead of using details supplied by the suspicious content."
+        },
+        {
+          "card_id": "code_card",
+          "concept_ids": [
+            "credential_safety"
+          ],
+          "difficulty": "beginner",
+          "front": "Should support ask for your verification code?",
+          "back": "No. A verification code can authorize a protected account action and should not be shared."
+        },
+        {
+          "card_id": "qr_card",
+          "concept_ids": [
+            "qr_security"
+          ],
+          "difficulty": "intermediate",
+          "front": "What can you learn from a QR pattern alone?",
+          "back": "Almost nothing about its destination. Decode it without automatically opening the result, then inspect the content."
+        },
+        {
+          "card_id": "appearance_card",
+          "concept_ids": [
+            "phishing_foundations"
+          ],
+          "difficulty": "beginner",
+          "front": "Does polished design prove a message is legitimate?",
+          "back": "No. Logos and visual design are easy to copy; evaluate the claim, requested action, and verification route."
+        }
+      ],
+      "accessibility": {
+        "plain_language_summary": "Review six core cybersecurity habits.",
+        "screen_reader_summary": "A six-card review deck. Each card has a question, a revealable answer, and optional supporting detail."
+      },
+      "provenance": {
+        "author": "Security Analyzer project",
+        "reviewer": "Sprint 6A implementation review",
+        "review_status": "implementation_reviewed",
+        "human_review_status": "pending",
+        "source_kind": "original_educational_content",
+        "license": "project_owned"
+      }
+    }
+  ],
+  "game_previews": [
+    {
+      "game_id": "phish_or_legit",
+      "version": "1.0.0",
+      "title": "Phish or Legit?",
+      "summary": "Classify synthetic examples, reveal the clues, and learn why likely benign never means guaranteed safe.",
+      "concept_ids": [
+        "phishing_foundations",
+        "risk_confidence",
+        "message_impersonation"
+      ],
+      "availability": "available"
+    },
+    {
+      "game_id": "spot_the_red_flags",
+      "version": "1.0.0",
+      "title": "Spot the Red Flags",
+      "summary": "Find pressure, identity, destination, and sensitive-action clues in accessible synthetic messages.",
+      "concept_ids": [
+        "social_engineering",
+        "urgency_pressure",
+        "credential_safety"
+      ],
+      "availability": "available"
+    },
+    {
+      "game_id": "url_detective",
+      "version": "1.0.0",
+      "title": "URL Detective",
+      "summary": "Practice registered domains, subdomains, encoding, and lookalike characters without visiting a URL.",
+      "concept_ids": [
+        "url_analysis",
+        "domain_impersonation",
+        "domain_structure",
+        "url_encoding",
+        "idn_homoglyphs"
+      ],
+      "availability": "available"
+    },
+    {
+      "game_id": "what_would_you_do",
+      "version": "1.0.0",
+      "title": "What Would You Do?",
+      "summary": "Choose safer actions in delivery, account, payment, QR, and support scenarios.",
+      "concept_ids": [
+        "verification_skills",
+        "delivery_scams",
+        "payment_scams",
+        "qr_security"
+      ],
+      "availability": "available"
+    }
+  ],
+  "incident_previews": [
+    {
+      "incident_id": "iloveyou_2000",
+      "version": "1.0.0",
+      "year": 2000,
+      "title": "ILOVEYOU",
+      "summary": "Explore how trust and a malicious attachment contributed to rapid conceptual spread.",
+      "concept_ids": [
+        "social_engineering",
+        "malware_phishing",
+        "incident_response"
+      ],
+      "availability": "upcoming"
+    },
+    {
+      "incident_id": "target_2013",
+      "version": "1.0.0",
+      "year": 2013,
+      "title": "Target breach",
+      "summary": "Explore third-party access, segmentation, monitoring, and payment-system risk.",
+      "concept_ids": [
+        "supply_chain_security",
+        "network_security",
+        "account_security"
+      ],
+      "availability": "upcoming"
+    },
+    {
+      "incident_id": "wannacry_2017",
+      "version": "1.0.0",
+      "year": 2017,
+      "title": "WannaCry",
+      "summary": "Explore patching, network spread, isolation, backups, and incident response.",
+      "concept_ids": [
+        "malware_phishing",
+        "network_security",
+        "incident_response"
+      ],
+      "availability": "upcoming"
+    },
+    {
+      "incident_id": "solarwinds_2020",
+      "version": "1.0.0",
+      "year": 2020,
+      "title": "SolarWinds",
+      "summary": "Explore software supply-chain trust, updates, monitoring, and layered defense.",
+      "concept_ids": [
+        "supply_chain_security",
+        "network_security",
+        "incident_response"
+      ],
+      "availability": "upcoming"
+    }
+  ]
+}

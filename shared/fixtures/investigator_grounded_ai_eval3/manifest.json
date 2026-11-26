@@ -1,0 +1,12 @@
+{
+  "schema_version": "terra-evaluation-manifest-1.2.0",
+  "protocol_version": "terra-evaluation-protocol-1.2.0",
+  "frozen_on": "2026-09-13",
+  "synthetic_only": true,
+  "files": [
+    {
+      "filename": "protocol.json",
+      "sha256": "c41a6cb41af37ddbaadd9f638a198fca91228eeb77462fc4a7c5f5d55ff4a377"
+    }
+  ]
+}

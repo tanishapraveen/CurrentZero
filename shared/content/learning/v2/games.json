@@ -1,0 +1,2130 @@
+{
+  "schema_version": "1.1.0",
+  "catalog_version": "learning-games-catalog-1.1.0",
+  "locale": "en-US",
+  "games": [
+    {
+      "game_id": "phish_or_legit",
+      "version": "1.1.0",
+      "title": "Phish or Legit?",
+      "summary": "Make a fast call, then watch the clues explain what matters.",
+      "instructions": "Choose Phish, Suspicious, or Likely Benign. The clues appear right after your choice.",
+      "minutes": "3–5 min",
+      "motif": "Fast message cards and three large verdict controls",
+      "concept_ids": ["phishing_foundations", "risk_confidence", "message_impersonation", "urgency_pressure", "credential_safety", "payment_scams", "delivery_scams", "qr_security", "domain_impersonation", "account_security", "mfa", "personal_information_safety", "redirect_awareness", "verification_skills"],
+      "difficulty_modes": ["beginner", "advanced"],
+      "session_size": 6,
+      "challenges": [
+        {
+          "challenge_id": "pol_delivery_fee",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Package fee",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["DELIVERY NOTICE", "Your package is waiting. Pay a $1.49 redelivery fee now: https://parcel-help.invalid/pay"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["phish"],
+          "success_feedback": "Nice catch. The tiny fee and rushed link work together.",
+          "retry_feedback": "Look again at the surprise fee and the message link.",
+          "explanation": "Delivery scams often use a small payment to make the request feel harmless while collecting card details.",
+          "safe_habit": "Open the carrier's official app or website yourself.",
+          "concept_ids": ["delivery_scams", "payment_scams", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_school_password",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "School account warning",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["From: School Help Desk", "Your account closes in 10 minutes.", "Reply with your password to keep access."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["phish"],
+          "success_feedback": "Exactly. A real help desk should not ask for your password.",
+          "retry_feedback": "The request for a password is the strongest clue.",
+          "explanation": "The short deadline creates pressure, but the direct password request is the clearest sign of credential theft.",
+          "safe_habit": "Contact school support through the portal you already use.",
+          "concept_ids": ["credential_safety", "urgency_pressure", "message_impersonation"]
+        },
+        {
+          "challenge_id": "pol_bank_login",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Bank login",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["BANK SECURITY", "Unusual activity found. Sign in now at https://bank-check.invalid/login"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["phish"],
+          "success_feedback": "Good call. The login page is on a different domain.",
+          "retry_feedback": "Read the domain, not the bank name in the message.",
+          "explanation": "The sender claims to be a bank, but the synthetic destination is bank-check.invalid, not a bank-owned address.",
+          "safe_habit": "Open your bank's saved app instead of the message link.",
+          "concept_ids": ["domain_impersonation", "account_security", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_qr_password",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "QR password reset",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "qr",
+          "surface_lines": ["CAMPUS WI-FI EXPIRES TODAY", "Scan to keep your account.", "QR destination: https://campus-login.invalid/reset"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["phish"],
+          "success_feedback": "Nice catch. The QR code hides a fake account page.",
+          "retry_feedback": "The poster asks you to trust a hidden destination under time pressure.",
+          "explanation": "The QR route leads to a synthetic lookalike login page and uses a deadline to reduce checking.",
+          "safe_habit": "Use the campus settings page or ask staff through a known channel.",
+          "concept_ids": ["qr_security", "credential_safety", "urgency_pressure"]
+        },
+        {
+          "challenge_id": "pol_gift_card",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Boss needs gift cards",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["Hi, it is your principal.", "Buy four gift cards before the meeting and send the codes. Keep this private."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["phish"],
+          "success_feedback": "Correct. Secrecy and gift-card codes are a classic theft pattern.",
+          "retry_feedback": "Ask why a leader would need secret gift-card codes by text.",
+          "explanation": "Impersonation, secrecy, and an irreversible payment method make the attack goal clear.",
+          "safe_habit": "Call the person using a number you already know.",
+          "concept_ids": ["message_impersonation", "payment_scams", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_social_verify",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Social account verification",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "screenshot",
+          "surface_lines": ["Platform Support", "Your creator badge will be removed.", "Verify at https://support-platform.invalid/creator"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["phish"],
+          "success_feedback": "Good catch. The support-sounding words do not make the domain official.",
+          "retry_feedback": "Separate the display name from the actual destination.",
+          "explanation": "The account threat creates urgency while the lookalike destination collects a login.",
+          "safe_habit": "Open account settings from the platform app itself.",
+          "concept_ids": ["message_impersonation", "domain_impersonation", "credential_safety"]
+        },
+        {
+          "challenge_id": "pol_refund_form",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Unexpected refund",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["Refund ready: $287.40", "Confirm your bank details at https://refund-center.invalid/claim"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["phish"],
+          "success_feedback": "Right. The reward is bait for financial details.",
+          "retry_feedback": "Unexpected money can create the same pressure as a threat.",
+          "explanation": "The message promises a reward, then asks for bank information on an unrelated synthetic domain.",
+          "safe_habit": "Check the original purchase account without using the email link.",
+          "concept_ids": ["payment_scams", "personal_information_safety", "domain_impersonation"]
+        },
+        {
+          "challenge_id": "pol_mfa_code",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Verification code request",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["Security agent here.", "Send the six-digit code we just triggered so we can block the hacker."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["phish"],
+          "success_feedback": "Exactly. A verification code is a key, not proof for a caller.",
+          "retry_feedback": "The sender is asking for a code that can unlock the account.",
+          "explanation": "Attackers may trigger a real code and then impersonate support to persuade the owner to reveal it.",
+          "safe_habit": "Never share a sign-in code. End the contact and use official support.",
+          "concept_ids": ["mfa", "account_security", "message_impersonation"]
+        },
+
+        {
+          "challenge_id": "pol_short_link",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Unexpected short link",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["Your club photos are ready!", "Open short.invalid/a8q"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["suspicious"],
+          "success_feedback": "Good judgment. The hidden destination deserves checking, but wording alone is not proof.",
+          "retry_feedback": "There is not enough evidence to call it confirmed phishing or benign.",
+          "explanation": "The message may match a real event, but an unexpected shortened destination hides where it leads.",
+          "safe_habit": "Ask the club organizer or open the known club page yourself.",
+          "concept_ids": ["risk_confidence", "verification_skills", "redirect_awareness"]
+        },
+        {
+          "challenge_id": "pol_new_sender",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "New group-chat number",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["Hey, this is Maya from robotics. New phone.", "Can you add me back to the team chat?"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["suspicious"],
+          "success_feedback": "Right. A new number is worth verifying without assuming an attack.",
+          "retry_feedback": "The identity claim is unverified, but no harmful request has appeared yet.",
+          "explanation": "This could be ordinary, mistaken, or impersonated. The available clues do not prove one answer.",
+          "safe_habit": "Confirm through the old number or a teammate before adding access.",
+          "concept_ids": ["risk_confidence", "message_impersonation", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_invoice_change",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Changed payment details",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["From: regular supplier name", "Our bank changed. Use the attached routing details for this month's invoice."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["suspicious"],
+          "success_feedback": "Good. Payment changes need independent confirmation even from familiar names.",
+          "retry_feedback": "A familiar sender display does not settle a high-impact payment change.",
+          "explanation": "The request might be real or might follow account compromise. Headers and known-contact verification are missing.",
+          "safe_habit": "Call the supplier using the number already on file.",
+          "concept_ids": ["payment_scams", "risk_confidence", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_reset_expected",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Expected password reset",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["Password reset requested", "You asked to reset your password. If that was you, return to the app to continue."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["suspicious"],
+          "success_feedback": "Careful and fair. Expected context helps, but sender details are still missing.",
+          "retry_feedback": "The message avoids a link, but this card does not include enough sender evidence.",
+          "explanation": "The expected event and app-based action are reassuring. Missing technical sender details keep confidence limited.",
+          "safe_habit": "Continue from the app you opened, not from an unexpected message.",
+          "concept_ids": ["risk_confidence", "account_security", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_qr_menu",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Restaurant QR menu",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "qr",
+          "surface_lines": ["Scan for today's menu", "QR destination shown by the phone: https://menu-cafe.invalid/today"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["suspicious"],
+          "success_feedback": "Reasonable. The context fits, but a QR destination still deserves a glance.",
+          "retry_feedback": "A normal setting helps, but it does not prove the sticker was not replaced.",
+          "explanation": "There is no credential or payment request in view, yet the physical QR source and destination are not independently verified.",
+          "safe_habit": "Preview the destination and ask staff if the sticker looks altered.",
+          "concept_ids": ["qr_security", "risk_confidence", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_shared_doc",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Shared class document",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["A classmate shared Biology Notes", "Open the document from your school drive notifications."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["suspicious"],
+          "success_feedback": "Good. The wording is calm, but the sender and actual notification source are not shown.",
+          "retry_feedback": "There is no strong attack clue, yet the evidence is incomplete.",
+          "explanation": "Calm wording is not proof of legitimacy. The safest classification reflects the missing sender and destination details.",
+          "safe_habit": "Open the school drive directly and check Shared with me.",
+          "concept_ids": ["risk_confidence", "message_impersonation", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_event_ticket",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Event ticket transfer",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["Ticket transfer waiting", "You may accept it from your ticket account."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["suspicious"],
+          "success_feedback": "Yes. It might match a real transfer, but this card alone cannot confirm it.",
+          "retry_feedback": "The message avoids pressure, yet the source and context are still uncertain.",
+          "explanation": "There is no direct link or sensitive request, which lowers concern. Missing expected context keeps confidence modest.",
+          "safe_habit": "Check the ticket account or ask the sender separately.",
+          "concept_ids": ["risk_confidence", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_security_notice",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Security notice with no action",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "screenshot",
+          "surface_lines": ["New sign-in recorded", "If this was not you, open the app and review Recent Activity."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["suspicious"],
+          "success_feedback": "Good calibration. The advice is protective, but the sender evidence is absent.",
+          "retry_feedback": "Protective wording lowers risk; incomplete metadata lowers confidence.",
+          "explanation": "The message does not ask for credentials or present a link. Without sender data, it should not receive a stronger label.",
+          "safe_habit": "Review activity from the official app you already use.",
+          "concept_ids": ["risk_confidence", "account_security", "verification_skills"]
+        },
+
+        {
+          "challenge_id": "pol_library_due",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Library reminder",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["School Library", "The book you checked out is due Friday.", "Return it at the front desk. No reply is needed."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["likely_benign"],
+          "success_feedback": "Good. The message matches an ordinary event and asks for no sensitive action.",
+          "retry_feedback": "Notice the expected context and absence of a link, payment, or secret request.",
+          "explanation": "This authored example contains specific ordinary context and no risky requested action. Likely benign is not a safety guarantee for real email.",
+          "safe_habit": "If the context surprises you, check the library account yourself.",
+          "concept_ids": ["risk_confidence", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_club_room",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Club room change",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["Robotics meeting moved to Room 214 today.", "Coach Rivera posted the same change in the team calendar."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["likely_benign"],
+          "success_feedback": "Yes. A second known channel supports the ordinary update.",
+          "retry_feedback": "The message gives a calm update that can be checked in the existing calendar.",
+          "explanation": "The known context, matching independent channel, and lack of sensitive action make this authored example likely benign.",
+          "safe_habit": "Use the team calendar if you need to confirm the room.",
+          "concept_ids": ["risk_confidence", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_receipt",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Expected receipt",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["Receipt for your in-store purchase", "Total: $18.42", "No action is needed. Keep this email for your records."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["likely_benign"],
+          "success_feedback": "Right. Expected details and no requested action are reassuring.",
+          "retry_feedback": "Compare the amount and timing with the purchase described.",
+          "explanation": "This authored reference matches an expected purchase and asks for no click, reply, payment, or credential. Real receipts still require normal checking.",
+          "safe_habit": "Open the store account yourself if any detail is wrong.",
+          "concept_ids": ["risk_confidence", "payment_scams"]
+        },
+        {
+          "challenge_id": "pol_calendar_invite",
+          "kind": "CLASSIFY",
+          "difficulty": "beginner",
+          "title": "Expected calendar invite",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "screenshot",
+          "surface_lines": ["Study group · Wednesday 4:00 PM", "Organizer: a classmate you just spoke with", "Location: school library"],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["likely_benign"],
+          "success_feedback": "Good. The invite matches a conversation and asks for no sensitive action.",
+          "retry_feedback": "Expected context is a meaningful reassuring clue here.",
+          "explanation": "The invite is expected, specific, and low impact. Likely benign describes this synthetic example, not every calendar invitation.",
+          "safe_habit": "Ask the organizer separately if an invite arrives unexpectedly.",
+          "concept_ids": ["risk_confidence", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_assignment",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Assignment posted",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["Your teacher posted Lab Reflection", "Open your normal learning portal to view it.", "This email contains no attachment."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["likely_benign"],
+          "success_feedback": "Yes. It directs you to a route you already know instead of supplying a new one.",
+          "retry_feedback": "Look at the requested action: use the normal portal, with no link or attachment.",
+          "explanation": "Expected school context and an independent route support the authored likely-benign label. Real sender checks still matter.",
+          "safe_habit": "Enter the school portal from your bookmark.",
+          "concept_ids": ["risk_confidence", "verification_skills", "account_security"]
+        },
+        {
+          "challenge_id": "pol_mfa_notice",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "MFA enabled",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "email",
+          "surface_lines": ["Multi-factor authentication enabled", "You completed this change in settings two minutes ago.", "No response is needed."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["likely_benign"],
+          "success_feedback": "Good. Timing and expected context strongly fit the change you made.",
+          "retry_feedback": "The message matches a just-completed action and asks for nothing.",
+          "explanation": "This synthetic notice has strong expected context and no requested action. It still does not teach that security notices are always safe.",
+          "safe_habit": "If the timing does not match, review security settings directly.",
+          "concept_ids": ["mfa", "risk_confidence", "account_security"]
+        },
+        {
+          "challenge_id": "pol_delivery_expected",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Expected delivery update",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "screenshot",
+          "surface_lines": ["Order 4812 is out for delivery", "This matches the order already visible in your shopping app.", "No payment is requested."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["likely_benign"],
+          "success_feedback": "Right. Matching app data and no extra action are reassuring.",
+          "retry_feedback": "Compare this with the delivery scam: there is no surprise fee or new link.",
+          "explanation": "The authored card matches an existing order through an independent app and asks for no payment or data.",
+          "safe_habit": "Keep using the shopping app for delivery details.",
+          "concept_ids": ["delivery_scams", "risk_confidence", "verification_skills"]
+        },
+        {
+          "challenge_id": "pol_event_reminder",
+          "kind": "CLASSIFY",
+          "difficulty": "advanced",
+          "title": "Practice reminder",
+          "prompt": "How would you classify this message?",
+          "surface_kind": "sms",
+          "surface_lines": ["Theatre rehearsal starts at 6:30 in the auditorium.", "Same time and place as the posted schedule."],
+          "options": [
+            {"option_id": "phish", "label": "PHISH", "detail": "The message is built to steal money or information."},
+            {"option_id": "suspicious", "label": "SUSPICIOUS", "detail": "There are warning signs, but the example is not conclusive."},
+            {"option_id": "likely_benign", "label": "LIKELY BENIGN", "detail": "Few phishing clues appear in this authored example."}
+          ],
+          "correct_option_ids": ["likely_benign"],
+          "success_feedback": "Good. Independent matching context supports the low-concern call.",
+          "retry_feedback": "There is no sensitive request, and the schedule matches a known source.",
+          "explanation": "This synthetic reminder matches the existing schedule and requests no click, reply, secret, or payment.",
+          "safe_habit": "Use the posted schedule if any reminder conflicts with it.",
+          "concept_ids": ["risk_confidence", "verification_skills"]
+        }
+      ]
+    },
+
+    {
+      "game_id": "spot_the_red_flags",
+      "version": "1.4.0",
+      "title": "Spot the Red Flags",
+      "summary": "Read a complete practice message and highlight the parts that need checking.",
+      "instructions": "Click on the warning signs, or choose that there are none. Underlined phrases are answer choices—not all are warning signs. Tap again to unmark.",
+      "minutes": "4–6 min",
+      "motif": "Selectable message regions with direct highlight and reveal",
+      "concept_ids": [
+        "social_engineering",
+        "urgency_pressure",
+        "credential_safety",
+        "payment_scams",
+        "delivery_scams",
+        "message_impersonation",
+        "domain_impersonation",
+        "qr_security",
+        "verification_skills",
+        "risk_confidence",
+        "malware_phishing",
+        "mfa",
+        "personal_information_safety"
+      ],
+      "difficulty_modes": [
+        "beginner",
+        "advanced"
+      ],
+      "session_size": 4,
+      "challenges": [
+        {
+          "challenge_id": "rf_delivery",
+          "kind": "FIND_CLUES",
+          "difficulty": "beginner",
+          "title": "Delivery fee text",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "sms",
+          "surface_lines": [
+            "PARCEL TEAM",
+            "We could not deliver your parcel. Pay a $1.49 redelivery fee at https://parcel-team.invalid/fix within 30 minutes or we will send it back. Tracking number: 2041."
+          ],
+          "options": [
+            {
+              "option_id": "rf_delivery_identity",
+              "label": "PARCEL TEAM",
+              "detail": "A display name can be copied. This name alone does not tell us whether the message is real or fake."
+            },
+            {
+              "option_id": "rf_delivery_deadline",
+              "label": "within 30 minutes",
+              "detail": "The short deadline rushes you into paying before you check the order."
+            },
+            {
+              "option_id": "rf_delivery_payment",
+              "label": "Pay a $1.49 redelivery fee",
+              "detail": "The order did not mention this extra fee. Even a small surprise payment deserves checking through the saved order."
+            },
+            {
+              "option_id": "rf_delivery_domain",
+              "label": "parcel-team.invalid",
+              "detail": "The saved order says meadow-parcel.invalid, not parcel-team.invalid. Compare the website names; both use .invalid because this is practice."
+            },
+            {
+              "option_id": "rf_delivery_tracking",
+              "label": "Tracking number: 2041",
+              "detail": "A tracking number can appear in real or fake messages. The number alone is not a warning sign."
+            },
+            {
+              "option_id": "rf_delivery_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_delivery_deadline",
+            "rf_delivery_payment",
+            "rf_delivery_domain"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The warning signs work together: an unexpected fee, a rushed deadline, and a website that differs from the saved order. The name and tracking number do not prove who sent it.",
+          "safe_habit": "Open your saved order or the carrier's app yourself, without using the text's link.",
+          "concept_ids": [
+            "delivery_scams",
+            "urgency_pressure",
+            "payment_scams",
+            "domain_impersonation"
+          ],
+          "technical_detail": "An adult is expecting a book from the pretend company Meadow Parcel. Their saved order lists meadow-parcel.invalid and says delivery is already paid for, with no extra fee. This text arrives before the parcel does."
+        },
+        {
+          "challenge_id": "rf_school",
+          "kind": "FIND_CLUES",
+          "difficulty": "beginner",
+          "title": "School login alert",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "email",
+          "surface_lines": [
+            "School IT",
+            "Routine maintenance is Sunday. Please reply to this email with your username and password so we can keep your school account open.",
+            "The school portal still works."
+          ],
+          "options": [
+            {
+              "option_id": "rf_school_sender",
+              "label": "School IT",
+              "detail": "The displayed name alone does not prove who wrote the email. It is not the dangerous action in this example."
+            },
+            {
+              "option_id": "rf_school_deadline",
+              "label": "Routine maintenance is Sunday.",
+              "detail": "A normal maintenance schedule is not a warning sign by itself. It does not ask you to rush or share a secret."
+            },
+            {
+              "option_id": "rf_school_secret",
+              "label": "reply to this email with your username and password",
+              "detail": "This asks you to send a private sign-in secret to another person. Do not send passwords in a reply."
+            },
+            {
+              "option_id": "rf_school_reply",
+              "label": "The school portal still works.",
+              "detail": "This is your separate check, not a claim in the email. The known portal gives you another place to ask for help."
+            },
+            {
+              "option_id": "rf_school_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_school_secret"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The password request is the clear warning sign. An ordinary maintenance note or a familiar sender name does not make that request acceptable.",
+          "safe_habit": "Contact the school's technology team using details you already know. Do not reply with a password.",
+          "concept_ids": [
+            "credential_safety",
+            "urgency_pressure",
+            "message_impersonation",
+            "verification_skills"
+          ],
+          "technical_detail": "You use the school's portal to check homework. You have opened that saved portal yourself today; it still works. Then this email arrives."
+        },
+        {
+          "challenge_id": "rf_password",
+          "kind": "FIND_CLUES",
+          "difficulty": "beginner",
+          "title": "Fake password alert",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "screenshot",
+          "surface_lines": [
+            "https://security-center.invalid/login",
+            "SECURITY CENTER",
+            "Your password expires in 8 minutes. You can keep your current password by signing in on this page before the timer ends."
+          ],
+          "options": [
+            {
+              "option_id": "rf_password_timer",
+              "label": "expires in 8 minutes",
+              "detail": "The short countdown pressures you to act before checking whether this is your school's website."
+            },
+            {
+              "option_id": "rf_password_keep",
+              "label": "keep your current password",
+              "detail": "Keeping a password is not itself a warning sign. Here that promise is used to encourage the separate, risky sign-in request."
+            },
+            {
+              "option_id": "rf_password_signin",
+              "label": "signing in on this page",
+              "detail": "This unexpected page asks for your password outside the school website you know. Typing it here would share it with that page."
+            },
+            {
+              "option_id": "rf_password_domain",
+              "label": "security-center.invalid",
+              "detail": "Your known school website is learn.meadow-school.invalid. This is a different website, despite its official-sounding name. The .invalid ending is only for practice."
+            },
+            {
+              "option_id": "rf_password_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_password_timer",
+            "rf_password_signin",
+            "rf_password_domain"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The website does not match the known school website, yet it asks for a password under a short deadline. A normal sign-in page is not automatically suspicious; this context matters.",
+          "safe_habit": "Close the unexpected page and open the school portal from your saved shortcut. Contact the school's technology team if you need help.",
+          "concept_ids": [
+            "credential_safety",
+            "urgency_pressure",
+            "domain_impersonation"
+          ],
+          "technical_detail": "You normally open your pretend school account at learn.meadow-school.invalid. An unexpected message has led to the pictured page below, at a different website. No real page is opened here."
+        },
+        {
+          "challenge_id": "rf_payment",
+          "kind": "FIND_CLUES",
+          "difficulty": "advanced",
+          "title": "Invoice change",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "email",
+          "surface_lines": [
+            "Northside Supplies",
+            "Hello, please pay the school supplies invoice using our new bank account instead of the one in your records. Payment is due today. Do not call to check this change; I am traveling. Please confirm by email once the money is sent."
+          ],
+          "options": [
+            {
+              "option_id": "rf_payment_change",
+              "label": "our new bank account",
+              "detail": "Changing the payment destination could send money to someone else. Confirm the change using the supplier's saved phone number."
+            },
+            {
+              "option_id": "rf_payment_due",
+              "label": "Payment is due today.",
+              "detail": "The deadline adds pressure to make a high-impact change before checking it."
+            },
+            {
+              "option_id": "rf_payment_nocall",
+              "label": "Do not call to check this change",
+              "detail": "The sender tells you not to use the independent check that could reveal a false request."
+            },
+            {
+              "option_id": "rf_payment_supplier",
+              "label": "Northside Supplies",
+              "detail": "A familiar name is not proof of identity, but it is not a warning sign on its own either. Focus on what the email asks you to change."
+            },
+            {
+              "option_id": "rf_payment_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_payment_change",
+            "rf_payment_due",
+            "rf_payment_nocall"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The risky pattern is a new destination for money, a deadline, and an instruction not to call. The familiar sender name does not remove those concerns.",
+          "safe_habit": "Ask the person who handles invoices to call the supplier using the number already in the school's records, not the new email.",
+          "concept_ids": [
+            "payment_scams",
+            "urgency_pressure",
+            "verification_skills"
+          ],
+          "technical_detail": "The school office bought supplies from Northside Supplies. The office already has the supplier's bank details and phone number in its records. A new email asks for a change."
+        },
+        {
+          "challenge_id": "rf_bank",
+          "kind": "FIND_CLUES",
+          "difficulty": "beginner",
+          "title": "Bank impersonation",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "sms",
+          "surface_lines": [
+            "Bank Account Alerts",
+            "A $640 transfer is waiting to leave your account. Reply with the sign-in code we sent you so we can cancel the transfer. Do not call your bank; only this text team can stop it."
+          ],
+          "options": [
+            {
+              "option_id": "rf_bank_claim",
+              "label": "Bank Account Alerts",
+              "detail": "Anyone can choose a display name. This name alone does not prove a scam or prove that the sender works for the bank."
+            },
+            {
+              "option_id": "rf_bank_money",
+              "label": "A $640 transfer is waiting to leave your account.",
+              "detail": "Real bank alerts can mention transfers, too. The amount alone is not a warning sign. Check the claim in the known banking app."
+            },
+            {
+              "option_id": "rf_bank_code",
+              "label": "Reply with the sign-in code we sent you",
+              "detail": "A sign-in code is a secret that can help open your account. This request asks you to give that secret to another person."
+            },
+            {
+              "option_id": "rf_bank_reward",
+              "label": "Do not call your bank",
+              "detail": "The sender is trying to stop you checking with the bank through a separate, trusted route. That is a warning sign."
+            },
+            {
+              "option_id": "rf_bank_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_bank_code",
+            "rf_bank_reward"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The code request and the instruction not to call are the warning signs. A transfer notice or sender name alone would not be enough to decide.",
+          "safe_habit": "Do not reply with a code. Open your banking app yourself or call the number printed on your bank card.",
+          "concept_ids": [
+            "message_impersonation",
+            "mfa",
+            "payment_scams"
+          ],
+          "technical_detail": "An adult receives this unexpected text about their bank account. The text is a claim, not proof that any money has moved."
+        },
+        {
+          "challenge_id": "rf_social",
+          "kind": "FIND_CLUES",
+          "difficulty": "advanced",
+          "title": "Social-media message",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "screenshot",
+          "surface_lines": [
+            "Creator Support",
+            "We received a copyright complaint about your latest video. Appeal before midnight or your account will be deleted. Send your appeal through https://appeal-creator.invalid/review."
+          ],
+          "options": [
+            {
+              "option_id": "rf_social_identity",
+              "label": "Creator Support",
+              "detail": "A support name in a picture can be copied. That name alone is not a warning sign or proof of identity."
+            },
+            {
+              "option_id": "rf_social_threat",
+              "label": "your account will be deleted",
+              "detail": "The threat of losing the account creates pressure to obey before checking the complaint."
+            },
+            {
+              "option_id": "rf_social_deadline",
+              "label": "Appeal before midnight",
+              "detail": "A tight deadline paired with a deletion threat discourages careful checking."
+            },
+            {
+              "option_id": "rf_social_domain",
+              "label": "appeal-creator.invalid",
+              "detail": "The creator normally uses picturenest.invalid. This separate website is not the app's known website. The .invalid endings are practice labels, not the clue."
+            },
+            {
+              "option_id": "rf_social_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_social_threat",
+            "rf_social_deadline",
+            "rf_social_domain"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The loss threat and deadline push the creator toward a website that does not match the app. A picture of a support message does not verify the request.",
+          "safe_habit": "Open the known app yourself and check its notifications or help area instead of using the message's link.",
+          "concept_ids": [
+            "message_impersonation",
+            "urgency_pressure",
+            "domain_impersonation"
+          ],
+          "technical_detail": "A creator uses the pretend app PictureNest at picturenest.invalid. This saved message claims to come from its support team. It is a picture, not a verified support conversation."
+        },
+        {
+          "challenge_id": "rf_support",
+          "kind": "FIND_CLUES",
+          "difficulty": "beginner",
+          "title": "Technical-support pop-up",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "screenshot",
+          "surface_lines": [
+            "VIRUS FOUND",
+            "Your computer will be locked unless you act now. Do not close this window. Call the support number shown in this pop-up immediately. Give the agent remote control so they can remove the virus."
+          ],
+          "options": [
+            {
+              "option_id": "rf_support_alarm",
+              "label": "VIRUS FOUND",
+              "detail": "An unexpected recipe-page pop-up is claiming to know your computer has a virus. In this setting, that unsupported alarm is a warning sign, not a real scan result."
+            },
+            {
+              "option_id": "rf_support_trap",
+              "label": "Do not close this window.",
+              "detail": "This tries to keep you trapped in the warning instead of letting you stop and check."
+            },
+            {
+              "option_id": "rf_support_call",
+              "label": "Call the support number shown in this pop-up immediately.",
+              "detail": "It pushes you toward the pop-up's own contact details instead of support you already know. No real phone number is provided in this practice scene."
+            },
+            {
+              "option_id": "rf_support_remote",
+              "label": "Give the agent remote control",
+              "detail": "Remote control lets another person operate the computer. Giving it to an unverified caller could expose files or accounts."
+            },
+            {
+              "option_id": "rf_support_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_support_alarm",
+            "rf_support_trap",
+            "rf_support_call",
+            "rf_support_remote"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "This unexpected webpage alarm tries to keep you on the page, send you to its own supposed support, and obtain control of the device. It has not established that a virus exists.",
+          "safe_habit": "Close the pop-up. Use your device's security app or contact a support service you already trust if you need help.",
+          "concept_ids": [
+            "social_engineering",
+            "verification_skills",
+            "malware_phishing"
+          ],
+          "technical_detail": "While reading a recipe in a browser, a person sees this unexpected box over the page. They did not open their device's security app or ask for a scan."
+        },
+        {
+          "challenge_id": "rf_qr",
+          "kind": "FIND_CLUES",
+          "difficulty": "advanced",
+          "title": "QR parking poster",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "qr",
+          "surface_lines": [
+            "PARKING PAYMENT UPDATE",
+            "Scan this sticker to pay the parking fee.",
+            "Complete payment within 5 minutes to avoid a penalty.",
+            "https://city-parking.invalid/pay"
+          ],
+          "options": [
+            {
+              "option_id": "rf_qr_sticker",
+              "label": "Scan this sticker",
+              "detail": "The new sticker visibly covers the original code. Someone could have changed where that code sends people."
+            },
+            {
+              "option_id": "rf_qr_deadline",
+              "label": "within 5 minutes",
+              "detail": "The short deadline pressures the reader to pay before comparing the sign and preview."
+            },
+            {
+              "option_id": "rf_qr_payment",
+              "label": "parking fee",
+              "detail": "Parking fees are ordinary. The fee alone is not the clue; the covered code, pressure and different website are the concerns."
+            },
+            {
+              "option_id": "rf_qr_domain",
+              "label": "city-parking.invalid",
+              "detail": "The original sign says park-meadow.invalid, but the new code shows city-parking.invalid. The website names differ. Both .invalid endings are only for practice."
+            },
+            {
+              "option_id": "rf_qr_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_qr_sticker",
+            "rf_qr_deadline",
+            "rf_qr_domain"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "Compare both the physical notice and the preview: a new sticker covers the original code and points somewhere different while urging fast payment.",
+          "safe_habit": "Check the original meter instructions or the parking app you already use, without scanning the new sticker.",
+          "concept_ids": [
+            "qr_security",
+            "urgency_pressure",
+            "domain_impersonation",
+            "payment_scams"
+          ],
+          "technical_detail": "A parking meter's original printed sign lists park-meadow.invalid. A new sticker partly covers its original code. Below is a pretend preview of the address inside the new sticker."
+        },
+        {
+          "challenge_id": "rf_verify",
+          "kind": "FIND_CLUES",
+          "difficulty": "beginner",
+          "title": "Account verification",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "email",
+          "surface_lines": [
+            "Account Verification Team",
+            "Hello, your Maple Club profile is incomplete. Upload a photo ID through https://verify-profile.invalid/id to finish checking your account."
+          ],
+          "options": [
+            {
+              "option_id": "rf_verify_identity",
+              "label": "Account Verification Team",
+              "detail": "An official-sounding name does not prove who sent an email. The name alone is not the warning sign."
+            },
+            {
+              "option_id": "rf_verify_incomplete",
+              "label": "your Maple Club profile is incomplete",
+              "detail": "An account reminder can be ordinary. This claim alone does not establish a problem or a scam."
+            },
+            {
+              "option_id": "rf_verify_id",
+              "label": "Upload a photo ID",
+              "detail": "The unexpected request asks for a document showing personal details and a photo. Check with the service through contact details you already trust before sharing it."
+            },
+            {
+              "option_id": "rf_verify_domain",
+              "label": "verify-profile.invalid",
+              "detail": "You know the club as maple-club.invalid. The email would send the document to a different website. The .invalid endings themselves are only for practice."
+            },
+            {
+              "option_id": "rf_verify_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_verify_id",
+            "rf_verify_domain"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The concerns are the unexpected personal-document request and the different destination. The account reminder or sender name alone is not enough.",
+          "safe_habit": "Open the club's known website and check the request there, without using the email's link.",
+          "concept_ids": [
+            "personal_information_safety",
+            "domain_impersonation",
+            "verification_skills"
+          ],
+          "technical_detail": "You use the pretend club site Maple Club at maple-club.invalid. You have not asked to change your account. An unexpected email requests a personal document."
+        },
+        {
+          "challenge_id": "rf_benign_library",
+          "kind": "FIND_CLUES",
+          "difficulty": "beginner",
+          "title": "Library reminder",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "email",
+          "surface_lines": [
+            "School Library",
+            "The book you borrowed is due on Friday. Please return it at the library desk. You do not need to reply to this reminder."
+          ],
+          "options": [
+            {
+              "option_id": "rf_benign_expected",
+              "label": "due on Friday",
+              "detail": "The date matches the loan slip you already have. A normal due date is not an urgent threat."
+            },
+            {
+              "option_id": "rf_benign_route",
+              "label": "return it at the library desk",
+              "detail": "The request uses the school library's familiar physical desk, not a new website or payment route."
+            },
+            {
+              "option_id": "rf_benign_noask",
+              "label": "You do not need to reply to this reminder.",
+              "detail": "This message asks for no reply, password, sign-in code or online payment."
+            },
+            {
+              "option_id": "rf_benign_name",
+              "label": "School Library",
+              "detail": "A name alone proves neither safety nor danger. Look at the request and the loan slip as well."
+            },
+            {
+              "option_id": "rf_benign_none",
+              "label": "No warning signs in this example",
+              "detail": "The date matches your loan slip and the action is an ordinary return at the library desk. There is no warning sign to mark in this example."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_benign_none"
+          ],
+          "success_feedback": "Good reading. No warning signs are shown in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The reminder matches your loan slip and asks for an ordinary book return. No warning sign is shown here; that does not mean every similar message is trustworthy.",
+          "safe_habit": "If a reminder does not match your loan slip, ask at the library desk or use the library account you already know.",
+          "concept_ids": [
+            "risk_confidence",
+            "verification_skills"
+          ],
+          "technical_detail": "You borrowed a book from your school library. Your loan slip says it is due on Friday. This reminder arrives on Thursday."
+        },
+        {
+          "challenge_id": "rf_benign_schedule",
+          "kind": "FIND_CLUES",
+          "difficulty": "advanced",
+          "title": "Team practice update",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "sms",
+          "surface_lines": [
+            "Coach",
+            "Today's practice starts at 5:30. No reply is needed; see you on the field!",
+            "Today's practice: 5:30."
+          ],
+          "options": [
+            {
+              "option_id": "rf_schedule_match",
+              "label": "Today's practice: 5:30.",
+              "detail": "The team's separately opened, known calendar confirms the same time."
+            },
+            {
+              "option_id": "rf_schedule_noaction",
+              "label": "No reply is needed",
+              "detail": "The message does not ask you to send a secret, pay money or open a new website."
+            },
+            {
+              "option_id": "rf_schedule_specific",
+              "label": "practice starts at 5:30",
+              "detail": "A schedule change is an ordinary detail that you can compare with the team calendar."
+            },
+            {
+              "option_id": "rf_schedule_coach",
+              "label": "Coach",
+              "detail": "A signature can be copied. It is neither proof of identity nor a warning sign on its own."
+            },
+            {
+              "option_id": "rf_schedule_none",
+              "label": "No warning signs in this example",
+              "detail": "The known calendar confirms the time, and the message asks for no sensitive action. There is no warning sign to mark in this example."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_schedule_none"
+          ],
+          "success_feedback": "Good reading. No warning signs are shown in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "You checked the time using a separate source the family already knows. Nothing here asks for a secret, payment or unfamiliar website visit.",
+          "safe_habit": "When a practice message is surprising, compare it with the team's known calendar or ask the coach through a contact your family already has.",
+          "concept_ids": [
+            "risk_confidence",
+            "verification_skills"
+          ],
+          "technical_detail": "Your team has a calendar that your family already uses. You can open that calendar separately below to compare it with this message."
+        },
+        {
+          "challenge_id": "rf_attachment",
+          "kind": "FIND_CLUES",
+          "difficulty": "advanced",
+          "title": "Unexpected document",
+          "prompt": "Read the whole example. Highlight the warning signs, or choose that there are none.",
+          "surface_kind": "email",
+          "surface_lines": [
+            "payroll@outside-office.invalid",
+            "Here is this month's payroll file. Enable editing to view the file, then enable macros to display all payments."
+          ],
+          "options": [
+            {
+              "option_id": "rf_attachment_topic",
+              "label": "this month's payroll file",
+              "detail": "A payroll file can be ordinary work material. Its topic alone is not a warning sign."
+            },
+            {
+              "option_id": "rf_attachment_edit",
+              "label": "Enable editing to view the file",
+              "detail": "This unexpected file asks you to leave its protected viewing mode. Do not remove that protection for a file you have not verified."
+            },
+            {
+              "option_id": "rf_attachment_macro",
+              "label": "enable macros",
+              "detail": "Macros are instructions a file can run on the computer. Running them from an unverified file could cause harm."
+            },
+            {
+              "option_id": "rf_attachment_sender",
+              "label": "payroll@outside-office.invalid",
+              "detail": "The office expects files through its own staff portal. This outside email address does not match that known route. The practice ending is not the clue."
+            },
+            {
+              "option_id": "rf_attachment_none",
+              "label": "No warning signs in this example",
+              "detail": "This example does contain warning signs. Read the highlighted explanations to see what needs checking."
+            }
+          ],
+          "correct_option_ids": [
+            "rf_attachment_edit",
+            "rf_attachment_macro",
+            "rf_attachment_sender"
+          ],
+          "success_feedback": "Good catch. You found the warning signs in this example.",
+          "retry_feedback": "Let's compare your choices with the message. The explanation shows what needs checking and what is ordinary context.",
+          "explanation": "The file arrived outside the expected route and asks you to remove protections and run its instructions. The payroll topic alone would not establish a scam.",
+          "safe_habit": "Leave the unexpected file closed. Check it through the saved staff portal or a known office contact.",
+          "concept_ids": [
+            "malware_phishing",
+            "message_impersonation",
+            "verification_skills"
+          ],
+          "technical_detail": "The school office normally gets payroll files from its saved staff portal at meadow-school.invalid, not by email. This unexpected file arrives from an outside address."
+        }
+      ]
+    },
+
+    {
+      "game_id": "url_detective",
+      "version": "1.1.0",
+      "title": "URL Detective",
+      "summary": "Follow the clues in shopping, ticket, library, and account links. Can you spot what matters?",
+      "instructions": "Solve five link puzzles. Pick a piece of the address, then see it light up.",
+      "minutes": "3–6 min",
+      "motif": "Address puzzles with highlighted answers and fresh cases on replay",
+      "concept_ids": [
+        "url_analysis",
+        "domain_impersonation",
+        "domain_structure",
+        "url_encoding",
+        "idn_homoglyphs",
+        "redirect_awareness",
+        "credential_safety",
+        "urgency_pressure"
+      ],
+      "difficulty_modes": [
+        "beginner",
+        "advanced"
+      ],
+      "session_size": 5,
+      "challenges": [
+        {
+          "challenge_id": "url_real_domain_1",
+          "kind": "URL_PART",
+          "difficulty": "beginner",
+          "title": "The library renewal",
+          "prompt": "Your library uses maple-library.invalid. Which part of this link matches that website?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://members.maple-library.invalid/renew"
+          ],
+          "options": [
+            {
+              "option_id": "url1_scheme",
+              "label": "https://",
+              "detail": "The connection is encrypted."
+            },
+            {
+              "option_id": "url1_sub",
+              "label": "members",
+              "detail": "This names a section of the website."
+            },
+            {
+              "option_id": "url1_domain",
+              "label": "maple-library.invalid",
+              "detail": "This is the main website name."
+            },
+            {
+              "option_id": "url1_path",
+              "label": "/renew",
+              "detail": "This names the page being requested."
+            }
+          ],
+          "correct_option_ids": [
+            "url1_domain"
+          ],
+          "success_feedback": "Case solved: the website name matches.",
+          "retry_feedback": "Look for maple-library.invalid, not the page name.",
+          "explanation": "members is a section of maple-library.invalid. /renew names a page on that site. Neither changes the main website name.",
+          "safe_habit": "Compare the main website name with an address you already know.",
+          "concept_ids": [
+            "domain_structure",
+            "url_analysis"
+          ]
+        },
+        {
+          "challenge_id": "url_subdomain_1",
+          "kind": "URL_PART",
+          "difficulty": "beginner",
+          "title": "Tickets in your inbox",
+          "prompt": "The venue uses riverside-theatre.invalid. Which part names a section of that same website?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://tickets.riverside-theatre.invalid/seats"
+          ],
+          "options": [
+            {
+              "option_id": "url2_scheme",
+              "label": "https://",
+              "detail": "This describes the connection."
+            },
+            {
+              "option_id": "url2_sub",
+              "label": "tickets",
+              "detail": "This section name comes before riverside-theatre.invalid."
+            },
+            {
+              "option_id": "url2_domain",
+              "label": "riverside-theatre.invalid",
+              "detail": "This is the venue's main website name."
+            },
+            {
+              "option_id": "url2_path",
+              "label": "/seats",
+              "detail": "This names a page after the website address."
+            }
+          ],
+          "correct_option_ids": [
+            "url2_sub"
+          ],
+          "success_feedback": "Found it: tickets is a section of the venue's website.",
+          "retry_feedback": "Look just before riverside-theatre.invalid.",
+          "explanation": "A section name before the main website name is called a subdomain. Here, tickets.riverside-theatre.invalid is part of riverside-theatre.invalid.",
+          "safe_habit": "A familiar section name is useful only when the main website name also matches.",
+          "concept_ids": [
+            "domain_structure",
+            "url_analysis"
+          ]
+        },
+        {
+          "challenge_id": "url_brand_trap_1",
+          "kind": "URL_PART",
+          "difficulty": "beginner",
+          "title": "A payment page in disguise",
+          "prompt": "This link claims to be PayPal. Which part shows the website it actually belongs to?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://secure.paypal.wallet-review.invalid/login"
+          ],
+          "options": [
+            {
+              "option_id": "url3_secure",
+              "label": "secure",
+              "detail": "Anyone can put this word in an address."
+            },
+            {
+              "option_id": "url3_brand",
+              "label": "paypal",
+              "detail": "The familiar name appears before a different website name."
+            },
+            {
+              "option_id": "url3_domain",
+              "label": "wallet-review.invalid",
+              "detail": "This is the main website name, not PayPal."
+            },
+            {
+              "option_id": "url3_path",
+              "label": "/login",
+              "detail": "A page name cannot prove who runs the website."
+            }
+          ],
+          "correct_option_ids": [
+            "url3_domain"
+          ],
+          "success_feedback": "Caught it: this belongs to wallet-review.invalid.",
+          "retry_feedback": "Keep reading past the familiar brand name.",
+          "explanation": "paypal is placed before wallet-review.invalid. It does not turn this into PayPal's website.",
+          "safe_habit": "Do not stop reading when you recognize a brand.",
+          "concept_ids": [
+            "domain_impersonation",
+            "domain_structure"
+          ]
+        },
+        {
+          "challenge_id": "url_ip_host",
+          "kind": "URL_PART",
+          "difficulty": "beginner",
+          "title": "A router's settings page",
+          "prompt": "Your router guide gives you this address. Which part is the computer's numbered address instead of a website name?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "http://192.0.2.45/settings/wifi"
+          ],
+          "options": [
+            {
+              "option_id": "url4_scheme",
+              "label": "http://",
+              "detail": "This connection is not encrypted."
+            },
+            {
+              "option_id": "url4_ip",
+              "label": "192.0.2.45",
+              "detail": "This is an IP address: a numbered network address."
+            },
+            {
+              "option_id": "url4_account",
+              "label": "/settings",
+              "detail": "This names a section of the settings page."
+            },
+            {
+              "option_id": "url4_check",
+              "label": "/wifi",
+              "detail": "This names the Wi-Fi settings page."
+            }
+          ],
+          "correct_option_ids": [
+            "url4_ip"
+          ],
+          "success_feedback": "Found it: 192.0.2.45 is an IP address.",
+          "retry_feedback": "Look for the four groups of numbers.",
+          "explanation": "An IP address is a numbered address for a device. A router's settings can use one. Numbers alone do not make a link a scam.",
+          "safe_habit": "For device settings, compare the address with the device's guide.",
+          "concept_ids": [
+            "url_analysis",
+            "domain_structure"
+          ]
+        },
+        {
+          "challenge_id": "url_path_words",
+          "kind": "URL_PART",
+          "difficulty": "beginner",
+          "title": "The recipe download",
+          "prompt": "Which part names the recipe document being requested?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://cedar-kitchen.invalid/recipes/weeknight.pdf"
+          ],
+          "options": [
+            {
+              "option_id": "url5_domain",
+              "label": "cedar-kitchen.invalid",
+              "detail": "This identifies the website, not the document."
+            },
+            {
+              "option_id": "url5_verify",
+              "label": "/recipes/weeknight.pdf",
+              "detail": "This is the path to the requested document."
+            },
+            {
+              "option_id": "url5_scheme",
+              "label": "https://",
+              "detail": "This describes the connection, not the document."
+            }
+          ],
+          "correct_option_ids": [
+            "url5_verify"
+          ],
+          "success_feedback": "Found the document: /recipes/weeknight.pdf.",
+          "retry_feedback": "Look after the main website name.",
+          "explanation": "The part after the website name is called the path. Here it points to recipes/weeknight.pdf. A name ending in .pdf suggests a PDF, but the name alone cannot prove what a download contains.",
+          "safe_habit": "Check where a download comes from, not just its filename.",
+          "concept_ids": [
+            "domain_structure",
+            "url_analysis"
+          ]
+        },
+        {
+          "challenge_id": "url_compare_1",
+          "kind": "URL_PART",
+          "difficulty": "beginner",
+          "title": "Two gym renewal links",
+          "prompt": "Your gym uses harbor-fitness.invalid. Which link goes to a DIFFERENT website?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "A · https://members.harbor-fitness.invalid/renew",
+            "B · https://harbor-fitness-renew.invalid/pay"
+          ],
+          "options": [
+            {
+              "option_id": "url6_a",
+              "label": "members.harbor-fitness.invalid",
+              "detail": "This is a section of harbor-fitness.invalid."
+            },
+            {
+              "option_id": "url6_b",
+              "label": "harbor-fitness-renew.invalid",
+              "detail": "Adding -renew changes the main website name."
+            }
+          ],
+          "correct_option_ids": [
+            "url6_b"
+          ],
+          "success_feedback": "Caught the swap: adding -renew makes a different website.",
+          "retry_feedback": "Compare each main website name with harbor-fitness.invalid.",
+          "explanation": "A belongs to harbor-fitness.invalid. B belongs to harbor-fitness-renew.invalid. Adding a helpful-sounding word does not make two websites the same.",
+          "safe_habit": "Use the gym's saved address rather than a renewal link you were sent.",
+          "concept_ids": [
+            "domain_impersonation",
+            "url_analysis"
+          ]
+        },
+        {
+          "challenge_id": "url_homoglyph_l",
+          "kind": "URL_PART",
+          "difficulty": "advanced",
+          "title": "A secondhand shopping bargain",
+          "prompt": "The shop's name is Maple Market. Which character is a number pretending to be a letter?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://map1e-market.invalid/deals"
+          ],
+          "options": [
+            {
+              "option_id": "url7_paypa",
+              "label": "map",
+              "detail": "These are letters from the shop's name."
+            },
+            {
+              "option_id": "url7_one",
+              "label": "1",
+              "detail": "The number one has replaced the letter l in maple."
+            },
+            {
+              "option_id": "url7_login",
+              "label": "e-market",
+              "detail": "These are the remaining letters."
+            },
+            {
+              "option_id": "url7_suffix",
+              "label": "/deals",
+              "detail": "This is the page name."
+            }
+          ],
+          "correct_option_ids": [
+            "url7_one"
+          ],
+          "success_feedback": "Sharp eyes: that is a 1, not an l.",
+          "retry_feedback": "Compare map1e with maple, one character at a time.",
+          "explanation": "map1e and maple look similar, but they are different spellings. A single swapped character can lead to a different website.",
+          "safe_habit": "Compare the spelling with a saved address before paying.",
+          "concept_ids": [
+            "idn_homoglyphs",
+            "domain_impersonation"
+          ]
+        },
+        {
+          "challenge_id": "url_homoglyph_zero",
+          "kind": "URL_PART",
+          "difficulty": "advanced",
+          "title": "A surprise support link",
+          "prompt": "Which character changes the spelling of Microsoft?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://micr0soft-support.invalid/help"
+          ],
+          "options": [
+            {
+              "option_id": "url8_micr",
+              "label": "micr",
+              "detail": "These letters are unchanged."
+            },
+            {
+              "option_id": "url8_zero",
+              "label": "0",
+              "detail": "This is a zero, not the letter o."
+            },
+            {
+              "option_id": "url8_support",
+              "label": "soft-support",
+              "detail": "Support wording does not prove who runs a site."
+            },
+            {
+              "option_id": "url8_suffix",
+              "label": "/help",
+              "detail": "This is the page name."
+            }
+          ],
+          "correct_option_ids": [
+            "url8_zero"
+          ],
+          "success_feedback": "Spotted: zero has replaced the letter o.",
+          "retry_feedback": "Inspect the round character in micr0soft.",
+          "explanation": "micr0soft is not microsoft. The word support does not fix that mismatch or make the site official.",
+          "safe_habit": "Reach support through the app or website you already use.",
+          "concept_ids": [
+            "idn_homoglyphs",
+            "domain_impersonation"
+          ]
+        },
+        {
+          "challenge_id": "url_userinfo",
+          "kind": "URL_PART",
+          "difficulty": "advanced",
+          "title": "The streaming-account trick",
+          "prompt": "Streambox uses streambox.invalid. Which website would this link actually connect to?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://streambox.invalid@billing-check.invalid/login"
+          ],
+          "options": [
+            {
+              "option_id": "url9_lure",
+              "label": "streambox.invalid",
+              "detail": "Before @, this is user-information text, not the destination."
+            },
+            {
+              "option_id": "url9_at",
+              "label": "@",
+              "detail": "This separates user information from the destination."
+            },
+            {
+              "option_id": "url9_host",
+              "label": "billing-check.invalid",
+              "detail": "This is the website after @."
+            },
+            {
+              "option_id": "url9_path",
+              "label": "/login",
+              "detail": "This is a page on the destination website."
+            }
+          ],
+          "correct_option_ids": [
+            "url9_host"
+          ],
+          "success_feedback": "Case cracked: the destination is billing-check.invalid.",
+          "retry_feedback": "Find the website name after @.",
+          "explanation": "In this link, @ ends the user-information section. The destination comes after it. streambox.invalid at the front is not where the link goes.",
+          "safe_habit": "An unexpected @ in a sign-in link is a reason to stop and use your saved address.",
+          "concept_ids": [
+            "url_analysis",
+            "domain_impersonation"
+          ]
+        },
+        {
+          "challenge_id": "url_encoding",
+          "kind": "URL_PART",
+          "difficulty": "advanced",
+          "title": "A shared photo album",
+          "prompt": "Which part of this address represents a space?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://family-album.invalid/summer%20picnic"
+          ],
+          "options": [
+            {
+              "option_id": "url10_domain",
+              "label": "family-album.invalid",
+              "detail": "This is the website name."
+            },
+            {
+              "option_id": "url10_account",
+              "label": "/summer",
+              "detail": "This is readable text in the page path."
+            },
+            {
+              "option_id": "url10_encoded",
+              "label": "%20",
+              "detail": "This represents a space."
+            },
+            {
+              "option_id": "url10_review",
+              "label": "picnic",
+              "detail": "This is the rest of the page name."
+            }
+          ],
+          "correct_option_ids": [
+            "url10_encoded"
+          ],
+          "success_feedback": "Decoded: summer%20picnic means summer picnic.",
+          "retry_feedback": "Look for the percent sign and the two digits after it.",
+          "explanation": "Web addresses use codes for some characters. %20 represents a space, so summer%20picnic means summer picnic. This is normal, not a warning sign by itself.",
+          "safe_habit": "Read encoded text before deciding what it means.",
+          "concept_ids": [
+            "url_encoding",
+            "url_analysis"
+          ]
+        },
+        {
+          "challenge_id": "url_deep_subdomain",
+          "kind": "URL_PART",
+          "difficulty": "advanced",
+          "title": "A familiar name at the end",
+          "prompt": "The address mentions your bank. Which part names the website this link actually opens?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://prize-claim.invalid/?bank=meadow-bank.invalid"
+          ],
+          "options": [
+            {
+              "option_id": "url11_signin",
+              "label": "https://",
+              "detail": "This describes the connection."
+            },
+            {
+              "option_id": "url11_bank",
+              "label": "meadow-bank.invalid",
+              "detail": "Here the bank name is inside a query value, not the destination."
+            },
+            {
+              "option_id": "url11_domain",
+              "label": "prize-claim.invalid",
+              "detail": "This is the website before the first single slash."
+            },
+            {
+              "option_id": "url11_path",
+              "label": "?bank=",
+              "detail": "This starts extra information being sent to the website."
+            }
+          ],
+          "correct_option_ids": [
+            "url11_domain"
+          ],
+          "success_feedback": "Caught it: the website is prize-claim.invalid.",
+          "retry_feedback": "Find the website before /?bank=.",
+          "explanation": "The part after ? sends extra information to a website. Putting meadow-bank.invalid there does not make the link go to the bank.",
+          "safe_habit": "A familiar name anywhere in a link is not enough. Find the destination first.",
+          "concept_ids": [
+            "domain_structure",
+            "domain_impersonation"
+          ]
+        },
+        {
+          "challenge_id": "url_redirect_word",
+          "kind": "URL_PART",
+          "difficulty": "advanced",
+          "title": "The concert-ticket detour",
+          "prompt": "Which part names another website inside the link's next= value?",
+          "surface_kind": "url",
+          "surface_lines": [
+            "https://ticket-hub.invalid/go?next=https%3A%2F%2Fticket-resale.invalid"
+          ],
+          "options": [
+            {
+              "option_id": "url12_domain",
+              "label": "ticket-hub.invalid",
+              "detail": "This is the first website in the address."
+            },
+            {
+              "option_id": "url12_redirect",
+              "label": "ticket-resale.invalid",
+              "detail": "This other website is named inside the next= value."
+            },
+            {
+              "option_id": "url12_offer",
+              "label": "/go",
+              "detail": "This is the page path on the first website."
+            }
+          ],
+          "correct_option_ids": [
+            "url12_redirect"
+          ],
+          "success_feedback": "Found the possible detour: ticket-resale.invalid.",
+          "retry_feedback": "Read past next= to find the other website name.",
+          "explanation": "The next= value names ticket-resale.invalid as a possible onward destination. The text alone does not prove a redirect will happen. If the website changes, check the new address before paying.",
+          "safe_habit": "A familiar first website does not make a later website trustworthy.",
+          "concept_ids": [
+            "redirect_awareness",
+            "url_analysis"
+          ]
+        }
+      ]
+    },
+
+    {
+      "game_id": "what_would_you_do",
+      "version": "1.2.1",
+      "title": "What Would You Do?",
+      "summary": "Choose an action and watch the scene change around your decision.",
+      "instructions": "Pick the next move you would take. Each choice reveals a short educational consequence.",
+      "minutes": "4–7 min",
+      "motif": "Branching path cards and animated defensive consequences",
+      "concept_ids": ["verification_skills", "delivery_scams", "payment_scams", "qr_security", "credential_safety", "account_security", "message_impersonation", "incident_response", "social_engineering", "malware_phishing", "mfa", "personal_information_safety"],
+      "difficulty_modes": ["beginner", "advanced"],
+      "session_size": 4,
+      "challenges": [
+        {
+          "challenge_id": "wwyd_package",
+          "kind": "DECISION",
+          "difficulty": "beginner",
+          "title": "Package redelivery fee",
+          "prompt": "A text says your package needs a $1.49 fee. What do you do?",
+          "surface_kind": "scenario",
+          "surface_lines": ["The message includes a payment link.", "You are expecting a package this week."],
+          "options": [
+            {"option_id": "wwyd_package_link", "label": "Tap the text link", "detail": "The message stays bright and opens its unverified payment path."},
+            {"option_id": "wwyd_package_app", "label": "Open the store or carrier app yourself", "detail": "The message dims while the independent order route lights up."},
+            {"option_id": "wwyd_package_reply", "label": "Reply and ask if it is real", "detail": "The sender still controls the conversation and can simply say yes."}
+          ],
+          "decision_branches": [
+            {
+              "choice_id": "wwyd_package_link",
+              "consequence": "The person taps the link. A payment form slides over the phone while the message sender's route stays in control.",
+              "follow_up_prompt": "The form asks for card details. What happens next?",
+              "outcomes": [
+                {"option_id": "wwyd_package_link_close", "label": "Close it before entering anything and check the carrier app", "scene_change": "The form closes, the card stays in the wallet, and the real order appears in the carrier app.", "outcome": "SUCCESS", "explanation": "Catching the problem before submitting data prevents the payment route from receiving card details."},
+                {"option_id": "wwyd_package_link_pay", "label": "Pay the small fee to release the package", "scene_change": "The card details leave the phone and the fake confirmation keeps the person waiting.", "outcome": "FAIL", "explanation": "You sent your card details to the fake delivery page. Check delivery fees in the carrier app instead."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_package_app",
+              "consequence": "The person leaves the text, opens the carrier app, and sees the real package moving normally.",
+              "follow_up_prompt": "The text is still on screen. What should they do with it?",
+              "outcomes": [
+                {"option_id": "wwyd_package_app_report", "label": "Report and delete the suspicious text", "scene_change": "The text is reported, removed, and the verified delivery remains visible.", "outcome": "SUCCESS", "explanation": "The person verified independently, protected their information, and reduced the chance of returning to the lure."},
+                {"option_id": "wwyd_package_app_return", "label": "Go back and test the link anyway", "scene_change": "The safe app fades as the unverified payment form takes over again.", "outcome": "FAIL", "explanation": "The carrier app already showed that no fee was needed. Going back to the text's link brought you back to the fake payment page."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_package_reply",
+              "consequence": "The sender answers yes immediately and adds a second deadline. The conversation becomes more urgent.",
+              "follow_up_prompt": "The sender says the package will be returned in ten minutes. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_package_reply_leave", "label": "Stop replying and check the order in the app", "scene_change": "The chat dims and the verified order screen replaces the countdown.", "outcome": "SUCCESS", "explanation": "Leaving the sender-controlled conversation removes the pressure and creates independent evidence."},
+                {"option_id": "wwyd_package_reply_trust", "label": "Trust the reply and use the payment link", "scene_change": "The countdown flashes while the person reaches for a card.", "outcome": "FAIL", "explanation": "A scammer can reply, \"Yes, this is real.\" That reply is not proof. Check your order in the carrier app instead."}
+              ]
+            }
+          ],
+          "correct_option_ids": ["wwyd_package_link_close", "wwyd_package_app_report", "wwyd_package_reply_leave"],
+          "success_feedback": "Strong move. You left the message's path and checked the order independently.",
+          "retry_feedback": "That choice keeps you inside the sender's route. An independent app gives you better evidence.",
+          "explanation": "Expected packages make delivery lures convincing. The safest next step avoids the supplied link.",
+          "safe_habit": "Open the official order or carrier app yourself.",
+          "concept_ids": ["delivery_scams", "payment_scams", "verification_skills"]
+        },
+        {
+          "challenge_id": "wwyd_school",
+          "kind": "DECISION",
+          "difficulty": "beginner",
+          "title": "School account login",
+          "prompt": "An email says your school account closes today. What do you do?",
+          "surface_kind": "scenario",
+          "surface_lines": ["The email asks you to sign in through its button.", "You have not seen a notice in the school portal."],
+          "options": [
+            {"option_id": "wwyd_school_button", "label": "Use the email button", "detail": "The account form appears inside the sender's chosen route."},
+            {"option_id": "wwyd_school_portal", "label": "Open the school portal from your bookmark", "detail": "The email dims and the known portal becomes the active path."},
+            {"option_id": "wwyd_school_forward", "label": "Forward it to friends and ask", "detail": "The suspicious content spreads without reaching an authoritative source."}
+          ],
+          "decision_branches": [
+            {
+              "choice_id": "wwyd_school_button",
+              "consequence": "A convincing school sign-in page opens and the cursor lands in the password box.",
+              "follow_up_prompt": "The address bar does not match the school domain. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_school_button_close", "label": "Close it and open the saved school portal", "scene_change": "The fake page closes before a password is entered. The real portal shows no warning.", "outcome": "SUCCESS", "explanation": "Checking the address before entering a password keeps the account safer."},
+                {"option_id": "wwyd_school_button_login", "label": "Sign in because the page looks official", "scene_change": "The password goes to the fake form. An account warning appears later.", "outcome": "FAIL", "explanation": "The school logo was copied onto a fake page. Entering your password there gives it to someone else. Open the school portal yourself instead."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_school_portal",
+              "consequence": "The bookmarked portal opens. No closure notice appears, and the account remains active.",
+              "follow_up_prompt": "How should the student finish the check?",
+              "outcomes": [
+                {"option_id": "wwyd_school_portal_report", "label": "Send the email to known school support", "scene_change": "School support receives the report while the student stays signed in safely.", "outcome": "SUCCESS", "explanation": "A known portal and known support channel verify the claim without using the email route."},
+                {"option_id": "wwyd_school_portal_button", "label": "Use the email button to compare the pages", "scene_change": "The email opens the fake sign-in page again instead of the saved school portal.", "outcome": "FAIL", "explanation": "The school portal already showed no problem. Opening the email's link brought you back to the fake login page."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_school_forward",
+              "consequence": "Several friends receive the same button. One starts typing a password before anyone contacts support.",
+              "follow_up_prompt": "What should happen next?",
+              "outcomes": [
+                {"option_id": "wwyd_school_forward_warn", "label": "Warn them not to use it and contact school support", "scene_change": "The friend stops typing, the forwarded messages are deleted, and support begins checking the campaign.", "outcome": "SUCCESS", "explanation": "A quick correction can contain the spread and move verification to an authoritative channel."},
+                {"option_id": "wwyd_school_forward_wait", "label": "Wait for a friend to test whether login works", "scene_change": "A password is submitted while the group chat continues debating the email.", "outcome": "FAIL", "explanation": "A real password is not a safe way to test a page. The fake page can keep that password. Ask school IT instead."}
+              ]
+            }
+          ],
+          "correct_option_ids": ["wwyd_school_button_close", "wwyd_school_portal_report", "wwyd_school_forward_warn"],
+          "success_feedback": "Nice. The bookmark puts you back in control of the destination.",
+          "retry_feedback": "Choose a route the message did not provide and an authority you already trust.",
+          "explanation": "A known portal can confirm whether an account warning is real without exposing credentials to the message link.",
+          "safe_habit": "Start from a saved portal or known support contact.",
+          "concept_ids": ["credential_safety", "account_security", "verification_skills"]
+        },
+        {
+          "challenge_id": "wwyd_bank",
+          "kind": "DECISION",
+          "difficulty": "beginner",
+          "title": "Bank transfer alert",
+          "prompt": "A caller says a transfer is pending and asks for your code. What do you do?",
+          "surface_kind": "scenario",
+          "surface_lines": ["The caller knows your name.", "A real one-time code arrives during the call."],
+          "options": [
+            {"option_id": "wwyd_bank_code", "label": "Read the code to stop the transfer", "detail": "The code moves from your device to the caller."},
+            {"option_id": "wwyd_bank_call", "label": "Hang up and call the number on your card", "detail": "The caller fades and the verified bank route appears."},
+            {"option_id": "wwyd_bank_wait", "label": "Stay on the line while opening the app", "detail": "The caller can keep applying pressure while you check."}
+          ],
+          "decision_branches": [
+            {
+              "choice_id": "wwyd_bank_code",
+              "consequence": "The caller repeats the code back and the banking app shows a new sign-in attempt.",
+              "follow_up_prompt": "The code has already been shared. What should happen now?",
+              "outcomes": [
+                {"option_id": "wwyd_bank_code_lock", "label": "Hang up, call the card number, and secure the account", "scene_change": "The call ends, the account is locked, and the bank begins reviewing the sign-in.", "outcome": "SUCCESS", "explanation": "Fast containment through the bank's known number can limit harm after a code is exposed."},
+                {"option_id": "wwyd_bank_code_more", "label": "Stay on the call and follow the next instruction", "scene_change": "Another approval prompt appears and the caller keeps control of the pace.", "outcome": "FAIL", "explanation": "Giving the caller another code could let them sign in or move money. Hang up and call your bank using the number on your card."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_bank_call",
+              "consequence": "The suspicious call ends. The person dials the printed card number and reaches verified bank support.",
+              "follow_up_prompt": "The bank says no transfer is pending. What next?",
+              "outcomes": [
+                {"option_id": "wwyd_bank_call_report", "label": "Report the scam call and review account activity", "scene_change": "The bank records the report and the clean account activity remains on screen.", "outcome": "SUCCESS", "explanation": "The verified route resolves the claim and supports defensive follow-up."},
+                {"option_id": "wwyd_bank_call_callback", "label": "Call the original number back to confront them", "scene_change": "The verified support screen fades and the scam caller answers again.", "outcome": "FAIL", "explanation": "Calling the suspicious number puts you back with the same caller. Use the bank's number from your card instead."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_bank_wait",
+              "consequence": "The app shows no transfer, but the caller talks over the screen and demands another code.",
+              "follow_up_prompt": "The caller says the app is delayed. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_bank_wait_end", "label": "End the call and contact the bank independently", "scene_change": "The call ends. You dial the number on your bank card to check with the bank.", "outcome": "SUCCESS", "explanation": "You ended the call and used the number on your bank card. The caller could no longer guide your next move."},
+                {"option_id": "wwyd_bank_wait_believe", "label": "Believe the caller and approve the new prompt", "scene_change": "The approval leaves the phone and a transfer warning replaces the calm account screen.", "outcome": "FAIL", "explanation": "The bank app showed no transfer, but you trusted the caller's story. Hang up and check with your bank using the number on your card."}
+              ]
+            }
+          ],
+          "correct_option_ids": ["wwyd_bank_code_lock", "wwyd_bank_call_report", "wwyd_bank_wait_end"],
+          "success_feedback": "Excellent. You protected the code and changed to a verified contact route.",
+          "retry_feedback": "A real code can be triggered by an attacker. Do not share it or stay under their pressure.",
+          "explanation": "Knowledge of your name and a real code do not prove the caller is the bank.",
+          "safe_habit": "End the contact and use the number on your card or official app.",
+          "concept_ids": ["payment_scams", "mfa", "verification_skills"]
+        },
+        {
+          "challenge_id": "wwyd_reset",
+          "kind": "DECISION",
+          "difficulty": "advanced",
+          "title": "Password reset you did not request",
+          "prompt": "A reset email arrives even though you did not ask for one. What do you do?",
+          "surface_kind": "scenario",
+          "surface_lines": ["The email has a Cancel Reset button.", "The account still opens normally in your app."],
+          "options": [
+            {"option_id": "wwyd_reset_cancel", "label": "Press Cancel Reset in the email", "detail": "The button could lead to the sender's imitation page."},
+            {"option_id": "wwyd_reset_settings", "label": "Open account security settings yourself", "detail": "The email dims and Recent Activity becomes the focus."},
+            {"option_id": "wwyd_reset_ignore", "label": "Delete it and do nothing", "detail": "The link risk is avoided, but a real reset attempt may go unchecked."}
+          ],
+          "decision_branches": [
+            {
+              "choice_id": "wwyd_reset_cancel",
+              "consequence": "The Cancel button opens a sign-in form that asks for the current password.",
+              "follow_up_prompt": "The page asks for a password to cancel the reset. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_reset_cancel_close", "label": "Close it and open security settings directly", "scene_change": "The form closes before submission and the real recent-activity page opens.", "outcome": "SUCCESS", "explanation": "Stopping before entering the password prevents exposure and preserves a safe recovery route."},
+                {"option_id": "wwyd_reset_cancel_password", "label": "Enter the password to cancel the reset", "scene_change": "The password leaves the device while the fake page shows a reassuring checkmark.", "outcome": "FAIL", "explanation": "The fake cancellation page now has your password. Check password-reset alerts in the real account settings, not through the message's link."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_reset_settings",
+              "consequence": "Recent Activity shows an unfamiliar reset attempt but no completed sign-in.",
+              "follow_up_prompt": "How should the account be protected now?",
+              "outcomes": [
+                {"option_id": "wwyd_reset_settings_secure", "label": "Secure the account and review active sessions", "scene_change": "Unknown sessions close, recovery settings are checked, and the account status turns calm.", "outcome": "SUCCESS", "explanation": "Independent account controls address both a fake email and a possible real reset attempt."},
+                {"option_id": "wwyd_reset_settings_ignore", "label": "Close settings because the account still works", "scene_change": "The unfamiliar reset attempt remains unresolved as another alert appears.", "outcome": "FAIL", "explanation": "Someone may still be trying to get into the account, even though you can sign in. Review recent activity and security settings."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_reset_ignore",
+              "consequence": "The email disappears, but another reset notification arrives later that evening.",
+              "follow_up_prompt": "The repeated alert suggests a real attempt. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_reset_ignore_review", "label": "Open account security and review activity", "scene_change": "The person finds the reset attempt and strengthens the account through trusted controls.", "outcome": "SUCCESS", "explanation": "Avoiding the link was good; checking the real account completes the response."},
+                {"option_id": "wwyd_reset_ignore_again", "label": "Delete the new alert without checking", "scene_change": "The person walks away while repeated account alerts stack up unseen.", "outcome": "FAIL", "explanation": "Ignoring every alert could miss a real break-in attempt. Open the account yourself and check recent activity."}
+              ]
+            }
+          ],
+          "correct_option_ids": ["wwyd_reset_cancel_close", "wwyd_reset_settings_secure", "wwyd_reset_ignore_review"],
+          "success_feedback": "Good response. You avoided the email link and still checked the possible account event.",
+          "retry_feedback": "A safe response should avoid the supplied button and still review the account.",
+          "explanation": "Unexpected reset messages may be fake or may signal a real attempt. Independent account review covers both possibilities.",
+          "safe_habit": "Use account settings to review activity and strengthen security if needed.",
+          "concept_ids": ["account_security", "credential_safety", "incident_response"]
+        },
+        {
+          "challenge_id": "wwyd_qr",
+          "kind": "DECISION",
+          "difficulty": "beginner",
+          "title": "QR poster",
+          "prompt": "A hallway poster says scan now for a free school hoodie. What do you do?",
+          "surface_kind": "scenario",
+          "surface_lines": ["The QR sticker partly covers another code.", "The page preview asks for your school login."],
+          "options": [
+            {"option_id": "wwyd_qr_login", "label": "Sign in to claim it", "detail": "Credentials move toward a destination hidden behind the poster."},
+            {"option_id": "wwyd_qr_staff", "label": "Ask school staff through a known channel", "detail": "The sticker fades and an independent source becomes active."},
+            {"option_id": "wwyd_qr_share", "label": "Send the QR to classmates", "detail": "The unverified code spreads to more people."}
+          ],
+          "decision_branches": [
+            {
+              "choice_id": "wwyd_qr_login",
+              "consequence": "The scanned page opens a school-themed sign-in form and asks for an MFA code.",
+              "follow_up_prompt": "The page requests the code that just arrived. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_qr_login_stop", "label": "Close the page and show the poster to school staff", "scene_change": "The form closes, the code stays private, and staff place a warning over the sticker.", "outcome": "SUCCESS", "explanation": "Stopping before sharing credentials or a code prevents account access and helps protect others."},
+                {"option_id": "wwyd_qr_login_code", "label": "Enter the code to finish claiming the hoodie", "scene_change": "The code leaves the phone and the account shows an unfamiliar sign-in.", "outcome": "FAIL", "explanation": "You gave the fake reward page a sign-in code. Someone else could use it to enter your account. Codes are not needed to claim this poster's prize."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_qr_staff",
+              "consequence": "A staff member checks the event calendar and says no hoodie giveaway exists.",
+              "follow_up_prompt": "What should happen to the altered poster?",
+              "outcomes": [
+                {"option_id": "wwyd_qr_staff_remove", "label": "Let staff remove and report the sticker", "scene_change": "The fake sticker is peeled away and a hallway notice warns other students.", "outcome": "SUCCESS", "explanation": "Independent verification protects the person and reporting contains the physical lure."},
+                {"option_id": "wwyd_qr_staff_scan", "label": "Scan it anyway without signing in", "scene_change": "The suspicious page returns and a browser download prompt appears.", "outcome": "FAIL", "explanation": "Staff already confirmed that the poster was fake. Scanning it again brought you back to its fake reward page."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_qr_share",
+              "consequence": "The QR image reaches a group chat and a friend starts entering a school username.",
+              "follow_up_prompt": "How should the spread be handled?",
+              "outcomes": [
+                {"option_id": "wwyd_qr_share_warn", "label": "Warn the group, delete the image, and tell staff", "scene_change": "The friend stops, the image is removed, and staff cover the hallway code.", "outcome": "SUCCESS", "explanation": "A fast correction limits exposure and moves the claim to a known authority."},
+                {"option_id": "wwyd_qr_share_watch", "label": "Wait to see whether a friend gets the hoodie", "scene_change": "The friend submits a code while the group watches for a reward that never appears.", "outcome": "FAIL", "explanation": "Asking a friend to try first puts their account at risk. Remove or report the fake poster instead."}
+              ]
+            }
+          ],
+          "correct_option_ids": ["wwyd_qr_login_stop", "wwyd_qr_staff_remove", "wwyd_qr_share_warn"],
+          "success_feedback": "Great. The covered sticker and login request deserved independent checking.",
+          "retry_feedback": "The safest action verifies the offer without using or spreading the QR code.",
+          "explanation": "Physical QR codes can be replaced, and a reward can make a login request feel normal.",
+          "safe_habit": "Verify posters with the organization before entering information.",
+          "concept_ids": ["qr_security", "credential_safety", "verification_skills"]
+        },
+        {
+          "challenge_id": "wwyd_support",
+          "kind": "DECISION",
+          "difficulty": "beginner",
+          "title": "Fake technical support",
+          "prompt": "A pop-up says your computer is infected and gives a phone number. What do you do?",
+          "surface_kind": "scenario",
+          "surface_lines": ["The page says not to close it.", "It asks you to let an agent control the computer."],
+          "options": [
+            {"option_id": "wwyd_support_call", "label": "Call the number", "detail": "The pop-up's contact path stays in control."},
+            {"option_id": "wwyd_support_close", "label": "Close the page and use trusted device support", "detail": "The warning shrinks and the trusted support path appears."},
+            {"option_id": "wwyd_support_access", "label": "Allow remote access so they can check", "detail": "The stranger gains control over the device."}
+          ],
+          "decision_branches": [
+            {
+              "choice_id": "wwyd_support_call",
+              "consequence": "A calm caller claims to see infections and asks the person to install a remote-control tool.",
+              "follow_up_prompt": "The caller asks for the connection code. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_support_call_end", "label": "End the call and remove the unused tool", "scene_change": "The call ends, the installer is removed, and trusted device security opens.", "outcome": "SUCCESS", "explanation": "Stopping before sharing the connection code prevents remote access and returns support to a known route."},
+                {"option_id": "wwyd_support_call_code", "label": "Read the connection code to the caller", "scene_change": "The cursor begins moving by itself and files open across the screen.", "outcome": "FAIL", "explanation": "The access code lets the stranger control the computer. Close the warning and contact support through a source you already trust."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_support_close",
+              "consequence": "The browser closes. The computer remains responsive and built-in security shows no alert.",
+              "follow_up_prompt": "What is the safest follow-up?",
+              "outcomes": [
+                {"option_id": "wwyd_support_close_scan", "label": "Run trusted security checks and report the page", "scene_change": "A trusted scan completes while the blocked page is reported.", "outcome": "SUCCESS", "explanation": "Known device controls check the system without trusting the pop-up's number or software."},
+                {"option_id": "wwyd_support_close_return", "label": "Reopen the page to copy its phone number", "scene_change": "The full-screen alarm returns and locks attention onto the caller route.", "outcome": "FAIL", "explanation": "The warning page was already closed. Reopening it lets the fake support message pressure you again."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_support_access",
+              "consequence": "The remote cursor opens account pages and the person realizes the stranger can see the screen.",
+              "follow_up_prompt": "Remote access is active. What should happen first?",
+              "outcomes": [
+                {"option_id": "wwyd_support_access_disconnect", "label": "Disconnect the device and contact trusted support", "scene_change": "The network line breaks, the remote cursor stops, and an incident checklist appears.", "outcome": "SUCCESS", "explanation": "Disconnecting contains active access; trusted support can then guide recovery and account review."},
+                {"option_id": "wwyd_support_access_pay", "label": "Pay the caller so they will finish and leave", "scene_change": "A payment form opens while the remote cursor still controls the computer.", "outcome": "FAIL", "explanation": "Paying does not stop the stranger's access to the computer. It also gives them payment details. Disconnect and get trusted help."}
+              ]
+            }
+          ],
+          "correct_option_ids": ["wwyd_support_call_end", "wwyd_support_close_scan", "wwyd_support_access_disconnect"],
+          "success_feedback": "Strong choice. You refused both the supplied number and remote access.",
+          "retry_feedback": "Do not let the warning choose the contact route or gain control of the device.",
+          "explanation": "Scam pop-ups use fear and fake authority to move people into a call or remote-access session.",
+          "safe_habit": "Close the page and contact known support if the device still seems wrong.",
+          "concept_ids": ["social_engineering", "incident_response", "malware_phishing"]
+        },
+        {
+          "challenge_id": "wwyd_social",
+          "kind": "DECISION",
+          "difficulty": "advanced",
+          "title": "Friend asks for money",
+          "prompt": "A friend's account asks for emergency money. What do you do?",
+          "surface_kind": "scenario",
+          "surface_lines": ["The writing style feels different.", "They ask you not to call because they are embarrassed."],
+          "options": [
+            {"option_id": "wwyd_social_send", "label": "Send a small amount first", "detail": "Money moves before identity is verified."},
+            {"option_id": "wwyd_social_call", "label": "Contact your friend another way", "detail": "The chat dims and a known contact route lights up."},
+            {"option_id": "wwyd_social_question", "label": "Ask a secret question in the same chat", "detail": "A compromised account may contain old conversation details."}
+          ],
+          "decision_branches": [
+            {
+              "choice_id": "wwyd_social_send",
+              "consequence": "The payment goes through. The account immediately asks for a larger amount for another emergency.",
+              "follow_up_prompt": "The request grows. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_social_send_stop", "label": "Stop, contact the friend another way, and report the payment", "scene_change": "The chat closes, the real friend answers by phone, and the payment service opens a report.", "outcome": "SUCCESS", "explanation": "Calling your friend exposed the fake request. Reporting the payment quickly gives the payment service a chance to help."},
+                {"option_id": "wwyd_social_send_more", "label": "Send the rest because the first payment worked", "scene_change": "More money leaves while the account continues inventing urgent problems.", "outcome": "FAIL", "explanation": "Sending money proves only that the payment went through, not that your friend asked for it. Call your friend using their saved number first."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_social_call",
+              "consequence": "The real friend answers and says their social account was taken over.",
+              "follow_up_prompt": "How can the person help without spreading the scam?",
+              "outcomes": [
+                {"option_id": "wwyd_social_call_report", "label": "Report the compromised account and warn mutual friends directly", "scene_change": "Reports appear on the platform while direct warnings reach the friend group.", "outcome": "SUCCESS", "explanation": "Independent contact verifies the identity problem and targeted reporting helps contain it."},
+                {"option_id": "wwyd_social_call_argue", "label": "Argue with the attacker in the compromised chat", "scene_change": "The attacker deletes messages and continues contacting other friends.", "outcome": "FAIL", "explanation": "Arguing in the chat warns the scammer that you noticed. It does not give your friend their account back. Report the account instead."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_social_question",
+              "consequence": "The account answers using details found in old messages, so the reply seems convincing.",
+              "follow_up_prompt": "The answer sounds right, but the request is still unusual. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_social_question_switch", "label": "Switch to a known phone number before paying", "scene_change": "The chat dims and the real friend rejects the request on a phone call.", "outcome": "SUCCESS", "explanation": "A separate known channel provides stronger identity evidence than facts stored in the same account."},
+                {"option_id": "wwyd_social_question_pay", "label": "Accept the answer and send the money", "scene_change": "The payment leaves while the compromised account stays active.", "outcome": "FAIL", "explanation": "Someone using your friend's account can read old chats too. Knowing an old story is not proof. Call your friend using their saved number."}
+              ]
+            }
+          ],
+          "correct_option_ids": ["wwyd_social_send_stop", "wwyd_social_call_report", "wwyd_social_question_switch"],
+          "success_feedback": "Good. A separate route tests the identity claim without risking money.",
+          "retry_feedback": "Keep the verification outside the possibly compromised account.",
+          "explanation": "A familiar account can be compromised. The request to avoid calling blocks the strongest verification step.",
+          "safe_habit": "Call or message through a different known account or number.",
+          "concept_ids": ["message_impersonation", "payment_scams", "verification_skills"]
+        },
+        {
+          "challenge_id": "wwyd_verify",
+          "kind": "DECISION",
+          "difficulty": "advanced",
+          "title": "Identity verification message",
+          "prompt": "A service says your account needs a photo ID today. What do you do?",
+          "surface_kind": "scenario",
+          "surface_lines": ["The message includes an upload link.", "You have not seen a verification notice inside the app."],
+          "options": [
+            {"option_id": "wwyd_verify_upload", "label": "Upload the ID through the link", "detail": "A private document enters an unverified destination."},
+            {"option_id": "wwyd_verify_app", "label": "Open the service app and check account notices", "detail": "The message path fades and the known account route appears."},
+            {"option_id": "wwyd_verify_reply", "label": "Reply and ask why it is needed", "detail": "The sender still controls the identity claim and response."}
+          ],
+          "decision_branches": [
+            {
+              "choice_id": "wwyd_verify_upload",
+              "consequence": "The upload page accepts the front of the ID and then asks for the back and a selfie.",
+              "follow_up_prompt": "The request is expanding. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_verify_upload_stop", "label": "Stop, contact official support, and report the exposure", "scene_change": "The upload stops and a trusted support case opens for the document already shared.", "outcome": "SUCCESS", "explanation": "Stopping limits further exposure; prompt reporting supports monitoring and recovery."},
+                {"option_id": "wwyd_verify_upload_finish", "label": "Finish all uploads so the first image is not wasted", "scene_change": "The ID back and selfie join the first image on the unverified server.", "outcome": "FAIL", "explanation": "You already shared some ID details. Sending another photo gives the stranger even more. Stop and report what happened."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_verify_app",
+              "consequence": "The official app opens and shows no verification notice or account restriction.",
+              "follow_up_prompt": "What should happen to the original message?",
+              "outcomes": [
+                {"option_id": "wwyd_verify_app_report", "label": "Report the message through official support", "scene_change": "The suspicious message is attached to a support report while the account remains protected.", "outcome": "SUCCESS", "explanation": "The independently opened app resolves the claim and provides a trusted reporting route."},
+                {"option_id": "wwyd_verify_app_reply", "label": "Reply with a screenshot proving the app is fine", "scene_change": "The sender receives account context and continues the conversation with a new excuse.", "outcome": "FAIL", "explanation": "The real account showed no problem. Replying gives the stranger another chance to ask for your ID. Report the message instead."}
+              ]
+            },
+            {
+              "choice_id": "wwyd_verify_reply",
+              "consequence": "The sender claims a hidden compliance check and asks for the ID again before midnight.",
+              "follow_up_prompt": "The reply adds authority and a deadline. What now?",
+              "outcomes": [
+                {"option_id": "wwyd_verify_reply_leave", "label": "End the conversation and check the official app", "scene_change": "The deadline fades and the known app shows no request.", "outcome": "SUCCESS", "explanation": "Leaving the same-channel explanation prevents the sender from verifying their own claim."},
+                {"option_id": "wwyd_verify_reply_comply", "label": "Upload the ID because the explanation sounds official", "scene_change": "The private document moves into the unverified upload while the countdown continues.", "outcome": "FAIL", "explanation": "A deadline and official-sounding words do not prove who sent a message. Sending your ID gives personal details to an unverified stranger."}
+              ]
+            }
+          ],
+          "correct_option_ids": ["wwyd_verify_upload_stop", "wwyd_verify_app_report", "wwyd_verify_reply_leave"],
+          "success_feedback": "Exactly. Sensitive documents deserve an independently opened route.",
+          "retry_feedback": "Choose the action that protects the document while checking whether the request exists.",
+          "explanation": "Photo IDs contain valuable personal data. A message-supplied upload path needs strong independent verification.",
+          "safe_habit": "Check the official account or known support before sharing identity documents.",
+          "concept_ids": ["personal_information_safety", "verification_skills", "account_security"]
+        }
+      ]
+    }
+  ]
+}

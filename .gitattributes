@@ -1,0 +1,29 @@
+# The governed synthetic dataset manifest hashes exact record bytes. Preserve
+# canonical LF bytes even when a Windows checkout enables core.autocrlf.
+/ml/fixtures/synthetic/records.jsonl text eol=lf
+
+# The governed D3 container recipe hashes and executes exact text inputs.
+/spikes/sprint_4a_tesseract_d3/** text eol=lf
+/backend/ocr_runtime/** text eol=lf
+
+# Frozen provider-evaluation identities hash exact JSON bytes.
+/shared/fixtures/investigator_grounded_ai_eval3/** text eol=lf
+
+# Cross-client contract exports use canonical UTF-8/LF on every platform.
+/shared/fixtures/*.json text eol=lf
+
+# Pinned public-domain geographic input: keep publisher bytes for SHA-256 audit.
+/shared/content/history_lab/iloveyou_2000/source/reference/ne_110m_land.geojson -text
+
+# History spike provenance hashes exact local text assets across checkouts.
+/frontend/assets/history_lab/fonts/*_license.txt text eol=lf
+/frontend/assets/history_lab/fonts/provenance.json text eol=lf
+/frontend/assets/history_lab/spike/manifest.json text eol=lf
+/shared/content/history_lab/iloveyou_2000/source/svg/monitor.svg text eol=lf
+/shared/content/history_lab/iloveyou_2000/source/svg/inbox.svg text eol=lf
+/shared/content/history_lab/iloveyou_2000/source/svg/world.svg text eol=lf
+/shared/content/history_lab/iloveyou_2000/source/svg/envelope.svg text eol=lf
+
+# Preserve generated subtitle/timing bytes across Windows checkouts.
+/frontend/assets/history_lab/narrated/manifest.json text eol=lf
+/frontend/assets/history_lab/narrated/captions.vtt text eol=lf

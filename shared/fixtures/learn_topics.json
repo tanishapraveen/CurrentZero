@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "topics": [
+    {
+      "topic_id": "understanding_url_structure",
+      "title": "Understanding URL structure",
+      "summary": "Learn which parts of a web address identify the destination."
+    },
+    {
+      "topic_id": "registered_domains_and_subdomains",
+      "title": "Registered domains and misleading subdomains",
+      "summary": "Separate the core registered domain from words placed before it."
+    },
+    {
+      "topic_id": "qr_code_risks",
+      "title": "QR-code risks",
+      "summary": "Understand why an image can hide a destination or action."
+    },
+    {
+      "topic_id": "urgency_and_social_engineering",
+      "title": "Urgency and social engineering",
+      "summary": "Notice pressure that encourages action before verification."
+    },
+    {
+      "topic_id": "credential_and_code_requests",
+      "title": "Credential and verification-code requests",
+      "summary": "Protect information that can grant access or authorize action."
+    },
+    {
+      "topic_id": "safe_independent_verification",
+      "title": "Safe ways to check a request",
+      "summary": "Check a request without relying on contact details it supplied."
+    }
+  ],
+  "catalog_version": "education-catalog-1.2.0"
+}

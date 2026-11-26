@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools==80.10.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "security-analyzer-v1-ml"
+version = "2.0.0.dev0"
+description = "Research-only model pipeline for the neutral V1 internal identifier"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "security-analyzer-v1-backend==2.0.0.dev0",
+]
+
+[project.optional-dependencies]
+training = [
+  "joblib==1.5.3",
+  "narwhals==2.24.0",
+  "numpy==2.5.1",
+  "pyarrow==25.0.0",
+  "scikit-learn==1.9.0",
+  "scipy==1.18.0",
+  "threadpoolctl==3.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers --cov=security_analyzer_v1_ml --cov-report=term-missing --cov-fail-under=95"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["security_analyzer_v1_ml"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["security_analyzer_v1_ml"]
+mypy_path = ["src", "../backend/src"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow.*", "scipy.*", "sklearn.*", "threadpoolctl"]
+ignore_missing_imports = true

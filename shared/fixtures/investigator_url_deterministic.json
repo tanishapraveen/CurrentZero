@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.1.0",
+  "analysis_id": "00000000-0000-4000-8000-000000000001",
+  "input_type": "url",
+  "provider_mode": "deterministic",
+  "grounding_status": "not_required",
+  "fallback_used": false,
+  "fallback_reason": "provider_disabled",
+  "risk": "caution",
+  "confidence": "moderate",
+  "primary_explanation": {
+    "claim_id": "primary_finding",
+    "title": "The domain is a known link shortener",
+    "explanation": "Short links hide the eventual destination. This passive check does not expand or visit the link. Pause before acting. Check the request through a contact method you already trust.",
+    "evidence_ids": [
+      "known_url_shortener"
+    ],
+    "uncertainty_ids": [
+      "active_destination_inspection",
+      "dns_and_network_location"
+    ]
+  },
+  "teaching_findings": [
+    {
+      "finding_id": "teaching_finding_1",
+      "title": "The domain is a known link shortener",
+      "observed": "Short links hide the eventual destination. This passive check does not expand or visit the link.",
+      "why_it_matters": "A suspicious message can control its links, phone numbers, and reply instructions.",
+      "pattern": "A questionable request may try to keep every verification step inside channels and contact details it supplied.",
+      "safer_action": "Use a saved bookmark, official app, statement, or known phone number to check the request.",
+      "remember": "Start with contact information you chose, not information in the questionable request.",
+      "evidence_ids": [
+        "known_url_shortener"
+      ],
+      "educational_concept": "safe_verification"
+    }
+  ],
+  "strategy_insights": [
+    {
+      "insight_id": "strategy_1",
+      "title": "Check the request another way",
+      "explanation": "A questionable request may try to keep every verification step inside channels and contact details it supplied.",
+      "evidence_ids": [
+        "known_url_shortener"
+      ],
+      "educational_concept": "safe_verification"
+    }
+  ],
+  "reusable_lessons": [
+    {
+      "lesson_id": "lesson_1",
+      "title": "Check the request another way",
+      "takeaway": "Start with contact information you chose, not information in the questionable request.",
+      "evidence_ids": [
+        "known_url_shortener"
+      ],
+      "educational_concept": "safe_verification"
+    }
+  ],
+  "explanations": [
+    {
+      "claim_id": "risk_caution",
+      "section": "risk",
+      "title": "Why this URL result is caution",
+      "explanation": "The app found one or more reasons to pause. Check the request using a number, app, or website you already trust.",
+      "evidence_ids": [
+        "known_url_shortener"
+      ],
+      "uncertainty_ids": [],
+      "educational_concept": null
+    },
+    {
+      "claim_id": "confidence_moderate",
+      "section": "confidence",
+      "title": "Confidence is moderate",
+      "explanation": "Confidence is Moderate because the app found specific warning signs. It did not confirm the sender or website.",
+      "evidence_ids": [],
+      "uncertainty_ids": [
+        "active_destination_inspection",
+        "dns_and_network_location",
+        "redirect_chain",
+        "certificate_and_reputation"
+      ],
+      "educational_concept": null
+    },
+    {
+      "claim_id": "finding_1",
+      "section": "evidence",
+      "title": "The domain is a known link shortener",
+      "explanation": "Short links hide the eventual destination. This passive check does not expand or visit the link.",
+      "evidence_ids": [
+        "known_url_shortener"
+      ],
+      "uncertainty_ids": [],
+      "educational_concept": "safe_verification"
+    },
+    {
+      "claim_id": "finding_2",
+      "section": "evidence",
+      "title": "The URL uses HTTPS",
+      "explanation": "This is a limited protective observation. HTTPS can protect traffic in transit. It does not prove who operates the destination or that the content is safe.",
+      "evidence_ids": [
+        "https_transport"
+      ],
+      "uncertainty_ids": [],
+      "educational_concept": "safe_verification"
+    },
+    {
+      "claim_id": "uncertainty_summary",
+      "section": "uncertainty",
+      "title": "What remains uncertain",
+      "explanation": "This result is based on passive URL structure only and cannot establish that a destination is safe. The server did not contact the destination or resolve its DNS. No redirect, certificate, domain-age, or reputation check ran. The deterministic development predictor is not trained or statistically calibrated.",
+      "evidence_ids": [],
+      "uncertainty_ids": [
+        "uncertainty_factor_1",
+        "uncertainty_factor_2",
+        "uncertainty_factor_3"
+      ],
+      "educational_concept": null
+    },
+    {
+      "claim_id": "unavailable_checks",
+      "section": "unavailable_checks",
+      "title": "Checks that did not run",
+      "explanation": "These checks were unavailable and were not treated as completed. Active destination inspection: Disabled for V1. The server did not contact or browse the destination. DNS and network-location checks: No DNS resolution or IP-location validation ran. Redirect-chain checks: The passive analyzer did not follow redirects. Certificate, age, and reputation checks: No certificate, domain-age, or reputation provider was queried.",
+      "evidence_ids": [],
+      "uncertainty_ids": [
+        "active_destination_inspection",
+        "dns_and_network_location",
+        "redirect_chain",
+        "certificate_and_reputation"
+      ],
+      "educational_concept": null
+    },
+    {
+      "claim_id": "safe_next_steps",
+      "section": "safe_action",
+      "title": "A safer next step",
+      "explanation": "Follow the recommended steps below. They help you check the request without opening the questionable website.",
+      "evidence_ids": [],
+      "uncertainty_ids": [],
+      "educational_concept": null
+    }
+  ],
+  "recommended_action_id": "detector_recommended_action",
+  "recommended_action": {
+    "summary": "Pause and verify the destination before taking the requested action.",
+    "steps": [
+      "Do not use the submitted link for sign-in or payment yet.",
+      "Compare the registered domain with a trusted source.",
+      "If you are unsure, contact the sender using a number, app, or website you already trust."
+    ]
+  },
+  "analysis_versions": {
+    "model_version": "development-rule-predictor-1.0.0",
+    "feature_schema_version": "url-lexical-1.0.0",
+    "decoder_version": null,
+    "policy_version": "passive-url-policy-1.0.0"
+  },
+  "catalog_version": "education-catalog-1.2.0"
+}

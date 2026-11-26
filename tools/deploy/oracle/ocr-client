@@ -1,0 +1,34 @@
+#!/opt/currentzero/venv/bin/python -I
+"""Unprivileged pipe-to-local-socket adapter; no commands or paths from users."""
+import socket
+import sys
+
+from security_analyzer_v1.analysis.screenshot.executor_protocol import (
+    MAX_EXECUTOR_HEADER_BYTES,
+)
+from security_analyzer_v1.analysis.screenshot.limits import (
+    MAX_OCR_PGM_BYTES,
+    MAX_OCR_TSV_BYTES,
+)
+
+limit = 4 + MAX_EXECUTOR_HEADER_BYTES + MAX_OCR_PGM_BYTES
+try:
+    payload = sys.stdin.buffer.read(limit + 1)
+    if len(payload) > limit:
+        raise ValueError("oversize")
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+        connection.settimeout(18)
+        connection.connect("/run/currentzero-ocr.sock")
+        connection.sendall(payload)
+        connection.shutdown(socket.SHUT_WR)
+        result = bytearray()
+        while chunk := connection.recv(65536):
+            result.extend(chunk)
+            if len(result) > MAX_OCR_TSV_BYTES:
+                raise ValueError("oversize")
+    if not result:
+        raise ValueError("empty")
+except (OSError, ValueError):
+    sys.stderr.write("Screenshot processing could not complete.\n")
+    sys.exit(70)
+sys.stdout.buffer.write(result)

@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools==80.10.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "security-analyzer-v1-backend"
+version = "2.0.0.dev0"
+description = "FastAPI backend for CurrentZero"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "alembic==1.18.5",
+  "argon2-cffi==25.1.0",
+  "fastapi==0.139.2",
+  "idna==3.18",
+  "Pillow==12.3.0",
+  "psycopg[binary]==3.3.4",
+  "pydantic==2.13.4",
+  "pydantic-settings==2.14.2",
+  "SQLAlchemy==2.0.51",
+  "tldextract==5.3.1",
+  "uvicorn==0.51.0",
+  "zxing-cpp==3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "bandit==1.9.4",
+  "httpx==0.28.1",
+  "mypy==2.3.0",
+  "pip-audit==2.10.1",
+  "pytest==9.1.1",
+  "pytest-cov==7.1.0",
+  "ruff==0.16.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+security_analyzer_v1 = ["py.typed", "education/studio/*.json"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers --cov=security_analyzer_v1 --cov-report=term-missing --cov-fail-under=95"
+testpaths = ["tests"]
+pythonpath = [".."]
+markers = [
+  "postgres: requires the isolated PostgreSQL integration database",
+  "local_services: requires explicitly enabled localhost services",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["security_analyzer_v1"]
+
+[tool.coverage.report]
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "raise NotImplementedError",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["security_analyzer_v1"]
+mypy_path = ["src", ".."]
+
+[tool.bandit]
+exclude_dirs = ["tests"]

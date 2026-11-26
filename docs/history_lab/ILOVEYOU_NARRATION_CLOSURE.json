@@ -1,0 +1,160 @@
+{
+  "schema_version": "history-narration-closure-1.0.0",
+  "incident_id": "HISTORY_LAB_ILOVEYOU_2000",
+  "prepared_on": "2026-10-10",
+  "status": "OWNER_APPROVED_PLATFORM_INTEGRATION_WITH_OPEN_DEVICE_AND_RIGHTS_GATES",
+  "complete": false,
+  "final_human_acceptance": {
+    "date": "2026-10-10",
+    "scope": "Owner approved the narrated film and requested main-platform integration",
+    "statement": "Everything looks good! Go ahead and implement this into the platform.",
+    "not_implied": ["Physical Android acceptance", "Human screen-reader acceptance", "Commercial-use rights"]
+  },
+  "film_version": "iloveyou-narrated-1.0.0",
+  "visual_baseline_commit": "cc8f983f8f7c3284adb75bfc833ab2936e75e183",
+  "prior_silent_record": "docs/history_lab/ILOVEYOU_CLOSURE.json",
+  "narrator": {
+    "name": "Max - Elearning and Documentary",
+    "model_owner_reported": "Eleven v4",
+    "voice_id": null,
+    "settings_independently_verified": false,
+    "filename_setting_tokens": "pvc_sp100_s50_sb75_v4",
+    "generation_plan": "Free (owner confirmed)",
+    "publication_title": "ILOVEYOU · 2000 | elevenlabs.io",
+    "commercial_use_cleared": false,
+    "rights_guidance_checked_on": "2026-10-10",
+    "rights_guidance": "https://help.elevenlabs.io/hc/en-us/articles/13313564601361-Can-I-publish-the-content-I-generate-on-the-platform",
+    "distribution_rights_cleared": false,
+    "source_sha256": "9b856111595090882fb54611789248e198ccb68cb91370e802a47ee9015dbf18",
+    "source_bytes": 2582789,
+    "source_seconds": 160.3657142857143,
+    "source_format": "MP3 44.1 kHz mono approximately 128 kbps",
+    "agent_generation_calls": 0,
+    "clips_regenerated": 0,
+    "human_pronunciation_audit": false
+  },
+  "timing": {
+    "seconds": 251,
+    "fps": 30,
+    "chapters": 19,
+    "narration_lines": 48,
+    "caption_cues": 58,
+    "visual_beats": 43,
+    "visual_script_sha256": "c34e41702e85d689e0cd81630c28406cc354b1c779aa7e94c74d1667fcbd3e12",
+    "method": "Offline known-script phrase/word audio ranges and monotone whole-composition retiming",
+    "engine": "MS-1033-80-DESK",
+    "speaking_rate_changed": false,
+    "visual_reveal_lead_ms": 120,
+    "human_listening_required": false
+  },
+  "audio": {
+    "working_lufs": -16.03,
+    "working_true_peak_dbtp": -1.0,
+    "encoded_lufs": -16.06,
+    "encoded_true_peak_dbtp": -3.92,
+    "format": "AAC 192 kbps 48 kHz stereo",
+    "same_audio_packets_in_all_exports": true,
+    "mastered_waveform_to_export_phrase_checks": 144,
+    "maximum_measured_waveform_offset_ms": 0.0,
+    "minimum_waveform_correlation": 0.9998016739534158,
+    "measurement_sampling_hz": 16000,
+    "music": false,
+    "sound_effects": false
+  },
+  "exports": [
+    {
+      "file": "tools/history_lab_motion/out/narration-r1/iloveyou-narrated-master.mp4",
+      "bytes": 51307217,
+      "sha256": "e18f6396e0fae5f23060debcd0fc653f87df183bf501d88ece96f3eb269cd56c",
+      "video": "H.264 1920x1080 30fps full-range yuvj420p"
+    },
+    {
+      "file": "tools/history_lab_motion/out/narration-r1/iloveyou-narrated-web.mp4",
+      "bytes": 34329862,
+      "sha256": "7cc4f4e3c3fd89a7512919a9da233de9e3ef1685766c0fe772db81fa8c3a2aa3",
+      "video": "H.264 1920x1080 30fps full-range yuvj420p"
+    },
+    {
+      "file": "tools/history_lab_motion/out/narration-r1/iloveyou-narrated-reduced.mp4",
+      "bytes": 11888582,
+      "sha256": "6163c488ec976ea604342bf1378136790d4c88394b98f7941137576c36241e17",
+      "video": "H.264 1920x1080 30fps yuv420p; 19 still holds and black ending"
+    }
+  ],
+  "verification": {
+    "authoring_tests_passed": 47,
+    "history_regressions_passed": 63,
+    "flutter_tests_passed": 16,
+    "typescript_prettier": "PASS",
+    "dart_analysis_format": "PASS",
+    "python_helper_ruff": "PASS",
+    "flutter_web_release_build": "PASS_WITH_EXISTING_CUPERTINO_FONT_WARNING",
+    "rendered_new_stills": 47,
+    "new_consecutive_transition_frame_audit": false,
+    "native_browser": {
+      "status": "PASS_ON_ISOLATED_REPEAT",
+      "real_time_playback_seconds": 251.2511,
+      "container_seconds": 251.008,
+      "observed_frames": 7530,
+      "dropped_frames": 0,
+      "buffering_events": 0,
+      "console_errors": 0,
+      "external_requests": 0,
+      "cache_disabled_start_seconds": [1.8482437, 0.2018581, 0.0638129],
+      "initial_failure_preserved": "tools/history_lab_motion/out/narration-r1/browser-results-initial.json"
+    },
+    "flutter_browser": {
+      "status": "PASS",
+      "scope": "Actual bundled-media Play/Pause, sound/captions, HHS chapter seek, replay, reduced-motion decoder/ending and transcript; full-duration run belongs to native browser",
+      "fresh_play_start_ms": [2061.597, 1050.469, 1025.038],
+      "console_errors": 0,
+      "external_requests": 0
+    },
+    "physical_android": "NOT_VERIFIED_NO_CONNECTED_DEVICE",
+    "human_screen_reader": "NOT_VERIFIED",
+    "human_full_listening": "OWNER_ACCEPTED_NARRATED_REVIEW; no separate itemized pronunciation audit claimed"
+  },
+  "review_routes": {
+    "normal": "http://127.0.0.1:7388/",
+    "muted": "http://127.0.0.1:7388/?sound=off",
+    "captions": "http://127.0.0.1:7388/?captions=on",
+    "reduced": "http://127.0.0.1:7388/?motion=reduce&captions=on",
+    "transcript": "http://127.0.0.1:7388/transcript.html",
+    "metadata": "http://127.0.0.1:7388/production.html",
+    "keyframes": "http://127.0.0.1:7388/contact-sheet.png",
+    "flutter": "http://127.0.0.1:7389/"
+  },
+  "main_product_integration": true,
+  "main_product_route": "/learn/history/iloveyou_2000",
+  "integration_report": "docs/history_lab/ILOVEYOU_PLATFORM_INTEGRATION.md",
+  "platform_verification": {
+    "verified_on": "2026-10-11",
+    "status": "PASS_LOCAL_NONCOMMERCIAL_INTEGRATION",
+    "flutter_tests_passed": 48,
+    "authoring_tests_passed": 47,
+    "history_regressions_passed": 63,
+    "flutter_analysis": "PASS",
+    "format_typescript_prettier": "PASS",
+    "web_release_build": "PASS_WITH_EXISTING_CUPERTINO_FONT_WARNING",
+    "real_browser_flow": "PASS",
+    "external_requests": 0,
+    "film_application_console_errors": 0,
+    "local_api_offline_requests": 10,
+    "local_api_offline_console_messages": 20,
+    "resize_preserves_decoder": true,
+    "route_navigation_pauses_audio": true,
+    "direct_route_refresh": "PASS",
+    "media_hashes_unchanged": true,
+    "privacy_repository_audit": "PASS",
+    "provider_calls": 0
+  },
+  "external_runtime_provider": false,
+  "other_incident_started": false,
+  "competition_incident_scope": 2,
+  "remaining_gates": [
+    "Free-plan recording has no commercial-use license; assess intended public/competition distribution before final release",
+    "Exact library voice ID/settings remain unverified; not inferred from filename",
+    "Physical Android playback",
+    "Human assistive-technology acceptance"
+  ]
+}

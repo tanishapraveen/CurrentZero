@@ -1,0 +1,30 @@
+{
+  "schema_version": "history-closing-claims-1.0.0",
+  "scope": "Additive 168-240 second review chapter; original pilot ledger unchanged.",
+  "reviewed_on": "2026-10-09",
+  "source_url": "https://www.gao.gov/assets/t-aimd-00-181.pdf",
+  "existing_claim_bindings": ["H03", "H05", "H11", "H13"],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "wording": "Response and repair diverted staff from ordinary responsibilities.",
+      "source_refs": [{"source_id": "GAO-181", "locator": "printed p.7, agency impact and DOD discussion"}],
+      "status": "supported",
+      "uncertainty": "No invented employee, schedule, measured clock duration, or worldwide work-loss total."
+    },
+    {
+      "claim_id": "C02",
+      "wording": "Some agencies had difficulty sharing warnings when email was unavailable.",
+      "source_refs": [{"source_id": "GAO-181", "locator": "printed p.6, NASA and Justice communication discussion"}],
+      "status": "supported",
+      "uncertainty": "Not every agency, an exact network topology, or a universal failure."
+    },
+    {
+      "claim_id": "C03",
+      "wording": "GAO recommended timely warnings, response practice, alternative communication, and interagency information sharing.",
+      "source_refs": [{"source_id": "GAO-181", "locator": "printed p.9, further actions required"}],
+      "status": "supported",
+      "uncertainty": "Recommendations, not measured adoption, a counterfactual intervention, or a guarantee of prevention."
+    }
+  ]
+}

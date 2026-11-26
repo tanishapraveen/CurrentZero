@@ -1,0 +1,14 @@
+{
+  "schema_version": "terra-evaluation-manifest-1.1.0",
+  "protocol_version": "terra-evaluation-protocol-1.1.0",
+  "frozen_on": "2026-08-30",
+  "synthetic_only": true,
+  "files": [
+    {"filename":"analysis_fixtures.json","sha256":"74cd95c7de750ed3afb95e393791daaf515f1d0b7c9a23f216a65a65b3070aee"},
+    {"filename":"custom_questions.json","sha256":"e1d57bedf3b25cf0a4c94d6232233b5e280b653d5d09f7d861ef330ae6d3e957"},
+    {"filename":"provider_facing_adversarial.json","sha256":"5ea2c8442189e34d1f578250120621f18f76a60bed7361ad17b65ce63e2b568f"},
+    {"filename":"pre_provider_rejections.json","sha256":"c340c277a07b8724d28dac9e8b9c62225d52b0a4706262c098f65312f9bb5dfb"},
+    {"filename":"output_validator_cases.json","sha256":"02362980fc9dca856751b3a2a759ce3afad34584e46f01ed7d4659c9b92903ae"},
+    {"filename":"protocol.json","sha256":"70dae83b3931580eb00b28e32a428bf2cef43927cc5256fac0cb8c8670c62485"}
+  ]
+}

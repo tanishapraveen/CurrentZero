@@ -1,0 +1,38 @@
+{
+  "schema_version": "sprint-4a-d2-tesseract-provenance-1.0.0",
+  "source_release": {
+    "repository": "https://github.com/tesseract-ocr/tesseract",
+    "version": "5.5.3",
+    "tag": "5.5.3",
+    "tag_object_sha": "6951ffe10ce031374bcd04fe400811da1e7e04ad",
+    "commit_sha": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+    "license": "Apache-2.0",
+    "source_archive_sha256": "9218e62793116d42a9f6d14cd9348518b27f382096eea3d0f2d1a24616bb5884",
+    "source_archive_bytes": 1916037
+  },
+  "windows_release_asset": {
+    "distributor": "tesseract-ocr upstream release, built by UB Mannheim",
+    "name": "tesseract-ocr-w64-setup-5.5.3.20260724.exe",
+    "url": "https://github.com/tesseract-ocr/tesseract/releases/download/5.5.3/tesseract-ocr-w64-setup-5.5.3.20260724.exe",
+    "bytes": 26573224,
+    "sha256": "bee9e3434bd94fd65387d9be28cd467a41f61b1275383b55b0f59a1331270ae4",
+    "github_published_digest_match": true,
+    "installed_tesseract_exe_sha256": "c66f0f12ed76f6aa455dac97684bbc86756d6a732380bee09122454cfda3f420",
+    "authenticode_status": "UnknownError",
+    "authenticode_subject": "CN=Universität Mannheim, O=Universität Mannheim, S=Baden-Württemberg, C=DE",
+    "authenticode_certificate_thumbprint": "2F92CB990D57719BDCCA2D72134378614A040D9B",
+    "authenticode_certificate_expired_at": "2023-12-09T23:59:59Z",
+    "timestamp_subject": "CN=PN: Zeitstempel 2026, O=DFN-CERT Services GmbH, L=Hamburg, S=Hamburg, C=DE",
+    "signature_warning": "Windows rejects the signature because the signer certificate was not valid at the 2026 timestamp.",
+    "reproducibility_warning": "The upstream installer workflow and build script exist, but apt and MSYS2 packages are not locked to immutable versions."
+  },
+  "trained_data": {
+    "repository": "https://github.com/tesseract-ocr/tessdata_fast",
+    "path": "eng.traineddata",
+    "commit_sha": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "bytes": 4113088,
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "license": "Apache-2.0"
+  }
+}
+

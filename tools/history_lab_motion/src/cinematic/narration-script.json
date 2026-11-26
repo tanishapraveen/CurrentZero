@@ -1,0 +1,86 @@
+{
+  "version": "iloveyou-narration-script-1.0.0",
+  "source": "Owner-locked narration, October 10, 2026",
+  "scenes": [
+    [
+      "On May fourth, 2000, one email was about to travel far beyond a single inbox.",
+      "It looked simple.",
+      "It wouldn't stay that way."
+    ],
+    [
+      "The subject was almost impossible not to notice.",
+      "ILOVEYOU.",
+      "And because copies could arrive through familiar contacts, the message could look surprisingly ordinary."
+    ],
+    [
+      "But the message itself wasn't the dangerous part.",
+      "The attachment was."
+    ],
+    [
+      "When the attachment was opened, the worm began to act.",
+      "And it didn't stay on one computer."
+    ],
+    [
+      "It used Microsoft Outlook to find saved contacts and send copies of itself to them.",
+      "The computer already had the next list of recipients."
+    ],
+    [
+      "That meant one infected computer could reach many more people at once.",
+      "And every new copy had the chance to repeat the cycle."
+    ],
+    [
+      "The spread moved quickly across organizations and borders.",
+      "Within hours, institutions around the world were dealing with the same outbreak."
+    ],
+    ["So how did one email get this far?"],
+    [
+      "To understand that, we have to go back to the inbox where the chain began."
+    ],
+    [
+      "The message could arrive through a familiar contact.",
+      "That familiarity mattered.",
+      "It helped the email look more trustworthy than a message from a complete stranger."
+    ],
+    [
+      "Once opened, the worm could use saved Outlook contacts as its next list of recipients.",
+      "The computer already knew where the next copies could go."
+    ],
+    [
+      "And the damage wasn't limited to email.",
+      "Files on infected computers could be damaged too."
+    ],
+    [
+      "Meanwhile, the flood of copies created another problem.",
+      "Mail systems filled with malicious messages.",
+      "Some organizations slowed or took email services offline while they responded."
+    ],
+    [
+      "At the U.S. Department of Health and Human Services alone, about three million malicious messages were recorded.",
+      "Some email services there were disrupted for as long as six days."
+    ],
+    [
+      "At NASA, at least one thousand files were damaged.",
+      "Some were restored.",
+      "Others were not."
+    ],
+    [
+      "Even after the spread slowed, the work was far from over.",
+      "Teams still had to clean systems, restore files, and bring email services back."
+    ],
+    ["The technology mattered.", "But human trust mattered too.", "Trust."],
+    [
+      "The devices are different now.",
+      "A suspicious message might arrive by email, text, social media, or behind a QR code.",
+      "But the basic trick can still feel familiar:",
+      "make the message seem trustworthy…",
+      "then push for action."
+    ],
+    [
+      "One message.",
+      "One moment of trust.",
+      "A worldwide lesson.",
+      "ILOVEYOU.",
+      "Two thousand."
+    ]
+  ]
+}

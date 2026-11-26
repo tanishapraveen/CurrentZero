@@ -1,0 +1,214 @@
+{
+  "schema_version": "history-documentary-pilot-1.0.0",
+  "incident_id": "iloveyou_2000",
+  "pilot_id": "iloveyou-scale-reveal-1.0.0",
+  "status": "handoff_ready_export_pending",
+  "duration_ms": 24000,
+  "canvas": {
+    "width": 1600,
+    "height": 900
+  },
+  "fps": 30,
+  "audio": false,
+  "governance": {
+    "historical_only": true,
+    "allow_hypotheticals": false,
+    "allow_choices": false,
+    "allow_quiz": false,
+    "allow_external_ai": false,
+    "allow_user_data": false,
+    "rendering_reconstruction_label": "Reconstruction. Counts and timing are illustrative.",
+    "full_incident_implemented": false
+  },
+  "assets": [
+    {
+      "path": "source/svg/monitor.svg",
+      "kind": "source_svg",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/svg/inbox.svg",
+      "kind": "source_svg",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/svg/envelope.svg",
+      "kind": "source_svg",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/svg/world.svg",
+      "kind": "source_svg",
+      "origin": "natural_earth_public_domain_derivative",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/svg/background.svg",
+      "kind": "source_svg",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/svg/network-links.svg",
+      "kind": "source_svg",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/svg/global-light.svg",
+      "kind": "source_svg",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/storyboard/shot_01.svg",
+      "kind": "source_keyframe",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/storyboard/shot_02.svg",
+      "kind": "source_keyframe",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/storyboard/shot_03.svg",
+      "kind": "source_keyframe",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/storyboard/shot_04.svg",
+      "kind": "source_keyframe",
+      "origin": "natural_earth_public_domain_derivative",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/storyboard/shot_05.svg",
+      "kind": "source_keyframe",
+      "origin": "natural_earth_public_domain_derivative",
+      "runtime_bundled": false
+    },
+    {
+      "path": "source/storyboard/shot_06.svg",
+      "kind": "source_keyframe",
+      "origin": "original_project_vector",
+      "runtime_bundled": false
+    }
+  ],
+  "scenes": [
+    {
+      "shot_id": "S1",
+      "start_ms": 0,
+      "end_ms": 3500,
+      "caption": "May 4, 2000.\nILOVEYOU arrives.",
+      "claim_ids": [
+        "H01"
+      ],
+      "description": "A stylized period computer shows one new message. This is not an image of the first recipient.",
+      "keyframe": "source/storyboard/shot_01.svg",
+      "caption_kind": "historical_paraphrase",
+      "caption_rendering": "native_flutter_text_planned",
+      "count_semantics": "illustrative_not_measurement",
+      "location_semantics": "no_geographic_assertions",
+      "historical_clock": false
+    },
+    {
+      "shot_id": "S2",
+      "start_ms": 3500,
+      "end_ms": 7000,
+      "caption": "Opening its attachment could start the spread.",
+      "claim_ids": [
+        "H05"
+      ],
+      "description": "One illustrated inbox gives way to ten. Ten is a design choice, not a historical count.",
+      "keyframe": "source/storyboard/shot_02.svg",
+      "caption_kind": "historical_paraphrase",
+      "caption_rendering": "native_flutter_text_planned",
+      "count_semantics": "illustrative_not_measurement",
+      "location_semantics": "no_geographic_assertions",
+      "historical_clock": false
+    },
+    {
+      "shot_id": "S3",
+      "start_ms": 7000,
+      "end_ms": 11000,
+      "caption": "It emailed copies to the person's contacts.",
+      "claim_ids": [
+        "H06"
+      ],
+      "description": "An illustrative field of messages shows copies reaching email contacts: the people in a stored address list. Not every recipient was infected.",
+      "keyframe": "source/storyboard/shot_03.svg",
+      "caption_kind": "historical_paraphrase",
+      "caption_rendering": "native_flutter_text_planned",
+      "count_semantics": "illustrative_not_measurement",
+      "location_semantics": "no_geographic_assertions",
+      "historical_clock": false
+    },
+    {
+      "shot_id": "S4",
+      "start_ms": 11000,
+      "end_ms": 15500,
+      "caption": "The outbreak spread internationally.",
+      "claim_ids": [
+        "H02"
+      ],
+      "description": "A geographic world map shows recognizable coastlines and major islands. Its colors are decorative. No city markers, country counters, origin pin or measured transmission paths are shown.",
+      "keyframe": "source/storyboard/shot_04.svg",
+      "caption_kind": "historical_paraphrase",
+      "caption_rendering": "native_flutter_text_planned",
+      "count_semantics": "illustrative_not_measurement",
+      "location_semantics": "no_geographic_assertions",
+      "historical_clock": false
+    },
+    {
+      "shot_id": "S5",
+      "start_ms": 15500,
+      "end_ms": 19500,
+      "caption": "How did a message turn into all this?",
+      "claim_ids": [],
+      "description": "The world view rests while a question introduces the explanation. This is the documentary's question, not a quotation.",
+      "keyframe": "source/storyboard/shot_05.svg",
+      "caption_kind": "editorial_transition",
+      "caption_rendering": "native_flutter_text_planned",
+      "count_semantics": "illustrative_not_measurement",
+      "location_semantics": "no_geographic_assertions",
+      "historical_clock": false
+    },
+    {
+      "shot_id": "S6",
+      "start_ms": 19500,
+      "end_ms": 24000,
+      "caption": "Look inside the message.",
+      "claim_ids": [],
+      "description": "The camera returns to a reconstructed inbox. The sequence ends before the mechanism chapter; no attachment is run.",
+      "keyframe": "source/storyboard/shot_06.svg",
+      "caption_kind": "editorial_transition",
+      "caption_rendering": "native_flutter_text_planned",
+      "count_semantics": "illustrative_not_measurement",
+      "location_semantics": "no_geographic_assertions",
+      "historical_clock": false
+    }
+  ],
+  "exports": {
+    "jitter_project": null,
+    "lottie": null,
+    "mp4": null,
+    "webm": null,
+    "provenance": null
+  },
+  "validation": {
+    "jitter_import": "not_run",
+    "lottie_fidelity": "not_run",
+    "video_fidelity": "not_run",
+    "flutter_playback": "blocked_missing_real_export",
+    "web_performance": "not_measured",
+    "android_performance": "not_measured_no_device",
+    "human_cinematic_approval": "pending"
+  },
+  "artwork_revision": "anchor-refinement-2"
+}

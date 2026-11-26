@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-19",
+  "status": "DEPLOYED_AND_SCOPED_VERIFICATION_PASSED",
+  "human_acceptance": "pending_owner_review",
+  "public_url": "https://currentzero.144-24-18-73.sslip.io/",
+  "root_cause": "Brand extraction previously matched exact ASCII hostname tokens only. micr0soft did not match microsoft; login and secure alone supplied only one medium signal, leaving the previous decision table at Low Risk.",
+  "repair": {
+    "feature_schema_version": "url-lexical-1.1.0",
+    "brand_matching_version": "hostname-brand-lookalikes-1.0.0",
+    "rule": "Explicit character confusables match full reviewed brand tokens, including tokens surrounded exclusively by known action/context words. Original registered-domain identity is never rewritten. Existing mismatch-plus-action escalation produces High Risk; a mismatch without action wording produces Caution.",
+    "new_evidence_id": "brand_lookalike_domain",
+    "generalization": "Microsoft, Office, Outlook, Google, Gmail, PayPal, Apple and iCloud tokens in the existing brand registry; digit substitutions, selected Unicode visual confusables, case variants and bounded compound words.",
+    "negative_controls": "Genuine mapped brand domains, unrelated names, ordinary IDNs, digits alone, and brand text confined to path/query/fragment do not become hostname lookalikes.",
+    "educational_follow_through": "Clue explanation, takeaway, Lookalike Domains lesson, grounded anatomy, Investigator wording and an evidence-specific knowledge check.",
+    "screenshot_exercise": "Uses all supported detected request clues rather than the first-clue generic fallback. Clearly separate practice text; removing individual requests, changing urgency and formal wording are rechecked through the existing message API. Its risk is never presented as a changed screenshot risk.",
+    "examples": "Every input type and risk level retains an example panel. Low-risk or unavailable-composition cases show Another Example with explicit characteristics to notice; grounded safer contrasts remain available for risk-bearing cases.",
+    "release_cache": "A real browser retained the old main.dart.js after initial deployment. Added a release-specific main script URL and no-cache validation for entry scripts; refreshed browser then displayed the new interface."
+  },
+  "verification": {
+    "backend": {"passed": 1263, "skipped": 2, "deselected": 44, "selection": "not postgres and not local_services", "coverage_measured": false},
+    "new_backend_regressions": 36,
+    "frontend_focused_tests": {"passed": 86, "files": ["result_input_comparison_test.dart", "result_experience_view_test.dart", "result_discovery_test.dart"]},
+    "dart_static_analysis": "No issues found",
+    "python_lint": "PASS",
+    "brand_matching_and_feature_types": "PASS",
+    "release_web_build": "PASS",
+    "bootstrap_syntax_and_release_url": "PASS",
+    "public_api_checks": "Six passing checks: reported lookalike High Risk, PayPal substitution High Risk, lookalike without action Caution, genuine Microsoft Low Risk, unrelated name Low Risk, grounded safer example and lookalike knowledge check.",
+    "public_browser": [
+      "Reported address High Risk with simplified lookalike clue, matching takeaway and Lookalike Domains lesson",
+      "Risk-bearing result Safer Example opens",
+      "Genuine-domain Low Risk retains Another Example",
+      "Synthetic screenshot real OCR identifies password, verification-code and urgency clues",
+      "Screenshot practice includes both sensitive requests and matching removal buttons",
+      "Removing password leaves verification-code request; actual message API returns High Risk",
+      "Changed practice text is clearly distinct from unchanged screenshot result",
+      "No browser console errors observed"
+    ],
+    "limits": "Synthetic regressions and scoped live flow checks, not a measured real-world detection-accuracy study or a new full-app human acceptance. Existing non-blocking build warning about unused Cupertino font family remains."
+  },
+  "preserved": {
+    "no_submitted_destination_opened_or_resolved": true,
+    "no_external_ai_calls": true,
+    "no_raw_ocr_returned_or_persisted": true,
+    "thresholds_unchanged": true,
+    "historical_research_artifacts_not_rewritten": true,
+    "incompatible_older_feature_artifacts_rejected": true,
+    "guest_mode_and_account_settings_unchanged": true,
+    "no_secrets_transferred_printed_or_changed": true,
+    "no_firewall_or_ocr_isolation_changes": true
+  },
+  "deployment": {
+    "backend_wheel_sha256": "f777759fc2a2409f5ded4a1e7a2827e2218d2b517e74fb93f482dc5217e5a7ca",
+    "frontend_main_js_sha256": "964dea9020e0a6c4ac0f9425eaae6c4a364053a5c21ab454683b0538aa87f998",
+    "api_caddy_ocr_socket": "active",
+    "test_ocr_containers_remaining": 0,
+    "rollback": ["/opt/currentzero/backend-before-lookalikes-20261019.tar.gz", "/srv/currentzero/web-before-lookalikes-20261019", "/opt/currentzero/Caddyfile-before-cache-20261019", "/opt/currentzero/flutter-bootstrap-before-cache-20261019.js"]
+  },
+  "git": {
+    "branch": "codex/v2-development",
+    "head": "2476de3c0ee9045a5e53b9ffa61e105be95a7585",
+    "committed_or_pushed": false,
+    "unrelated_dirty_work_and_existing_fixture_deletions": "preserved"
+  }
+}

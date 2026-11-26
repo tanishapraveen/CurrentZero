@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ILOVEYOU — narrated film</title>
+    <link rel="stylesheet" href="film.css" />
+    <link rel="icon" href="still-01.jpg" />
+    <script type="module" src="film.mjs"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="#player">Cyber History Lab</a
+      ><span>ILOVEYOU · 2000 <small>4:11 · Narrated by Max</small></span>
+    </header>
+    <main>
+      <section id="player" aria-label="ILOVEYOU documentary">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="still-01.jpg"
+          aria-label="ILOVEYOU, narrated historical film"
+          aria-describedby="media-help"
+        >
+          <source src="iloveyou-narrated-web.mp4" type="video/mp4" />
+          <track
+            kind="captions"
+            label="English narration"
+            srclang="en"
+            src="captions.vtt"
+          />
+        </video>
+        <nav class="controls" aria-label="Film controls">
+          <button id="play">Play</button><button id="replay">Replay</button
+          ><button id="sound" aria-pressed="true">Sound on</button
+          ><button id="captions" aria-pressed="false">Captions off</button
+          ><button
+            id="chapters-toggle"
+            aria-expanded="false"
+            aria-controls="chapters"
+          >
+            Chapters</button
+          ><a href="transcript.html">Transcript</a
+          ><label><input id="reduced" type="checkbox" />Reduced motion</label>
+        </nav>
+        <p id="error" role="alert" hidden>
+          The film could not load. The transcript remains available.
+        </p>
+        <div id="chapters" hidden aria-label="Choose a chapter"></div>
+      </section>
+      <footer>
+        <p id="media-help">
+          Press Play to begin with narration. Sound is optional. Reduced motion
+          uses still scenes with the same narration and captions.
+        </p>
+        <p>
+          Local narrated review · owner listening and distribution-rights review
+          pending.
+        </p>
+        <a href="iloveyou-narrated-master.mp4" download>Download master</a
+        ><a href="iloveyou-narrated-web.mp4" download>Download playback copy</a
+        ><a href="contact-sheet.png">Keyframes</a
+        ><a href="production.html">Narrator &amp; timing details</a>
+      </footer>
+    </main>
+  </body>
+</html>

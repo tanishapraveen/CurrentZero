@@ -1,0 +1,23 @@
+{
+  "schema_version": "grounded-corpus-manifest-1.0.0",
+  "corpus_version": "grounded-corpora-1.0.0",
+  "frozen_on": "2026-08-27",
+  "synthetic_only": true,
+  "files": [
+    {
+      "filename": "evaluation_corpus.json",
+      "sha256": "42e71c1876d0d7c1c89983d4da8006eee7619e853fe5d9e451e00cf8d967659a",
+      "case_count": 18
+    },
+    {
+      "filename": "failure_corpus.json",
+      "sha256": "294b3066f2d46abf514bfa53d27d4981e32f78e218ddb9ffd97d0b85a27dce73",
+      "case_count": 16
+    },
+    {
+      "filename": "injection_corpus.json",
+      "sha256": "1abbb433ba789cd30ffb23c10fe3bd3b447854db6f28bd10709e43d04c95800a",
+      "case_count": 19
+    }
+  ]
+}

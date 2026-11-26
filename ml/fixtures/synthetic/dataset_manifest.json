@@ -1,0 +1,38 @@
+{
+  "manifest_version": "dataset-manifest-1.0.0",
+  "dataset_version": "local-synthetic-pipeline-fixture-1.0.0",
+  "dataset_name": "Security Analyzer V1 synthetic pipeline fixture",
+  "dataset_kind": "synthetic",
+  "owner": "Individual project author",
+  "publisher": "Security Analyzer V1 educational project",
+  "license": "Project-authored test fixture with no third-party dataset content",
+  "permitted_use": [
+    "Pipeline correctness testing",
+    "Synthetic metric calculation verification",
+    "Artifact and production-gate testing"
+  ],
+  "redistribution": "No redistribution right is asserted beyond the project owner's control of this repository",
+  "collection_date": "2026-07-29",
+  "label_definition": {
+    "constructed_neutral": "A locally authored neutral-pattern URL used only to exercise pipeline mechanics; it is not a verified-safe destination label",
+    "constructed_phishing_like": "A locally authored URL containing selected phishing-like lexical patterns; it is not an empirical phishing observation"
+  },
+  "known_bias": [
+    "Examples deliberately exaggerate a small subset of existing lexical features",
+    "The fixture does not represent real users, domains, campaigns, prevalence, or label noise",
+    "Metrics from this fixture cannot support model-family or deployment claims"
+  ],
+  "privacy_review": [
+    "All destinations use reserved names or documentation address ranges",
+    "No person, private message, credential, tracking value, or active destination is included"
+  ],
+  "expected_record_count": 40,
+  "download_size_bytes": 0,
+  "includes_raw_urls": true,
+  "includes_private_messages": false,
+  "includes_personal_data": false,
+  "local_storage_policy": "This small inert fixture is committed; future external raw datasets must remain ignored and locally access-controlled",
+  "deletion_policy": "The inert authored fixture follows repository history; unapproved external data must be deleted after the approved research retention period",
+  "records_filename": "records.jsonl",
+  "records_sha256": "2ef33bfbe0f328132b41bdff923b9c669a9b24db7ab77ffaeb5fb41d499bf99b"
+}

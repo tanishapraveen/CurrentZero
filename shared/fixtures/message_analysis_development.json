@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.1.0",
+  "analysis_id": "00000000-0000-4000-8000-000000000003",
+  "input_type": "sms",
+  "status": "complete",
+  "stage": "aggregation",
+  "preliminary": false,
+  "risk": {
+    "level": "high_risk"
+  },
+  "confidence": {
+    "level": "moderate",
+    "rationale": "Moderate confidence: the message or one of its links showed a clear warning sign. The app still could not verify who sent it."
+  },
+  "suspicious_evidence": [
+    {
+      "evidence_id": "message_urgency",
+      "category": "message_content",
+      "title": "Urgency or time pressure",
+      "explanation": "The submitted wording uses time pressure. Urgency can be legitimate and is not proof of phishing by itself.",
+      "observed_value": "1 matching phrase(s)",
+      "importance": "medium",
+      "source": "message_analysis",
+      "reliability": "moderate",
+      "user_provided": false,
+      "educational_concept": "urgency_and_social_engineering"
+    },
+    {
+      "evidence_id": "message_credential_request",
+      "category": "message_content",
+      "title": "Credential or password request",
+      "explanation": "The message asks for sign-in credentials or a password. The submitted value is never reproduced.",
+      "observed_value": "Credential request detected",
+      "importance": "critical",
+      "source": "message_analysis",
+      "reliability": "high",
+      "user_provided": false,
+      "educational_concept": "credential_requests"
+    },
+    {
+      "evidence_id": "message_high_risk_url",
+      "category": "url_finding",
+      "title": "A linked destination has a High Risk passive result",
+      "explanation": "Strong technical URL evidence remains decisive even when other message wording appears reassuring.",
+      "observed_value": "1 analyzed URL result(s)",
+      "importance": "critical",
+      "source": "url_sub_analysis",
+      "reliability": "moderate",
+      "user_provided": false,
+      "educational_concept": "suspicious_domains"
+    }
+  ],
+  "protective_evidence": [],
+  "unavailable_checks": [
+    {
+      "check_id": "sender_authentication",
+      "title": "Sender authentication",
+      "reason": "Authenticated sender headers or carrier-origin records were not supplied and the message origin could not be verified."
+    },
+    {
+      "check_id": "technical_message_headers",
+      "title": "Technical message headers",
+      "reason": "The app only received the submitted text and optional details."
+    },
+    {
+      "check_id": "active_destination_inspection",
+      "title": "Active destination inspection",
+      "reason": "Extracted links received passive analysis only."
+    },
+    {
+      "check_id": "bare_domain_extraction",
+      "title": "Bare-domain extraction",
+      "reason": "The app finds full HTTP(S) links, clear www links, and reviewed shortening domains. Other domain names without a scheme may be missed."
+    }
+  ],
+  "uncertainty": {
+    "summary": "This development result cannot prove who sent the message or guarantee that it is safe.",
+    "factors": [
+      "The app did not receive the technical records needed to verify the sender.",
+      "The app could not verify where the message came from or who sent it.",
+      "No active destination, redirect, certificate, or reputation check ran.",
+      "The app only checked submitted text, optional details, and extracted links.",
+      "Suspicious or reassuring wording alone does not prove legitimacy or phishing."
+    ]
+  },
+  "recommended_action": {
+    "summary": "Do not follow the request; verify it through a known channel.",
+    "steps": [
+      "Do not provide credentials, codes, payment, or personal information.",
+      "Do not use links or contact details from the submitted message.",
+      "Open the known app or contact the organization using a number or website you already trust."
+    ]
+  },
+  "user_context_summary": {
+    "provided": true,
+    "summary": "User-provided context was kept outside technical message and URL rules. It did not change detector confidence, decrease technical risk, or override evidence.",
+    "user_provided": true
+  },
+  "model_version": "development-message-decision-table-1.2.0",
+  "feature_schema_version": "message-indicators-1.2.1",
+  "policy_version": "message-policy-1.2.0",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "message_type": "sms",
+  "requested_actions": [
+    {
+      "action_id": "action_credential_request",
+      "action_type": "provide_credentials",
+      "summary": "The message appears to request credentials or a password.",
+      "supporting_evidence_ids": [
+        "message_credential_request"
+      ],
+      "inferred": true
+    }
+  ],
+  "url_processing": {
+    "detected_count": 1,
+    "unique_count": 1,
+    "analyzed_count": 1,
+    "skipped_count": 0,
+    "failed_count": 0,
+    "limit": 10
+  },
+  "url_analyses": [
+    {
+      "occurrence_index": 49,
+      "analysis": {
+        "schema_version": "1.1.0",
+        "analysis_id": "00000000-0000-4000-8000-000000000001",
+        "input_type": "url",
+        "status": "complete",
+        "stage": "passive_analysis",
+        "preliminary": false,
+        "risk": {
+          "level": "high_risk"
+        },
+        "confidence": {
+          "level": "moderate",
+          "rationale": "Moderate confidence: the URL itself showed one or more clear warning signs. The app did not open the website or check its reputation, DNS, redirects, or certificate."
+        },
+        "suspicious_evidence": [
+          {
+            "evidence_id": "url_userinfo_deception",
+            "category": "url_structure",
+            "title": "Information appears before an @ symbol",
+            "explanation": "Browsers use the hostname after the @ symbol as the real destination. Text before it can be used to disguise that host.",
+            "observed_value": "User information is present before @; values hidden.",
+            "importance": "high",
+            "source": "passive_analysis",
+            "reliability": "high",
+            "user_provided": false,
+            "educational_concept": "url_structure"
+          },
+          {
+            "evidence_id": "brand_domain_mismatch",
+            "category": "domain",
+            "title": "Brand wording does not match the registered domain",
+            "explanation": "The hostname contains a reviewed brand token, but the registered domain is not in that brand's local official-domain mapping. This is an indicator, not proof of impersonation.",
+            "observed_value": "Claimed brand token: PayPal",
+            "importance": "high",
+            "source": "passive_analysis",
+            "reliability": "moderate",
+            "user_provided": false,
+            "educational_concept": "suspicious_domains"
+          },
+          {
+            "evidence_id": "suspicious_url_tokens",
+            "category": "url_structure",
+            "title": "The URL contains action-oriented wording",
+            "explanation": "Words about signing in, verification, payment, or urgency are common in attacks and legitimate services. They are supporting context only.",
+            "observed_value": "login, verify",
+            "importance": "medium",
+            "source": "passive_analysis",
+            "reliability": "moderate",
+            "user_provided": false,
+            "educational_concept": "url_structure"
+          }
+        ],
+        "protective_evidence": [
+          {
+            "evidence_id": "https_transport",
+            "category": "url_structure",
+            "title": "The URL uses HTTPS",
+            "explanation": "HTTPS can protect traffic in transit. It does not prove who operates the destination or that the content is safe.",
+            "observed_value": "https",
+            "importance": "low",
+            "source": "passive_analysis",
+            "reliability": "high",
+            "user_provided": false,
+            "educational_concept": "safe_verification"
+          },
+          {
+            "evidence_id": "registered_domain_identified",
+            "category": "domain",
+            "title": "A registered domain was identified",
+            "explanation": "Separating the registered domain from its subdomains makes the destination easier to inspect. Identification is not a safety guarantee.",
+            "observed_value": "example.com",
+            "importance": "informational",
+            "source": "passive_analysis",
+            "reliability": "high",
+            "user_provided": false,
+            "educational_concept": "url_structure"
+          }
+        ],
+        "unavailable_checks": [
+          {
+            "check_id": "active_destination_inspection",
+            "title": "Active destination inspection",
+            "reason": "Disabled for V1. The server did not contact or browse the destination."
+          },
+          {
+            "check_id": "dns_and_network_location",
+            "title": "DNS and network-location checks",
+            "reason": "No DNS resolution or IP-location validation ran."
+          },
+          {
+            "check_id": "redirect_chain",
+            "title": "Redirect-chain checks",
+            "reason": "The passive analyzer did not follow redirects."
+          },
+          {
+            "check_id": "certificate_and_reputation",
+            "title": "Certificate, age, and reputation checks",
+            "reason": "No certificate, domain-age, or reputation provider was queried."
+          }
+        ],
+        "uncertainty": {
+          "summary": "This result is based on passive URL structure only and cannot establish that a destination is safe.",
+          "factors": [
+            "The server did not contact the destination or resolve its DNS.",
+            "No redirect, certificate, domain-age, or reputation check ran.",
+            "The deterministic development predictor is not trained or statistically calibrated.",
+            "Legitimate and harmful links can look similar."
+          ]
+        },
+        "recommended_action": {
+          "summary": "Do not open this link. Verify the request another way.",
+          "steps": [
+            "Do not sign in, pay, download, or enter a verification code.",
+            "Open the organization's known app or type its trusted address yourself.",
+            "If you already entered credentials, change them from a trusted device."
+          ]
+        },
+        "user_context_summary": null,
+        "model_version": "development-rule-predictor-1.0.0",
+        "feature_schema_version": "url-lexical-1.0.0",
+        "policy_version": "passive-url-policy-1.0.0",
+        "created_at": "2026-01-01T00:00:00Z",
+        "updated_at": "2026-01-01T00:00:00Z"
+      },
+      "failure": null
+    }
+  ],
+  "contextual_caution": {
+    "summary": "You said you do not recognize the sender. This user-provided context does not prove who sent the message. Verify the sender another way.",
+    "concern_ids": [
+      "user_context_sender_unknown",
+      "user_context_message_unexpected"
+    ],
+    "verification_steps": [
+      "Do not share personal information until the sender is verified.",
+      "Use a number, app, or website you already trust.",
+      "Treat an unexpected request as a reason to pause before acting."
+    ],
+    "user_provided": true,
+    "affects_technical_risk": false
+  }
+}

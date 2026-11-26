@@ -1,0 +1,391 @@
+{
+  "protocol_schema_version": "x2b-url-protocol-1.0.0",
+  "experiment_id": "v2-sprint-3b-url-x2b-source-diverse-1",
+  "frozen_at": "2026-08-09T00:00:00Z",
+  "research_classification": "private research only; no product or production approval",
+  "seed": 20260809,
+  "inputs": {
+    "database_path": "ml/data/processed/x2a-url-development-1.0.0/development.sqlite3",
+    "database_sha256": "86690a2ee4a33d44a0d2aa858f2c79d38738520fe07ccf634912af380301777b",
+    "database_bytes": 1323446272,
+    "aggregate_analysis_path": "ml/data/processed/x2a-url-development-1.0.0/aggregate-analysis.json",
+    "aggregate_analysis_sha256": "7aa438e9014b08cf4be05f6d891e4c9c81f2d69453a9e765395026b4887b4d07",
+    "leakage_report_path": "ml/data/processed/x2a-url-development-1.0.0/leakage-partitions.json",
+    "leakage_report_sha256": "a9905e0eb5ea9de9b3ed10696b7f333e39a05d66643147cc4e350079c24d8b9f",
+    "partitions": {
+      "train": 376501,
+      "validation": 80679,
+      "calibration": 80679
+    },
+    "sources": [
+      "phiusiil-non-final",
+      "phreshphish-train"
+    ]
+  },
+  "execution": {
+    "batch_rows": 2048,
+    "linear_epochs": 3,
+    "thread_count": 1,
+    "minimum_start_available_ram_bytes": 4294967296,
+    "sustained_stop_available_ram_bytes": 2147483648,
+    "sustained_stop_measurements": 3,
+    "sustained_stop_minimum_seconds": 10,
+    "maximum_process_rss_bytes": 1610612736,
+    "minimum_free_disk_bytes": 21474836480,
+    "dense_character_matrices_forbidden": true,
+    "excessive_paging_forbidden": true,
+    "representation_processing": "sequential sparse batches",
+    "row_order": "record_id ascending within each frozen partition",
+    "linear_optimizer": {
+      "implementation": "sklearn SGDClassifier partial_fit",
+      "logistic_loss": "log_loss",
+      "svm_loss": "hinge",
+      "penalty": "l2",
+      "alpha": 0.000001,
+      "learning_rate": "optimal",
+      "average": true,
+      "fit_intercept": true,
+      "shuffle": false
+    }
+  },
+  "representations": {
+    "A": "url-lexical-1.0.0",
+    "B": "domain_preserving_suffix_text",
+    "C": "domain_masked_suffix_text",
+    "D": "domain_masked_suffix_removed",
+    "E": "url-lexical-1.0.0 + domain_preserving_suffix_text",
+    "F": "url-lexical-1.0.0 + domain_masked_suffix_text",
+    "primary_domain_masked_candidate_text": "domain_masked_suffix_removed",
+    "character_ngram_range": [
+      3,
+      5
+    ],
+    "primary_hash_dimension": 1048576,
+    "alternate_sign": false,
+    "l2_normalized": true,
+    "engineered_scaling": "train-only StandardScaler with_mean=false",
+    "source_identity_is_phishing_feature": false
+  },
+  "source_gate": {
+    "positive_source": "phreshphish-train",
+    "training_partition": "train",
+    "evaluation_partition": "validation",
+    "training_weighting": "source-balanced",
+    "classifier": "streaming logistic regression with the frozen linear optimizer",
+    "representations": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "near_perfect_minimum_roc_auc": 0.99,
+    "near_perfect_minimum_pr_auc": 0.99,
+    "barely_reduced_maximum_absolute_drop": 0.02,
+    "control_pairs": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "E",
+        "F"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "stop_requires_all_representations_near_perfect_and_all_control_drops_below_limit": true,
+    "accuracy_is_secondary_only": true,
+    "subgroups": [
+      "phishing class",
+      "benign class",
+      "domain-frequency bucket"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "A1",
+      "family": "logistic_regression",
+      "representation": "url-lexical-1.0.0",
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "solver": "lbfgs"
+      }
+    },
+    {
+      "candidate_id": "A2",
+      "family": "constrained_shallow_decision_tree",
+      "representation": "url-lexical-1.0.0",
+      "parameters": {
+        "criterion": "gini",
+        "max_depth": 8,
+        "min_samples_leaf": 500
+      }
+    },
+    {
+      "candidate_id": "A3",
+      "family": "bounded_random_forest",
+      "representation": "url-lexical-1.0.0",
+      "parameters": {
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "min_samples_leaf": 200,
+        "n_estimators": 100,
+        "n_jobs": 1
+      }
+    },
+    {
+      "candidate_id": "B1",
+      "family": "streaming_logistic_regression",
+      "representation": "domain_preserving_suffix_text",
+      "parameters": {
+        "optimizer": "frozen linear optimizer"
+      }
+    },
+    {
+      "candidate_id": "B2",
+      "family": "streaming_logistic_regression",
+      "representation": "domain_masked_suffix_removed",
+      "parameters": {
+        "optimizer": "frozen linear optimizer"
+      }
+    },
+    {
+      "candidate_id": "B3",
+      "family": "streaming_linear_svm",
+      "representation": "domain_preserving_suffix_text",
+      "parameters": {
+        "optimizer": "frozen linear optimizer"
+      }
+    },
+    {
+      "candidate_id": "B4",
+      "family": "streaming_linear_svm",
+      "representation": "domain_masked_suffix_removed",
+      "parameters": {
+        "optimizer": "frozen linear optimizer"
+      }
+    },
+    {
+      "candidate_id": "C1",
+      "family": "streaming_logistic_regression",
+      "representation": "url-lexical-1.0.0 + domain_preserving_suffix_text",
+      "parameters": {
+        "optimizer": "frozen linear optimizer"
+      }
+    },
+    {
+      "candidate_id": "C2",
+      "family": "streaming_logistic_regression",
+      "representation": "url-lexical-1.0.0 + domain_masked_suffix_removed",
+      "parameters": {
+        "optimizer": "frozen linear optimizer"
+      }
+    },
+    {
+      "candidate_id": "C3",
+      "family": "streaming_linear_svm",
+      "representation": "url-lexical-1.0.0 + domain_preserving_suffix_text",
+      "parameters": {
+        "optimizer": "frozen linear optimizer"
+      }
+    },
+    {
+      "candidate_id": "C4",
+      "family": "streaming_linear_svm",
+      "representation": "url-lexical-1.0.0 + domain_masked_suffix_removed",
+      "parameters": {
+        "optimizer": "frozen linear optimizer"
+      }
+    }
+  ],
+  "stage_design": {
+    "stage_1_training_policies": [
+      "natural-pooled",
+      "phiusiil-only",
+      "phreshphish-only"
+    ],
+    "held_source_threshold_rule": "choose threshold on the training-source validation subset, then apply unchanged to the opposite-source validation subset",
+    "pooled_threshold_rule": "choose on pooled validation using the provisional recall 0.90 and FPR 0.05 tradeoff; this is not an approval gate",
+    "advancement": {
+      "maximum_families": 3,
+      "minimum_held_source_pr_auc_above_prevalence": 0.05,
+      "minimum_held_source_roc_auc": 0.6,
+      "minimum_recall": 0.5,
+      "maximum_fpr": 0.5,
+      "must_pass_both_held_source_directions": true,
+      "advance_only_nondominated": true,
+      "nondominance_dimensions": [
+        "held-source performance",
+        "recall/FNR",
+        "FPR",
+        "source-prediction susceptibility",
+        "domain-masked performance",
+        "memory/runtime"
+      ],
+      "material_equivalence_absolute": 0.01,
+      "tie_break": "approved priority order, then domain-masked, then simpler, then candidate_id"
+    },
+    "stage_2_training_policies": [
+      "phiusiil-only",
+      "phreshphish-only",
+      "natural-pooled",
+      "source-balanced",
+      "source-class-balanced",
+      "group-capped-source-balanced"
+    ],
+    "group_cap_rows_per_hard_component": 25,
+    "group_cap_before_source_balance": true,
+    "source_balancing": "normalize sample weights to mean one while equalizing total source weight",
+    "source_class_balancing": "normalize sample weights to mean one while equalizing all four source/class cells"
+  },
+  "hash_diagnostic": {
+    "dimensions": [
+      262144,
+      524288,
+      1048576
+    ],
+    "training_row_cap": 80000,
+    "validation_row_cap": 20000,
+    "selection_unit": "whole hard component",
+    "cell_balance": "source/class balanced as closely as whole groups permit",
+    "selection_order": "sha256(seed|partition|source|label|hard_component_id) ascending",
+    "resampling_after_results_forbidden": true,
+    "performance_representation": "domain_masked_suffix_removed",
+    "performance_family": "streaming logistic regression",
+    "metrics": [
+      "collision behavior",
+      "phishing PR-AUC and ROC-AUC",
+      "source PR-AUC and ROC-AUC",
+      "peak memory",
+      "preprocessing runtime"
+    ]
+  },
+  "evaluation": {
+    "threshold_metrics": [
+      "TN",
+      "FP",
+      "FN",
+      "TP",
+      "precision",
+      "recall",
+      "F1",
+      "specificity",
+      "FPR",
+      "FNR"
+    ],
+    "ranking_metrics": [
+      "PR-AUC",
+      "ROC-AUC"
+    ],
+    "confidence_intervals": {
+      "method": "hard-component bootstrap percentile",
+      "confidence": 0.95,
+      "replicates": 500,
+      "minimum_groups": 30,
+      "minimum_rows": 100,
+      "seed": 20260809
+    },
+    "domain_frequency_buckets": {
+      "singleton": [
+        1,
+        1
+      ],
+      "rare": [
+        2,
+        5
+      ],
+      "common": [
+        6,
+        20
+      ],
+      "frequent": [
+        21,
+        100
+      ],
+      "highest_concentration": [
+        101,
+        null
+      ]
+    },
+    "target_buckets": [
+      "target-null",
+      "highest-frequency anonymous target rank 1",
+      "anonymous target ranks 2-10",
+      "anonymous target rank 11+"
+    ],
+    "target_is_predictor_feature": false,
+    "row_random_label": "LEAKAGE-INFLATION DIAGNOSTIC — NOT VALID MODEL PERFORMANCE"
+  },
+  "calibration": {
+    "candidate_count": 1,
+    "selection_uses_train_and_validation_only": true,
+    "fit_partition": "calibration",
+    "method": "Platt/sigmoid logistic fit on the selected model decision score",
+    "separate_source_calibrators_forbidden": true,
+    "reliability_bins": 10,
+    "reports": [
+      "overall",
+      "PhiUSIIL",
+      "PhreshPhish TRAIN",
+      "class-conditional"
+    ],
+    "metrics": [
+      "Brier score",
+      "log loss",
+      "ECE",
+      "reliability bins"
+    ]
+  },
+  "ablations": [
+    "scheme removed",
+    "path/query engineered features removed",
+    "brand mapping removed",
+    "suspicious-token features removed",
+    "registered-domain text masked",
+    "suffix lexical identity removed",
+    "component lengths removed",
+    "engineered features only",
+    "character features only",
+    "combined representation",
+    "source balancing off/on"
+  ],
+  "selection_priority": [
+    "phishing recall/FNR",
+    "benign FPR",
+    "held-source stability",
+    "PR-AUC",
+    "domain-masked performance",
+    "source-prediction resistance",
+    "subgroup stability",
+    "calibration",
+    "inference latency",
+    "artifact size",
+    "simplicity and reproducibility"
+  ],
+  "privacy_and_artifacts": {
+    "raw_urls_persisted": false,
+    "normalized_readable_urls_persisted": false,
+    "raw_ngrams_or_vocabulary_persisted": false,
+    "candidate_model_binaries_committed": false,
+    "row_level_predictions_persisted": false,
+    "aggregate_private_results_only": true,
+    "generated_matrices": "ignored, private, research-only, and deletable after the reproducibility decision"
+  },
+  "state_boundaries": {
+    "phreshphish_test_access_forbidden": true,
+    "phiusiil_original_final_test_access_forbidden": true,
+    "phiusiil_https_control_final_test_access_forbidden": true,
+    "new_external_data_forbidden": true,
+    "product_predictor_changes_forbidden": true,
+    "flutter_changes_forbidden": true,
+    "api_changes_forbidden": true,
+    "risk_or_confidence_behavior_changes_forbidden": true,
+    "sprint_3c_forbidden": true,
+    "external_final_evaluation_forbidden": true
+  }
+}

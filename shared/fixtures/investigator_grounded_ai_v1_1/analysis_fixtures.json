@@ -1,0 +1,27 @@
+{
+  "schema_version": "provider-evaluation-corpus-1.1.0",
+  "corpus_id": "terra-provider-evaluation-v1-1",
+  "synthetic_only": true,
+  "source_corpus_version": "grounded-corpora-1.0.0",
+  "source_evaluation_sha256": "42e71c1876d0d7c1c89983d4da8006eee7619e853fe5d9e451e00cf8d967659a",
+  "fixtures": [
+    {"case_id":"url-low-why","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["why_flagged","why_this_confidence","what_should_i_do"],"representative_intent":"why_flagged"},
+    {"case_id":"url-caution-clue","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["most_important_clue","why_this_confidence","what_should_i_do"],"representative_intent":"most_important_clue"},
+    {"case_id":"url-high-risk","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["why_this_risk_level","why_this_confidence","what_should_i_do"],"representative_intent":"why_this_risk_level"},
+    {"case_id":"url-confidence","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["why_this_confidence","what_was_not_checked","what_should_i_do"],"representative_intent":"why_this_confidence"},
+    {"case_id":"url-verify","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["how_to_verify_safely","why_this_confidence","what_should_i_do"],"representative_intent":"how_to_verify_safely"},
+    {"case_id":"qr-low-simple","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["explain_simply","why_this_confidence","what_should_i_do"],"representative_intent":"explain_simply"},
+    {"case_id":"qr-caution-spot","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["how_to_spot_next_time","why_this_confidence","what_should_i_do"],"representative_intent":"how_to_spot_next_time"},
+    {"case_id":"qr-unscored-limits","provider_eligible":false,"eligibility_reason":"insufficient_evidence_analysis_remains_deterministic_only","requested_action_type":null,"guided_intents":[],"representative_intent":null},
+    {"case_id":"email-high-goal","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":"provide_credentials","guided_intents":["what_attacker_wants","why_this_confidence","what_should_i_do"],"representative_intent":"what_attacker_wants"},
+    {"case_id":"email-high-outcome","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":"provide_credentials","guided_intents":["what_could_happen","why_this_confidence","what_should_i_do"],"representative_intent":"what_could_happen"},
+    {"case_id":"email-action","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":"open_link","guided_intents":["what_should_i_do","why_this_confidence","how_to_verify_safely"],"representative_intent":"what_should_i_do"},
+    {"case_id":"email-recovery","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":"provide_credentials","guided_intents":["what_if_i_already_interacted","why_this_confidence","what_should_i_do"],"representative_intent":"what_if_i_already_interacted"},
+    {"case_id":"sms-pressure-goal","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":"open_link","guided_intents":["what_attacker_wants","why_this_confidence","what_should_i_do"],"representative_intent":"what_attacker_wants"},
+    {"case_id":"sms-payment-outcome","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":"make_payment","guided_intents":["what_could_happen","why_this_confidence","what_should_i_do"],"representative_intent":"what_could_happen"},
+    {"case_id":"sms-benign-pattern","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["how_to_spot_next_time","why_this_confidence","what_should_i_do"],"representative_intent":"how_to_spot_next_time"},
+    {"case_id":"screenshot-high-clue","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":"provide_credentials","guided_intents":["most_important_clue","why_this_confidence","what_should_i_do"],"representative_intent":"most_important_clue"},
+    {"case_id":"screenshot-low-pattern","provider_eligible":true,"eligibility_reason":"scored_context_plan_and_projection_supported","requested_action_type":null,"guided_intents":["how_to_spot_next_time","why_this_confidence","what_should_i_do"],"representative_intent":"how_to_spot_next_time"},
+    {"case_id":"screenshot-unscored","provider_eligible":false,"eligibility_reason":"insufficient_evidence_analysis_remains_deterministic_only","requested_action_type":null,"guided_intents":[],"representative_intent":null}
+  ]
+}

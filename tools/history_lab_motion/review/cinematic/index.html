@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ILOVEYOU — cinematic review</title>
+    <link rel="stylesheet" href="film.css" />
+    <link rel="icon" href="still-01.jpg" />
+    <script type="module" src="film.mjs"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="#player">Cyber History Lab</a
+      ><span>ILOVEYOU · 2000 <small>4:12 · Silent</small></span>
+    </header>
+    <main>
+      <section id="player" aria-label="ILOVEYOU documentary">
+        <video
+          controls
+          playsinline
+          preload="auto"
+          poster="still-01.jpg"
+          aria-label="ILOVEYOU, a four minute twelve second silent historical film"
+          aria-describedby="media-help"
+        >
+          <source src="iloveyou-cinematic-web.mp4" type="video/mp4" />
+          <track
+            kind="subtitles"
+            label="English text"
+            srclang="en"
+            src="captions.vtt"
+          />
+        </video>
+        <div id="static-view" hidden>
+          <img id="still" alt="" />
+          <div class="static-copy">
+            <h1 id="still-title"></h1>
+            <div id="still-script"></div>
+            <p id="still-description"></p>
+          </div>
+          <nav aria-label="Still scenes">
+            <button id="previous">Previous scene</button
+            ><span id="position" role="status"></span
+            ><button id="next">Next scene</button>
+          </nav>
+        </div>
+        <nav class="controls" aria-label="Film controls">
+          <button id="play">Play</button><button id="replay">Replay</button
+          ><button
+            id="chapters-toggle"
+            aria-expanded="false"
+            aria-controls="chapters"
+          >
+            Chapters</button
+          ><a href="transcript.html">Transcript</a
+          ><label><input id="reduced" type="checkbox" />Reduced motion</label>
+        </nav>
+        <p id="error" role="alert" hidden>
+          The film could not load. You can still read the transcript or use the
+          still scenes.
+        </p>
+        <div id="chapters" hidden aria-label="Choose a chapter"></div>
+      </section>
+      <footer>
+        <p id="media-help">
+          Silent film. Text is part of the picture; optional subtitles and a
+          full transcript are available. Reduced motion uses still scenes with
+          the complete text.
+        </p>
+        <p>Refinement preview · awaiting your review.</p>
+        <a href="iloveyou-cinematic-master.mp4" download>Download master</a
+        ><a href="contact-sheet.png">Keyframe sheet</a
+        ><a href="transcript.html#sources">Sources &amp; descriptions</a>
+      </footer>
+    </main>
+  </body>
+</html>

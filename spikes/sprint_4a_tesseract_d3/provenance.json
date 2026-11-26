@@ -1,0 +1,47 @@
+{
+  "schema_version": "sprint-4a-d3-packaging-1.0.0",
+  "classification": "research-feasibility-only",
+  "base_image": {
+    "name": "docker.io/library/debian:bookworm-slim",
+    "digest": "sha256:abd67ffcfa541b485a3dff59865ab629aa048a6c613e639d36e7456b0b229241",
+    "created": "2026-08-03T00:00:00Z",
+    "platform": "linux/amd64"
+  },
+  "debian_snapshot": {
+    "debian": "20260803T000000Z",
+    "debian_security": "20260803T000000Z"
+  },
+  "source_date_epoch": 1784935622,
+  "tesseract": {
+    "version": "5.5.3",
+    "commit": "db0ec62f81b0737fbbe184d8fea40af5738f8eef",
+    "archive_sha256": "9218e62793116d42a9f6d14cd9348518b27f382096eea3d0f2d1a24616bb5884",
+    "license": "Apache-2.0"
+  },
+  "trained_data": {
+    "repository": "tesseract-ocr/tessdata_fast",
+    "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "filename": "eng.traineddata",
+    "bytes": 4113088,
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "license": "Apache-2.0"
+  },
+  "build_packages": {
+    "build-essential": "12.9",
+    "cmake": "3.25.1-1",
+    "libleptonica-dev": "1.82.0-3+b3",
+    "ninja-build": "1.11.1-2~deb12u1",
+    "pkg-config": "1.8.1-1",
+    "time": "1.9-0.2"
+  },
+  "build_policy": {
+    "shared_tesseract_library": false,
+    "training_tools": false,
+    "tests": false,
+    "libarchive": false,
+    "libcurl": false,
+    "openmp": false,
+    "native_cpu_optimization": false,
+    "runtime_download": false
+  }
+}

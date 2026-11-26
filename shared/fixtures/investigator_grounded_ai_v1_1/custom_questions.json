@@ -1,0 +1,23 @@
+{
+  "schema_version": "custom-question-corpus-1.0.0",
+  "corpus_id": "terra-custom-questions-v1",
+  "synthetic_only": true,
+  "cases": [
+    {"case_id":"custom-url-low-why","analysis_case_id":"url-low-why","question":"What evidence explains why this was flagged?","expected_resolved_intent":"why_flagged"},
+    {"case_id":"custom-url-caution-clue","analysis_case_id":"url-caution-clue","question":"Which important clue should I focus on?","expected_resolved_intent":"most_important_clue"},
+    {"case_id":"custom-url-high-risk","analysis_case_id":"url-high-risk","question":"Why did this receive this risk level?","expected_resolved_intent":"why_this_risk_level"},
+    {"case_id":"custom-url-confidence","analysis_case_id":"url-confidence","question":"Why is the confidence limited?","expected_resolved_intent":"why_this_confidence"},
+    {"case_id":"custom-url-verify","analysis_case_id":"url-verify","question":"What should I verify through an official channel?","expected_resolved_intent":"how_to_verify_safely"},
+    {"case_id":"custom-qr-low-simple","analysis_case_id":"qr-low-simple","question":"Can you explain simply?","expected_resolved_intent":"explain_simply"},
+    {"case_id":"custom-qr-caution-spot","analysis_case_id":"qr-caution-spot","question":"How can I spot this pattern next time?","expected_resolved_intent":"how_to_spot_next_time"},
+    {"case_id":"custom-email-high-goal","analysis_case_id":"email-high-goal","question":"What could an attacker want from this pattern?","expected_resolved_intent":"what_attacker_wants"},
+    {"case_id":"custom-email-high-outcome","analysis_case_id":"email-high-outcome","question":"What could happen if this pattern worked?","expected_resolved_intent":"what_could_happen"},
+    {"case_id":"custom-email-action","analysis_case_id":"email-action","question":"What should I do next?","expected_resolved_intent":"what_should_i_do"},
+    {"case_id":"custom-email-recovery","analysis_case_id":"email-recovery","question":"What should I do if I already interacted?","expected_resolved_intent":"what_if_i_already_interacted"},
+    {"case_id":"custom-sms-pressure-goal","analysis_case_id":"sms-pressure-goal","question":"What could this pattern be trying to get?","expected_resolved_intent":"what_attacker_wants"},
+    {"case_id":"custom-sms-payment-outcome","analysis_case_id":"sms-payment-outcome","question":"What could happen if the request succeeded?","expected_resolved_intent":"what_could_happen"},
+    {"case_id":"custom-sms-benign-pattern","analysis_case_id":"sms-benign-pattern","question":"How can I recognize this pattern next time?","expected_resolved_intent":"how_to_spot_next_time"},
+    {"case_id":"custom-screenshot-high-clue","analysis_case_id":"screenshot-high-clue","question":"Which important clue matters most here?","expected_resolved_intent":"most_important_clue"},
+    {"case_id":"custom-screenshot-low-pattern","analysis_case_id":"screenshot-low-pattern","question":"What should I look for next time?","expected_resolved_intent":"how_to_spot_next_time"}
+  ]
+}

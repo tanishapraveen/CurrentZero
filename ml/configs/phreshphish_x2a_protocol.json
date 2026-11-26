@@ -1,0 +1,136 @@
+{
+  "protocol_schema_version": "phreshphish-x2a-protocol-1.0.0",
+  "experiment_id": "v2-sprint-3b-url-x2a-cross-source-1",
+  "frozen_at": "2026-08-08T00:00:00Z",
+  "approval_scope": "private anti-phishing research and model development only",
+  "rights_boundary": {
+    "public_source_redistribution": false,
+    "public_derived_row_redistribution": false,
+    "public_production_model_distribution": false,
+    "commercial_deployment": false,
+    "production_rights_status": "unresolved CC BY declaration versus dataset-card research wording"
+  },
+  "dataset": {
+    "name": "phreshphish/phreshphish",
+    "release": "v1.0.1",
+    "revision": "eabec4b7a66324b79cc8a0ad856d1731dc26fe1a",
+    "split": "official TRAIN only",
+    "train_shards": 56,
+    "train_rows": 498255,
+    "train_class_counts": {
+      "benign": 276729,
+      "phish": 221526
+    },
+    "train_manifest_digest": "cbde0ff6798501ec86a4637acf520e0402ff598e36bf21681b2cd6cbe05a0183",
+    "manifest_files_digest": "b228b90ddb5eecae2b985e9ed5c9d0de4d24332b1465e39d71ceb9fcdab03dca"
+  },
+  "transport": {
+    "implementation": "scripts/phreshphish_x0.py::PinnedSparseRangeFile",
+    "schedule_kind": "deterministic exact adaptive parquet range schedule",
+    "schedule": [
+      "for each manifest TRAIN shard in ascending path order, request exactly bytes size-8 through size-1",
+      "decode the bounded little-endian footer length and request exactly bytes size-footer_length-8 through size-1",
+      "derive exact compressed intervals only for sha256,url,label,date,target from the pinned footer",
+      "merge only those approved intervals and permit no other projection bytes",
+      "require every per-column length to equal the committed X0 shard inventory and the aggregate projection digest"
+    ],
+    "projected_columns": [
+      "sha256",
+      "url",
+      "label",
+      "date",
+      "target"
+    ],
+    "excluded_columns": [
+      "html",
+      "lang",
+      "lang_score"
+    ],
+    "expected_schema": {
+      "sha256": "large_string",
+      "url": "large_string",
+      "label": "large_string",
+      "date": "date32[day]",
+      "target": "large_string"
+    },
+    "projection_digest": "5d01a5f3d61dfec63f2c71aed6b0fe2937feaa1047110534e61f310ed575a1b7",
+    "expected_projected_column_bytes": 34037387,
+    "expected_footer_and_trailer_bytes": 112549,
+    "expected_response_body_bytes": 34149936,
+    "maximum_single_read_bytes": 16777216,
+    "batch_rows": 1024,
+    "range_response": "HTTP 206 with exact Content-Range and byte count",
+    "allowed_hosts": "frozen X0 Hugging Face/Xet allowlist",
+    "html_bytes_required": 0,
+    "transport_cache_bytes_created_required": 0
+  },
+  "privacy": {
+    "policy_version": "url-text-privacy-1.0.0",
+    "normalization_contract": "url-text-normalized-1.0.0",
+    "maximum_input_characters": 2048,
+    "maximum_input_utf8_bytes": 8192,
+    "raw_lifecycle": "bounded raw row -> privacy screen -> application parser -> url-lexical-1.0.0 -> privacy-normalized text -> safe grouping -> discard",
+    "raw_urls_in_processed_data": false,
+    "raw_urls_in_reports_or_logs": false,
+    "raw_urls_in_fixtures_or_screenshots": false,
+    "query_values_retained": false,
+    "fragment_content_retained": false,
+    "transport_cache_retained": false
+  },
+  "representations": {
+    "domain": [
+      "domain-text-preserving",
+      "registered-domain-masked"
+    ],
+    "suffix": [
+      "suffix-text-retained",
+      "suffix-category-shape-only",
+      "suffix-lexical-identity-removed"
+    ],
+    "character_ngrams": [
+      3,
+      5
+    ],
+    "hash_dimensions": [
+      262144,
+      524288,
+      1048576
+    ],
+    "alternate_sign": false,
+    "signed_hashing": false,
+    "normalization": "l2",
+    "seed": 0,
+    "vocabulary_persisted": false,
+    "dimension_selection_rule": "select the dimension with the lowest worst observed collision fraction across all six representations; smaller dimension breaks an exact tie"
+  },
+  "leakage": {
+    "policy_version": "cross-source-url-leakage-1.0.0",
+    "hard_identity_relations": [
+      "exact identity",
+      "application-normalized identity"
+    ],
+    "hard_family_relations": [
+      "privacy-redacted template when group rows <= 512",
+      "near duplicate at simhash hamming <= 8 within 16-bit buckets capped at 128"
+    ],
+    "domain_split_relation": "hard only for label-homogeneous domain groups with <= 2500 usable rows; otherwise diagnostic",
+    "target_relation": "subgroup and source-transfer diagnostic only",
+    "mixed_label_policy": "quarantine entire hard component; never majority vote",
+    "partitions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "calibration": 0.15
+    },
+    "final_test_created": false
+  },
+  "state_boundaries": {
+    "phreshphish_test_consumed_and_excluded": true,
+    "phiusiil_original_final_test_sealed": true,
+    "phiusiil_https_control_final_test_sealed": true,
+    "x2b_model_training_forbidden": true,
+    "product_predictor_changes_forbidden": true,
+    "flutter_changes_forbidden": true,
+    "api_risk_behavior_changes_forbidden": true,
+    "sprint_3c_forbidden": true
+  }
+}

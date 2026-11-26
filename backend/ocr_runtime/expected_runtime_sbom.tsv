@@ -1,0 +1,11 @@
+component	version	path	sha256	license	source
+tesseract	5.5.3	/usr/local/libexec/tesseract-engine	70e4f608b3f43a4124db7e21ee0ab8ce49fb632b774516054095e9142ed529e6	Apache-2.0	db0ec62f81b0737fbbe184d8fea40af5738f8eef
+ocr-entrypoint	1.0.0	/usr/local/libexec/ocr-entrypoint	32808f01407ca7a994bdc5eddaade10f08172ba7b18dbe6d57f50acfe11038e3	project-source	screenshot-ocr-runtime-1.0.0
+tessdata-fast	87416418657359cb625c412a48b6e1d6d41c29bd	/usr/local/share/tessdata/eng.traineddata	7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2	Apache-2.0	tesseract-ocr/tessdata_fast
+tesseract-tsv-config	5.5.3	/usr/local/share/tessdata/configs/tsv	59d079bb75d8b3d7c839a3564580cb559e362c93a9d70f234e421c0c3e767e04	Apache-2.0	db0ec62f81b0737fbbe184d8fea40af5738f8eef
+leptonica	1.82.0-3	statically-linked	155302ee914668c27b6fe3ca9ff2da63b245f6d62f3061c8f27563774b8ae2d6	SEE_PACKAGED_COPYRIGHT	Debian snapshot 20260803T000000Z
+libc6	2.36-9+deb12u14	/lib/x86_64-linux-gnu/libc.so.6	6b4a45352fd0c540a9c7c718f35ce8c8e46a4e482f9d3885a910c32d1a0e1421	SEE_PACKAGED_COPYRIGHT	Debian snapshot 20260803T000000Z
+libgcc-s1	12.2.0-14+deb12u1	/lib/x86_64-linux-gnu/libgcc_s.so.1	2bd1552c47799ef67e701e81d4383061fd76059868e446e63560f0dd0d5ec14e	SEE_PACKAGED_COPYRIGHT	Debian snapshot 20260803T000000Z
+libc6	2.36-9+deb12u14	/lib/x86_64-linux-gnu/libm.so.6	7f2ca87f652f56b094462474b076749e90e689d0ecb9cb63c7679820b271b4e7	SEE_PACKAGED_COPYRIGHT	Debian snapshot 20260803T000000Z
+libstdc++6	12.2.0-14+deb12u1	/lib/x86_64-linux-gnu/libstdc++.so.6	e7848e32af4932840ba775169041759a2a8dd5a008af360e5c55bce506eebcf4	SEE_PACKAGED_COPYRIGHT	Debian snapshot 20260803T000000Z
+libc6	2.36-9+deb12u14	/lib64/ld-linux-x86-64.so.2	02bcda52c1a5dfc236f94d9e5255b4a0e26347d8a372a5223b650e31f291ce3c	SEE_PACKAGED_COPYRIGHT	Debian snapshot 20260803T000000Z

@@ -1,0 +1,43 @@
+{
+  "metadata_schema_version": "external-dataset-source-metadata-1.0.0",
+  "approval_scope": "v2-sprint-3b-url-local-research-only",
+  "dataset_name": "PhiUSIIL Phishing URL (Website)",
+  "publisher": "UCI Machine Learning Repository",
+  "dataset_page": "https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset",
+  "official_download_url": "https://archive.ics.uci.edu/static/public/967/phiusiil+phishing+url+dataset.zip",
+  "uci_dataset_id": 967,
+  "version_basis": "UCI record donated 2024-03-03; no separate file version is published",
+  "donated_date": "2024-03-03",
+  "archive_filename": "phiusiil+phishing+url+dataset.zip",
+  "dataset_filename": "PhiUSIIL_Phishing_URL_Dataset.csv",
+  "expected_compressed_size_display": "14.7 MB",
+  "expected_extracted_size_display": "54.2 MB",
+  "expected_rows": 235795,
+  "declared_label_counts": {
+    "phishing_verified": 100945,
+    "legitimate_reference": 134850
+  },
+  "source_label_mapping": {
+    "0": "phishing_verified",
+    "1": "legitimate_reference"
+  },
+  "allowed_source_fields": [
+    "URL",
+    "label"
+  ],
+  "safe_record_id_rule": "sha256(source-key + NUL + canonical decimal row number)",
+  "feature_schema_version": "url-lexical-1.0.0",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "required_attribution": "Prasad, A. & Chandra, S. (2024). PhiUSIIL Phishing URL (Website) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.1016/j.cose.2023.103545",
+  "retrieved_metadata_at": "2026-08-07T18:52:30.3359243Z",
+  "raw_data_policy": "ignored local research storage only; never committed or reproduced in reports",
+  "destination_contact_policy": "forbidden: no URL fetching, DNS, redirects, reputation, certificate, rendering, or browsing",
+  "post_download_fields": {
+    "archive_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "archive_size_bytes": 15376007,
+    "dataset_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "dataset_size_bytes": 56854345,
+    "verified_at": "2026-08-07T20:03:01.2632117Z"
+  }
+}

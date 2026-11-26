@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-24",
+  "status": "DEPLOYED_PUBLIC_BROWSER_VERIFIED",
+  "scope": "Detector selection, submission, completion, cancellation, and disposal states; no detector logic changes.",
+  "root_cause": "QR and screenshot pages treated selecting an image as analysis loading and rendered the analysis progress card before submission.",
+  "repairs": [
+    "Only an active submitted request renders analysis progress.",
+    "An open image chooser is labeled Choosing image without an analysis spinner.",
+    "Image analysis buttons are disabled until an image is selected.",
+    "Cancelling a replacement preserves the current image or completed result.",
+    "Replaced QR image bytes are cleared; late selected images are cleared after disposal.",
+    "All detector controllers ignore duplicate submissions and late completions after disposal.",
+    "QR, screenshot, and URL page continuations check that the page is still mounted. Message already had that page guard."
+  ],
+  "verification": {
+    "detector_state_picker_and_page_tests": {"passed": 47},
+    "navigation_result_request_session_and_api_tests": {"passed": 79},
+    "total_targeted_tests_passed": 126,
+    "dart_analyze": "No issues found",
+    "release_build": "PASS",
+    "live_browser": {
+      "before_fix": "Observed QR decoding spinner while file chooser was open, without submission.",
+      "after_fix_initial": "No progress card; Analyze QR code disabled.",
+      "after_fix_chooser": "Choosing image label only; no analysis progress card.",
+      "after_fix_ready": "Synthetic QR image preview and enabled Analyze button; no analysis progress card.",
+      "after_fix_submitted": "Synthetic example.com QR completed with a Low Risk result and no stuck loader.",
+      "other_detectors": "Link, Email, and SMS each opened idle, remained idle during input, and returned completed results after explicit submission.",
+      "console_errors": 0,
+      "qr_ready_screenshot": "tmp/currentzero-loading-states-20261024/qr-ready.jpg"
+    },
+    "limits": [
+      "Cancellation, failure, retry, duplicate submission, and late completion cases were tested with controlled asynchronous fixtures, not induced against the production API.",
+      "Browser file-chooser automation cannot submit an empty file list to simulate Cancel; cancellation was verified by automated controller/widget tests.",
+      "An initial surrounding-test command included a nonexistent test filename. The corrected complete batch passed all 79 tests.",
+      "Existing non-blocking Cupertino font-family build warning remains.",
+      "Archive extraction reported harmless source/server timestamp skew. Checksums matched.",
+      "This is targeted loading-state regression coverage, not a claim that every feature in the app is bug-free.",
+      "The local preview bundle and local Docker-backed API were not restarted or used for browser acceptance."
+    ]
+  },
+  "deployment": {
+    "url": "https://currentzero.144-24-18-73.sslip.io/",
+    "frontend_only": true,
+    "backend_restarted": false,
+    "api_service": "active",
+    "caddy_service": "active",
+    "main_js_sha256": "1bdba26feb48ecd3ceb9cbf6d7445b63b9214c686c78a378ade85f1cdf8d6621",
+    "archive_sha256": "2b9e3fa0cc2689660435cf25d807ebdbf450f7addc7a73e147413519097a31a1",
+    "rollback_directory": "/srv/currentzero/web-before-loading-states-20261024",
+    "script": "tools/deploy/oracle/update-loading-states-20261024.sh",
+    "accounts_enabled": false,
+    "screenshot_ui_enabled": false
+  },
+  "privacy": {
+    "synthetic_inputs_only": true,
+    "submitted_destinations_visited": false,
+    "external_ai_calls": 0,
+    "credential_contents_read_or_logged": false,
+    "request_logging_or_privacy_settings_changed": false,
+    "existing_ssh_authentication_used": true
+  },
+  "git": {
+    "existing_unrelated_changes_preserved": true,
+    "commit_created": false,
+    "push_performed": false
+  }
+}

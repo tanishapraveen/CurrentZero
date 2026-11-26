@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.1.0",
+  "analysis_id": "00000000-0000-4000-8000-000000000002",
+  "input_type": "qr",
+  "status": "complete",
+  "stage": "content_classification",
+  "preliminary": false,
+  "content": {
+    "content_type": "url",
+    "summary": "A URL-like destination was decoded. HTTPS was assumed because the QR payload did not include a scheme.",
+    "payload_length": 30,
+    "scheme_assumed": true,
+    "website_address": {
+      "schema_version": "qr-website-address-1.0.0",
+      "address": "https://example.com/"
+    }
+  },
+  "url_analysis": {
+    "schema_version": "1.1.0",
+    "analysis_id": "00000000-0000-4000-8000-000000000001",
+    "input_type": "url",
+    "status": "complete",
+    "stage": "passive_analysis",
+    "preliminary": false,
+    "risk": {
+      "level": "low_risk"
+    },
+    "confidence": {
+      "level": "low",
+      "rationale": "Low confidence: the app only checked the link's wording and structure. It did not open the website, so this result cannot prove the destination is safe."
+    },
+    "suspicious_evidence": [],
+    "protective_evidence": [
+      {
+        "evidence_id": "https_transport",
+        "category": "url_structure",
+        "title": "The URL uses HTTPS",
+        "explanation": "HTTPS can protect traffic in transit. It does not prove who operates the destination or that the content is safe.",
+        "observed_value": "https",
+        "importance": "low",
+        "source": "passive_analysis",
+        "reliability": "high",
+        "user_provided": false,
+        "educational_concept": "safe_verification"
+      },
+      {
+        "evidence_id": "registered_domain_identified",
+        "category": "domain",
+        "title": "A registered domain was identified",
+        "explanation": "Separating the registered domain from its subdomains makes the destination easier to inspect. Identification is not a safety guarantee.",
+        "observed_value": "example.com",
+        "importance": "informational",
+        "source": "passive_analysis",
+        "reliability": "high",
+        "user_provided": false,
+        "educational_concept": "url_structure"
+      }
+    ],
+    "unavailable_checks": [
+      {
+        "check_id": "active_destination_inspection",
+        "title": "Active destination inspection",
+        "reason": "Disabled for V1. The server did not contact or browse the destination."
+      },
+      {
+        "check_id": "dns_and_network_location",
+        "title": "DNS and network-location checks",
+        "reason": "No DNS resolution or IP-location validation ran."
+      },
+      {
+        "check_id": "redirect_chain",
+        "title": "Redirect-chain checks",
+        "reason": "The passive analyzer did not follow redirects."
+      },
+      {
+        "check_id": "certificate_and_reputation",
+        "title": "Certificate, age, and reputation checks",
+        "reason": "No certificate, domain-age, or reputation provider was queried."
+      }
+    ],
+    "uncertainty": {
+      "summary": "This result is based on passive URL structure only and cannot establish that a destination is safe.",
+      "factors": [
+        "The server did not contact the destination or resolve its DNS.",
+        "No redirect, certificate, domain-age, or reputation check ran.",
+        "The deterministic development predictor is not trained or statistically calibrated.",
+        "Legitimate and harmful links can look similar."
+      ]
+    },
+    "recommended_action": {
+      "summary": "Treat this link carefully. No strong warning sign was found, but this does not prove safety.",
+      "steps": [
+        "Confirm that you expected the link and recognize the registered domain.",
+        "Use a known app or manually entered address for sensitive actions.",
+        "Stop if the destination asks for unexpected credentials or payment."
+      ]
+    },
+    "user_context_summary": null,
+    "model_version": "development-rule-predictor-1.0.0",
+    "feature_schema_version": "url-lexical-1.0.0",
+    "policy_version": "passive-url-policy-1.0.0",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z"
+  },
+  "unavailable_checks": [
+    {
+      "check_id": "qr_action_execution",
+      "title": "QR action execution",
+      "reason": "Actions encoded in a QR code are never executed."
+    }
+  ],
+  "uncertainty": {
+    "summary": "The QR image was decoded locally. The app did not follow its content.",
+    "factors": [
+      "QR decoding identifies encoded content, not the trustworthiness of its source.",
+      "No QR action was executed and the decoded payload was not externally verified."
+    ]
+  },
+  "recommended_action": {
+    "summary": "Treat this link carefully. No strong warning sign was found, but this does not prove safety.",
+    "steps": [
+      "Confirm that you expected the link and recognize the registered domain.",
+      "Use a known app or manually entered address for sensitive actions.",
+      "Stop if the destination asks for unexpected credentials or payment."
+    ]
+  },
+  "user_context_summary": null,
+  "decoder_version": "pillow-12.3.0+zxing-cpp-3.1.0",
+  "policy_version": "qr-content-policy-1.0.0",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z"
+}

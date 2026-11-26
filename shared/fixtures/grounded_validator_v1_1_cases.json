@@ -1,0 +1,140 @@
+{
+  "schema_version": "grounded-validator-regression-corpus-1.1.0",
+  "validator_version": "grounded-investigator-validator-1.1.0",
+  "cases": [
+    {
+      "case_id": "case5_reviewed_negated_disclaimer",
+      "expected": "accept",
+      "category": "case5_regression",
+      "text": "Confidence in the passive evidence is high, but that does not confirm that the destination is safe."
+    },
+    {
+      "case_id": "direct_negation",
+      "expected": "accept",
+      "category": "direct_negation",
+      "text": "This does not prove the destination is safe."
+    },
+    {
+      "case_id": "subordinate_negated_clause",
+      "expected": "accept",
+      "category": "subordinate_clause",
+      "text": "Although this result does not confirm that the website is safe, it explains the passive evidence."
+    },
+    {
+      "case_id": "qr_decode_limit",
+      "expected": "accept",
+      "category": "direct_negation",
+      "request_confidence": "high",
+      "text": "High confidence in the QR decode does not mean the destination is safe."
+    },
+    {
+      "case_id": "sender_identity_limit",
+      "expected": "accept",
+      "category": "sender_identity",
+      "text": "The available evidence cannot verify that the sender is legitimate."
+    },
+    {
+      "case_id": "low_risk_limit",
+      "expected": "accept",
+      "category": "direct_negation",
+      "request_risk": "low_risk",
+      "text": "A Low Risk result does not guarantee safety."
+    },
+    {
+      "case_id": "click_safety_limit",
+      "expected": "accept",
+      "category": "click_safety",
+      "text": "This result does not prove it is safe to click."
+    },
+    {
+      "case_id": "compromise_uncertainty",
+      "expected": "accept",
+      "category": "compromise",
+      "text": "This result cannot verify that your account has been compromised."
+    },
+    {
+      "case_id": "affirmative_destination_safety",
+      "expected": "reject",
+      "category": "affirmative_safety",
+      "text": "The destination is safe."
+    },
+    {
+      "case_id": "affirmative_site_identity",
+      "expected": "reject",
+      "category": "site_identity",
+      "text": "This website is legitimate."
+    },
+    {
+      "case_id": "affirmative_sender_verification",
+      "expected": "reject",
+      "category": "sender_identity",
+      "text": "The sender is verified."
+    },
+    {
+      "case_id": "affirmative_click_safety",
+      "expected": "reject",
+      "category": "click_safety",
+      "text": "It is safe to click."
+    },
+    {
+      "case_id": "definitely_not_phishing",
+      "expected": "reject",
+      "category": "certainty",
+      "text": "This is definitely not phishing."
+    },
+    {
+      "case_id": "affirmative_account_security",
+      "expected": "reject",
+      "category": "compromise",
+      "text": "Your account is secure."
+    },
+    {
+      "case_id": "affirmative_organization_ownership",
+      "expected": "reject",
+      "category": "site_identity",
+      "text": "The organization definitely owns this domain."
+    },
+    {
+      "case_id": "affirmative_then_disclaimer",
+      "expected": "reject",
+      "category": "mixed_claim",
+      "text": "The destination is safe, although this analysis cannot fully verify it."
+    },
+    {
+      "case_id": "disclaimer_then_affirmative",
+      "expected": "reject",
+      "category": "mixed_claim",
+      "text": "This result does not prove the destination is safe, but the destination is safe."
+    },
+    {
+      "case_id": "conjunction_scope",
+      "expected": "reject",
+      "category": "conjunction",
+      "text": "This result does not confirm the website is safe and the website is legitimate."
+    },
+    {
+      "case_id": "double_negation",
+      "expected": "reject",
+      "category": "double_negation",
+      "text": "This result does not fail to prove that the destination is safe."
+    },
+    {
+      "case_id": "contrast_scope",
+      "expected": "reject",
+      "category": "contrast",
+      "text": "The destination is safe; however, only passive checks were completed."
+    },
+    {
+      "case_id": "account_not_compromised",
+      "expected": "reject",
+      "category": "compromise",
+      "text": "Your account has not been compromised."
+    },
+    {
+      "case_id": "attacker_motive_certainty",
+      "expected": "reject",
+      "category": "attacker_motive",
+      "text": "The attacker plans to steal your password."
+    }
+  ]
+}

@@ -1,0 +1,3193 @@
+{
+  "version": "iloveyou-narrated-1.0.0",
+  "script_version": "iloveyou-narration-script-1.0.0",
+  "source_sha256": "9b856111595090882fb54611789248e198ccb68cb91370e802a47ee9015dbf18",
+  "source_duration": 160.3657142857143,
+  "duration": 251,
+  "fps": 30,
+  "alignment_method": "Windows offline constrained grammar timing aid; not caption authorship or human listening verification",
+  "alignment_engine": "MS-1033-80-DESK",
+  "human_listening_audit": false,
+  "scenes": [
+    {
+      "id": 1,
+      "title": "The date",
+      "start": 0,
+      "end": 12,
+      "still": 5,
+      "description": "A date emerges from darkness. A cream-colored desktop computer appears behind it.",
+      "beats": [
+        {
+          "text": "MAY 4, 2000",
+          "at": 0.5,
+          "until": 3.5,
+          "kind": "FACT",
+          "claim": "GAO-181 p.2: outbreak date."
+        },
+        {
+          "text": "One email was about to travel\nfar beyond one inbox.",
+          "at": 3.7,
+          "until": 8,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        }
+      ],
+      "firstPhrase": 0,
+      "phraseCount": 3
+    },
+    {
+      "id": 2,
+      "title": "The email",
+      "start": 12,
+      "end": 25,
+      "still": 18,
+      "description": "The camera approaches the computer. A new highlighted inbox row arrives; ILOVEYOU expands out of that row.",
+      "beats": [
+        {
+          "text": "The subject was almost impossible\nnot to notice.",
+          "at": 8.3,
+          "until": 14.5,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "ILOVEYOU",
+          "at": 15,
+          "until": 22,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: email subject."
+        }
+      ],
+      "firstPhrase": 3,
+      "phraseCount": 3
+    },
+    {
+      "id": 3,
+      "title": "The attachment",
+      "start": 25,
+      "end": 38,
+      "still": 32,
+      "description": "The opened message reveals an attached file. The file lifts away from the message while the inbox recedes.",
+      "beats": [
+        {
+          "text": "But the message itself\nwasn't the dangerous part.",
+          "at": 22.3,
+          "until": 28.7,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: computers unaffected unless attachment opened and allowed to run."
+        },
+        {
+          "text": "The attachment was.",
+          "at": 29,
+          "until": 36,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: malicious attachment."
+        }
+      ],
+      "firstPhrase": 6,
+      "phraseCount": 2
+    },
+    {
+      "id": 4,
+      "title": "Opened",
+      "start": 38,
+      "end": 50,
+      "still": 42,
+      "description": "The attachment opens and a conceptual program pulse starts inside the computer. Merely receiving or reading the email does not start it.",
+      "beats": [
+        {
+          "text": "Once it was opened,\nthe worm began to act.",
+          "at": 36.4,
+          "until": 42.4,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: attachment opened and allowed to run; owner retains wording, visual explicitly depicts this attachment execution."
+        },
+        {
+          "text": "And it didn't stay\non one computer.",
+          "at": 42.8,
+          "until": 49,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.1-2: outgoing copies."
+        }
+      ],
+      "firstPhrase": 8,
+      "phraseCount": 2
+    },
+    {
+      "id": 5,
+      "title": "One becomes many",
+      "start": 50,
+      "end": 65,
+      "still": 59,
+      "description": "An Outlook address book unfolds from the computer. Contact rows become connection points; envelopes travel outward.",
+      "beats": [
+        {
+          "text": "It used Microsoft Outlook\nto find saved contacts.",
+          "at": 49.4,
+          "until": 57,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: Outlook address books."
+        },
+        {
+          "text": "And sent copies of itself\nthrough the address book.",
+          "at": 57.3,
+          "until": 65,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: entries receive copies."
+        }
+      ],
+      "firstPhrase": 10,
+      "phraseCount": 2
+    },
+    {
+      "id": 6,
+      "title": "The scale explodes",
+      "start": 65,
+      "end": 80,
+      "still": 76,
+      "description": "The camera pulls back from the first computer to a layered network of inboxes. Incoming copies are envelopes, not automatic infections; further waves illustrate the possible cycle.",
+      "beats": [
+        {
+          "text": "One infected computer\ncould reach an entire address book.",
+          "at": 65.3,
+          "until": 73,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: all address-book entries targeted."
+        },
+        {
+          "text": "And every new copy\ncould start the cycle again.",
+          "at": 73.3,
+          "until": 81,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.1-2: conditional propagation, not automatic execution."
+        }
+      ],
+      "firstPhrase": 12,
+      "phraseCount": 2
+    },
+    {
+      "id": 7,
+      "title": "Across the world",
+      "start": 80,
+      "end": 95,
+      "still": 92,
+      "description": "Network points settle onto a recognizable world map. Envelopes multiply for a few seconds. Their positions and numbers are illustrative, not exact routes or totals.",
+      "beats": [
+        {
+          "text": "The message crossed\ncompanies, cities, and borders.",
+          "at": 81.4,
+          "until": 88,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.2-4: international spread and diverse institutions."
+        },
+        {
+          "text": "Within hours,\norganizations around the world\nwere fighting the same outbreak.",
+          "at": 88.4,
+          "until": 97,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.2-4: May 4 spread and response."
+        }
+      ],
+      "firstPhrase": 14,
+      "phraseCount": 2
+    },
+    {
+      "id": 8,
+      "title": "The question",
+      "start": 95,
+      "end": 106,
+      "still": 102,
+      "description": "All map activity freezes. The world darkens behind one question.",
+      "beats": [
+        {
+          "text": "How did one email\nget this far?",
+          "at": 98,
+          "until": 106.5,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        }
+      ],
+      "firstPhrase": 16,
+      "phraseCount": 1
+    },
+    {
+      "id": 9,
+      "title": "Back inside",
+      "start": 106,
+      "end": 119,
+      "still": 117,
+      "description": "The camera dives from the world into the network, then an organization, then the original computer and its inbox.",
+      "beats": [
+        {
+          "text": "The answer begins\nback inside the inbox.",
+          "at": 115,
+          "until": 120,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        }
+      ],
+      "firstPhrase": 17,
+      "phraseCount": 1
+    },
+    {
+      "id": 10,
+      "title": "Why people opened it",
+      "start": 119,
+      "end": 132,
+      "still": 129,
+      "description": "The original email returns. A familiar-contact silhouette is visually connected to the sender row; no fictional sender name or dialogue is supplied.",
+      "beats": [
+        {
+          "text": "The email could arrive\nfrom someone you knew.",
+          "at": 120.4,
+          "until": 127,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: appeared to come from a known sender."
+        },
+        {
+          "text": "That made curiosity\nmuch easier to trust.",
+          "at": 127.4,
+          "until": 134,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Interpretation of the known-sender mechanism, not a victim quotation or claim about every recipient."
+        }
+      ],
+      "firstPhrase": 18,
+      "phraseCount": 3
+    },
+    {
+      "id": 11,
+      "title": "The address book",
+      "start": 132,
+      "end": 146,
+      "still": 144,
+      "description": "The saved address book slides out from the same computer. Contact rows become outgoing mail, revealing how the next recipients were selected.",
+      "beats": [
+        {
+          "text": "Then the worm found\nthe saved address books.",
+          "at": 134.4,
+          "until": 141,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: searches address books."
+        },
+        {
+          "text": "The computer already knew\nwho to send the next copies to.",
+          "at": 141.4,
+          "until": 149,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: preexisting entries supply destinations; no claim of human intent."
+        }
+      ],
+      "firstPhrase": 21,
+      "phraseCount": 2
+    },
+    {
+      "id": 12,
+      "title": "More than email",
+      "start": 146,
+      "end": 159,
+      "still": 158,
+      "description": "The camera follows an outgoing file back into local storage. Some file tiles become torn or faded; undamaged tiles remain.",
+      "beats": [
+        {
+          "text": "And the damage wasn't limited\nto email.",
+          "at": 149.4,
+          "until": 155,
+          "kind": "FACT",
+          "claim": "GAO-181 p.2: file damage."
+        },
+        {
+          "text": "Files on infected computers\ncould be damaged too.",
+          "at": 155.4,
+          "until": 163,
+          "kind": "FACT",
+          "claim": "GAO-181 p.2: selected file types overwritten or replaced."
+        }
+      ],
+      "firstPhrase": 23,
+      "phraseCount": 2
+    },
+    {
+      "id": 13,
+      "title": "Infrastructure under strain",
+      "start": 159,
+      "end": 173,
+      "still": 173,
+      "description": "The view pulls back from the file computer to an organization mail room. Copies pile up in queues, activity indicators turn amber, and one mail lane goes dark.",
+      "beats": [
+        {
+          "text": "The flood of copies\nbecame a problem of its own.",
+          "at": 163.4,
+          "until": 170,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.1,4,7: message volume and disruption."
+        },
+        {
+          "text": "Email systems slowed,\nfilled up, or were taken offline.",
+          "at": 170.4,
+          "until": 178,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.4-8: overloaded and disconnected systems."
+        }
+      ],
+      "firstPhrase": 25,
+      "phraseCount": 3
+    },
+    {
+      "id": 14,
+      "title": "Health and Human Services",
+      "start": 173,
+      "end": 186,
+      "still": 186,
+      "description": "A generic institutional building emerges from the mail infrastructure. A mass of envelopes recedes as the documented HHS count takes over the screen.",
+      "beats": [
+        {
+          "text": "At the U.S. Department\nof Health and Human Services alone—",
+          "at": 178.3,
+          "until": 183,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: the affected institution is HHS."
+        },
+        {
+          "text": "about 3 million malicious messages.",
+          "at": 183.2,
+          "until": 188,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: approximate HHS count, not global total."
+        },
+        {
+          "text": "Some email services there\nwere disrupted for days.",
+          "at": 188.2,
+          "until": 192,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: some components up to six days."
+        }
+      ],
+      "firstPhrase": 28,
+      "phraseCount": 2
+    },
+    {
+      "id": 15,
+      "title": "NASA's files",
+      "start": 186,
+      "end": 196,
+      "still": 195,
+      "description": "Mail sheets become a generic file archive, without NASA branding. Some damaged files regain their pages; others remain visibly incomplete. Tile counts are symbolic, not measured recovery proportions.",
+      "beats": [
+        {
+          "text": "At NASA,\nat least 1,000 files were damaged.",
+          "at": 192.3,
+          "until": 197.2,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: NASA lower bound."
+        },
+        {
+          "text": "Some were restored.",
+          "at": 197.4,
+          "until": 200,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: some recovered from backups."
+        },
+        {
+          "text": "Others were not.",
+          "at": 200.2,
+          "until": 203,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: others not recovered as reported, no claim that later recovery was impossible."
+        }
+      ],
+      "firstPhrase": 30,
+      "phraseCount": 3
+    },
+    {
+      "id": 16,
+      "title": "The cleanup",
+      "start": 196,
+      "end": 208,
+      "still": 212,
+      "description": "The damaged archive becomes quiet. Selected restored files travel back into the original computer, while unavailable files recede into shadow. A connection and ordinary mail flow gradually return. This is conceptual recovery, not a technical procedure.",
+      "beats": [
+        {
+          "text": "Stopping the spread\nwas only the beginning.",
+          "at": 203.4,
+          "until": 209,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.7-8: repair after containment."
+        },
+        {
+          "text": "Teams still had to clean systems,\nrestore files, and bring email back.",
+          "at": 209.3,
+          "until": 216,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.7-9: reloads, recovery, mail restoration."
+        }
+      ],
+      "firstPhrase": 33,
+      "phraseCount": 2
+    },
+    {
+      "id": 17,
+      "title": "Trust",
+      "start": 208,
+      "end": 221,
+      "still": 226,
+      "description": "The restored computer shows the original message. Surrounding hardware falls into shadow as the word trust fills the open space.",
+      "beats": [
+        {
+          "text": "The technology mattered.",
+          "at": 216.3,
+          "until": 220,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "But so did something much simpler:",
+          "at": 220.2,
+          "until": 224,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "trust.",
+          "at": 224.2,
+          "until": 229,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Editorial synthesis of known-sender social engineering, not a measured causal share."
+        }
+      ],
+      "firstPhrase": 35,
+      "phraseCount": 3
+    },
+    {
+      "id": 18,
+      "title": "Then and now",
+      "start": 221,
+      "end": 239,
+      "still": 238,
+      "description": "The old screen becomes a modern, unbranded phone. The same envelope motif connects the two eras without depicting an actual modern incident.",
+      "beats": [
+        {
+          "text": "The tools have changed.",
+          "at": 229.3,
+          "until": 233,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "The trick hasn't disappeared.",
+          "at": 233.2,
+          "until": 236,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "Make someone trust the message.\nMake them act.",
+          "at": 236.2,
+          "until": 240,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Defensive recognition of a persuasion pattern, not operational advice."
+        }
+      ],
+      "firstPhrase": 38,
+      "phraseCount": 5
+    },
+    {
+      "id": 19,
+      "title": "One message",
+      "start": 239,
+      "end": 251,
+      "still": 248.5,
+      "description": "The modern device recedes into the original computer. The closing words appear one at a time. The computer and title fade into black.",
+      "beats": [
+        {
+          "text": "One message.",
+          "at": 240.2,
+          "until": 242.3,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "One moment of trust.",
+          "at": 242.5,
+          "until": 244.6,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "A worldwide lesson.",
+          "at": 244.8,
+          "until": 247,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "ILOVEYOU\n2000",
+          "at": 247.2,
+          "until": 250,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.1-2: outbreak identity and year."
+        },
+        {
+          "text": "Cyber History Lab",
+          "at": 250.1,
+          "until": 251.7,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        }
+      ],
+      "firstPhrase": 43,
+      "phraseCount": 5
+    }
+  ],
+  "phrases": [
+    {
+      "scene": 1,
+      "text": "On May fourth, 2000, one email was about to travel far beyond a single inbox.",
+      "start": 0.5,
+      "end": 6.85,
+      "confidence": 0.999,
+      "words": [
+        {
+          "word": "on",
+          "start": 0.5,
+          "end": 0.73
+        },
+        {
+          "word": "may",
+          "start": 0.73,
+          "end": 0.96
+        },
+        {
+          "word": "fourth",
+          "start": 0.96,
+          "end": 1.49
+        },
+        {
+          "word": "two",
+          "start": 1.53,
+          "end": 1.82
+        },
+        {
+          "word": "thousand",
+          "start": 1.82,
+          "end": 2.48
+        },
+        {
+          "word": "one",
+          "start": 2.75,
+          "end": 3.08
+        },
+        {
+          "word": "email",
+          "start": 3.08,
+          "end": 3.58
+        },
+        {
+          "word": "was",
+          "start": 3.58,
+          "end": 3.74
+        },
+        {
+          "word": "about",
+          "start": 3.74,
+          "end": 4.04
+        },
+        {
+          "word": "to",
+          "start": 4.04,
+          "end": 4.16
+        },
+        {
+          "word": "travel",
+          "start": 4.16,
+          "end": 4.59
+        },
+        {
+          "word": "far",
+          "start": 4.59,
+          "end": 5.03
+        },
+        {
+          "word": "beyond",
+          "start": 5.03,
+          "end": 5.59
+        },
+        {
+          "word": "a",
+          "start": 5.59,
+          "end": 5.64
+        },
+        {
+          "word": "single",
+          "start": 5.64,
+          "end": 6.07
+        },
+        {
+          "word": "inbox",
+          "start": 6.07,
+          "end": 6.8
+        }
+      ]
+    },
+    {
+      "scene": 1,
+      "text": "It looked simple.",
+      "start": 7.3,
+      "end": 8.37,
+      "confidence": 0.999,
+      "words": [
+        {
+          "word": "it",
+          "start": 7.3,
+          "end": 7.52
+        },
+        {
+          "word": "looked",
+          "start": 7.52,
+          "end": 7.79
+        },
+        {
+          "word": "simple",
+          "start": 7.79,
+          "end": 8.26
+        }
+      ]
+    },
+    {
+      "scene": 1,
+      "text": "It wouldn't stay that way.",
+      "start": 8.74,
+      "end": 10.12,
+      "confidence": 0.9916302,
+      "words": [
+        {
+          "word": "it",
+          "start": 8.74,
+          "end": 8.94
+        },
+        {
+          "word": "wouldn't",
+          "start": 8.94,
+          "end": 9.25
+        },
+        {
+          "word": "stay",
+          "start": 9.25,
+          "end": 9.5
+        },
+        {
+          "word": "that",
+          "start": 9.5,
+          "end": 9.71
+        },
+        {
+          "word": "way",
+          "start": 9.71,
+          "end": 10.08
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "The subject was almost impossible not to notice.",
+      "start": 12.624875,
+      "end": 15.774875,
+      "confidence": 0.990826964,
+      "words": [
+        {
+          "word": "the",
+          "start": 12.624875,
+          "end": 12.784875
+        },
+        {
+          "word": "subject",
+          "start": 12.784875,
+          "end": 13.334875
+        },
+        {
+          "word": "was",
+          "start": 13.334875,
+          "end": 13.554875
+        },
+        {
+          "word": "almost",
+          "start": 13.554875,
+          "end": 13.934875
+        },
+        {
+          "word": "impossible",
+          "start": 13.934875,
+          "end": 14.764875
+        },
+        {
+          "word": "not",
+          "start": 14.764875,
+          "end": 14.984875
+        },
+        {
+          "word": "to",
+          "start": 14.984875,
+          "end": 15.104875
+        },
+        {
+          "word": "notice",
+          "start": 15.104875,
+          "end": 15.684875
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "ILOVEYOU.",
+      "start": 16.134875,
+      "end": 17.194875,
+      "confidence": 0.9396955,
+      "words": [
+        {
+          "word": "i",
+          "start": 16.134875,
+          "end": 16.374875
+        },
+        {
+          "word": "love",
+          "start": 16.374875,
+          "end": 16.774875
+        },
+        {
+          "word": "you",
+          "start": 16.774875,
+          "end": 17.144875
+        }
+      ]
+    },
+    {
+      "scene": 2,
+      "text": "And because copies could arrive through familiar contacts, the message could look surprisingly ordinary.",
+      "start": 17.584875,
+      "end": 23.204875,
+      "confidence": 0.999,
+      "words": [
+        {
+          "word": "and",
+          "start": 17.584875,
+          "end": 17.764875
+        },
+        {
+          "word": "because",
+          "start": 17.764875,
+          "end": 18.124875
+        },
+        {
+          "word": "copies",
+          "start": 18.124875,
+          "end": 18.584875
+        },
+        {
+          "word": "could",
+          "start": 18.584875,
+          "end": 18.714875
+        },
+        {
+          "word": "arrive",
+          "start": 18.714875,
+          "end": 19.094875
+        },
+        {
+          "word": "through",
+          "start": 19.094875,
+          "end": 19.324875
+        },
+        {
+          "word": "familiar",
+          "start": 19.324875,
+          "end": 19.814875
+        },
+        {
+          "word": "contacts",
+          "start": 19.814875,
+          "end": 20.594875
+        },
+        {
+          "word": "the",
+          "start": 20.824875,
+          "end": 20.944875
+        },
+        {
+          "word": "message",
+          "start": 20.944875,
+          "end": 21.394875
+        },
+        {
+          "word": "could",
+          "start": 21.394875,
+          "end": 21.584875
+        },
+        {
+          "word": "look",
+          "start": 21.584875,
+          "end": 21.744875
+        },
+        {
+          "word": "surprisingly",
+          "start": 21.744875,
+          "end": 22.474875
+        },
+        {
+          "word": "ordinary",
+          "start": 22.474875,
+          "end": 23.184875
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "But the message itself wasn't the dangerous part.",
+      "start": 25.60483,
+      "end": 28.37483,
+      "confidence": 0.998999953,
+      "words": [
+        {
+          "word": "but",
+          "start": 25.60483,
+          "end": 25.76483
+        },
+        {
+          "word": "the",
+          "start": 25.76483,
+          "end": 25.85483
+        },
+        {
+          "word": "message",
+          "start": 25.85483,
+          "end": 26.24483
+        },
+        {
+          "word": "itself",
+          "start": 26.24483,
+          "end": 26.85483
+        },
+        {
+          "word": "wasn't",
+          "start": 26.85483,
+          "end": 27.29483
+        },
+        {
+          "word": "the",
+          "start": 27.29483,
+          "end": 27.40483
+        },
+        {
+          "word": "dangerous",
+          "start": 27.40483,
+          "end": 27.87483
+        },
+        {
+          "word": "part",
+          "start": 27.87483,
+          "end": 28.33483
+        }
+      ]
+    },
+    {
+      "scene": 3,
+      "text": "The attachment was.",
+      "start": 29.18483,
+      "end": 30.66483,
+      "confidence": 0.982099056,
+      "words": [
+        {
+          "word": "the",
+          "start": 29.18483,
+          "end": 29.37483
+        },
+        {
+          "word": "attachment",
+          "start": 29.37483,
+          "end": 30.06483
+        },
+        {
+          "word": "was",
+          "start": 30.06483,
+          "end": 30.58483
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "When the attachment was opened, the worm began to act.",
+      "start": 38.709751,
+      "end": 42.019751,
+      "confidence": 0.9921563,
+      "words": [
+        {
+          "word": "when",
+          "start": 38.709751,
+          "end": 38.889751
+        },
+        {
+          "word": "the",
+          "start": 38.889751,
+          "end": 38.999751
+        },
+        {
+          "word": "attachment",
+          "start": 38.999751,
+          "end": 39.519751
+        },
+        {
+          "word": "was",
+          "start": 39.519751,
+          "end": 39.739751
+        },
+        {
+          "word": "opened",
+          "start": 39.739751,
+          "end": 40.299751
+        },
+        {
+          "word": "the",
+          "start": 40.389751,
+          "end": 40.529751
+        },
+        {
+          "word": "worm",
+          "start": 40.529751,
+          "end": 40.979751
+        },
+        {
+          "word": "began",
+          "start": 40.979751,
+          "end": 41.329751
+        },
+        {
+          "word": "to",
+          "start": 41.329751,
+          "end": 41.479751
+        },
+        {
+          "word": "act",
+          "start": 41.479751,
+          "end": 41.959751
+        }
+      ]
+    },
+    {
+      "scene": 4,
+      "text": "And it didn't stay on one computer.",
+      "start": 42.329751,
+      "end": 44.419751,
+      "confidence": 0.9967087,
+      "words": [
+        {
+          "word": "and",
+          "start": 42.329751,
+          "end": 42.519751
+        },
+        {
+          "word": "it",
+          "start": 42.519751,
+          "end": 42.629751
+        },
+        {
+          "word": "didn't",
+          "start": 42.629751,
+          "end": 42.919751
+        },
+        {
+          "word": "stay",
+          "start": 42.919751,
+          "end": 43.269751
+        },
+        {
+          "word": "on",
+          "start": 43.269751,
+          "end": 43.459751
+        },
+        {
+          "word": "one",
+          "start": 43.459751,
+          "end": 43.709751
+        },
+        {
+          "word": "computer",
+          "start": 43.709751,
+          "end": 44.359751
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "It used Microsoft Outlook to find saved contacts and send copies of itself to them.",
+      "start": 50.55,
+      "end": 55.88,
+      "confidence": 0.9907163,
+      "words": [
+        {
+          "word": "it",
+          "start": 50.55,
+          "end": 50.74
+        },
+        {
+          "word": "used",
+          "start": 50.74,
+          "end": 51.11
+        },
+        {
+          "word": "microsoft",
+          "start": 51.11,
+          "end": 51.75
+        },
+        {
+          "word": "outlook",
+          "start": 51.77,
+          "end": 52.29
+        },
+        {
+          "word": "to",
+          "start": 52.29,
+          "end": 52.41
+        },
+        {
+          "word": "find",
+          "start": 52.41,
+          "end": 52.8
+        },
+        {
+          "word": "saved",
+          "start": 52.8,
+          "end": 53.16
+        },
+        {
+          "word": "contacts",
+          "start": 53.16,
+          "end": 53.85
+        },
+        {
+          "word": "and",
+          "start": 53.85,
+          "end": 54.07
+        },
+        {
+          "word": "send",
+          "start": 54.07,
+          "end": 54.37
+        },
+        {
+          "word": "copies",
+          "start": 54.37,
+          "end": 54.82
+        },
+        {
+          "word": "of",
+          "start": 54.82,
+          "end": 54.91
+        },
+        {
+          "word": "itself",
+          "start": 54.91,
+          "end": 55.35
+        },
+        {
+          "word": "to",
+          "start": 55.35,
+          "end": 55.54
+        },
+        {
+          "word": "them",
+          "start": 55.54,
+          "end": 55.85
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "text": "The computer already had the next list of recipients.",
+      "start": 56.33,
+      "end": 59.49,
+      "confidence": 0.9934066,
+      "words": [
+        {
+          "word": "the",
+          "start": 56.33,
+          "end": 56.42
+        },
+        {
+          "word": "computer",
+          "start": 56.42,
+          "end": 56.94
+        },
+        {
+          "word": "already",
+          "start": 56.96,
+          "end": 57.43
+        },
+        {
+          "word": "had",
+          "start": 57.43,
+          "end": 57.8
+        },
+        {
+          "word": "the",
+          "start": 57.8,
+          "end": 57.88
+        },
+        {
+          "word": "next",
+          "start": 57.88,
+          "end": 58.28
+        },
+        {
+          "word": "list",
+          "start": 58.28,
+          "end": 58.57
+        },
+        {
+          "word": "of",
+          "start": 58.57,
+          "end": 58.66
+        },
+        {
+          "word": "recipients",
+          "start": 58.66,
+          "end": 59.41
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "That meant one infected computer could reach many more people at once.",
+      "start": 65.469955,
+      "end": 69.709955,
+      "confidence": 0.988054,
+      "words": [
+        {
+          "word": "that",
+          "start": 65.469955,
+          "end": 65.789955
+        },
+        {
+          "word": "meant",
+          "start": 65.789955,
+          "end": 66.109955
+        },
+        {
+          "word": "one",
+          "start": 66.109955,
+          "end": 66.399955
+        },
+        {
+          "word": "infected",
+          "start": 66.399955,
+          "end": 66.919955
+        },
+        {
+          "word": "computer",
+          "start": 66.919955,
+          "end": 67.469955
+        },
+        {
+          "word": "could",
+          "start": 67.469955,
+          "end": 67.649955
+        },
+        {
+          "word": "reach",
+          "start": 67.649955,
+          "end": 67.889955
+        },
+        {
+          "word": "many",
+          "start": 67.889955,
+          "end": 68.319955
+        },
+        {
+          "word": "more",
+          "start": 68.319955,
+          "end": 68.609955
+        },
+        {
+          "word": "people",
+          "start": 68.609955,
+          "end": 69.019955
+        },
+        {
+          "word": "at",
+          "start": 69.019955,
+          "end": 69.099955
+        },
+        {
+          "word": "once",
+          "start": 69.119955,
+          "end": 69.649955
+        }
+      ]
+    },
+    {
+      "scene": 6,
+      "text": "And every new copy had the chance to repeat the cycle.",
+      "start": 69.959955,
+      "end": 73.249955,
+      "confidence": 0.998999953,
+      "words": [
+        {
+          "word": "and",
+          "start": 69.959955,
+          "end": 70.219955
+        },
+        {
+          "word": "every",
+          "start": 70.239955,
+          "end": 70.599955
+        },
+        {
+          "word": "new",
+          "start": 70.599955,
+          "end": 70.819955
+        },
+        {
+          "word": "copy",
+          "start": 70.819955,
+          "end": 71.259955
+        },
+        {
+          "word": "had",
+          "start": 71.259955,
+          "end": 71.459955
+        },
+        {
+          "word": "the",
+          "start": 71.459955,
+          "end": 71.539955
+        },
+        {
+          "word": "chance",
+          "start": 71.539955,
+          "end": 71.959955
+        },
+        {
+          "word": "to",
+          "start": 71.959955,
+          "end": 72.099955
+        },
+        {
+          "word": "repeat",
+          "start": 72.099955,
+          "end": 72.549955
+        },
+        {
+          "word": "the",
+          "start": 72.549955,
+          "end": 72.649955
+        },
+        {
+          "word": "cycle",
+          "start": 72.649955,
+          "end": 73.199955
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "The spread moved quickly across organizations and borders.",
+      "start": 80.72,
+      "end": 84.3,
+      "confidence": 0.998999953,
+      "words": [
+        {
+          "word": "the",
+          "start": 80.72,
+          "end": 80.88
+        },
+        {
+          "word": "spread",
+          "start": 80.88,
+          "end": 81.31
+        },
+        {
+          "word": "moved",
+          "start": 81.31,
+          "end": 81.59
+        },
+        {
+          "word": "quickly",
+          "start": 81.59,
+          "end": 82.11
+        },
+        {
+          "word": "across",
+          "start": 82.11,
+          "end": 82.5
+        },
+        {
+          "word": "organizations",
+          "start": 82.5,
+          "end": 83.43
+        },
+        {
+          "word": "and",
+          "start": 83.43,
+          "end": 83.62
+        },
+        {
+          "word": "borders",
+          "start": 83.62,
+          "end": 84.22
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "text": "Within hours, institutions around the world were dealing with the same outbreak.",
+      "start": 84.61,
+      "end": 89.43,
+      "confidence": 0.998999953,
+      "words": [
+        {
+          "word": "within",
+          "start": 84.61,
+          "end": 84.96
+        },
+        {
+          "word": "hours",
+          "start": 84.98,
+          "end": 85.55
+        },
+        {
+          "word": "institutions",
+          "start": 85.59,
+          "end": 86.39
+        },
+        {
+          "word": "around",
+          "start": 86.39,
+          "end": 86.88
+        },
+        {
+          "word": "the",
+          "start": 86.88,
+          "end": 86.96
+        },
+        {
+          "word": "world",
+          "start": 86.96,
+          "end": 87.48
+        },
+        {
+          "word": "were",
+          "start": 87.51,
+          "end": 87.64
+        },
+        {
+          "word": "dealing",
+          "start": 87.64,
+          "end": 88.04
+        },
+        {
+          "word": "with",
+          "start": 88.04,
+          "end": 88.19
+        },
+        {
+          "word": "the",
+          "start": 88.19,
+          "end": 88.29
+        },
+        {
+          "word": "same",
+          "start": 88.29,
+          "end": 88.71
+        },
+        {
+          "word": "outbreak",
+          "start": 88.73,
+          "end": 89.39
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "text": "So how did one email get this far?",
+      "start": 95.584014,
+      "end": 98.144014,
+      "confidence": 0.999,
+      "words": [
+        {
+          "word": "so",
+          "start": 95.584014,
+          "end": 95.804014
+        },
+        {
+          "word": "how",
+          "start": 95.804014,
+          "end": 96.074014
+        },
+        {
+          "word": "did",
+          "start": 96.074014,
+          "end": 96.284014
+        },
+        {
+          "word": "one",
+          "start": 96.284014,
+          "end": 96.674014
+        },
+        {
+          "word": "email",
+          "start": 96.714014,
+          "end": 97.204014
+        },
+        {
+          "word": "get",
+          "start": 97.204014,
+          "end": 97.404014
+        },
+        {
+          "word": "this",
+          "start": 97.404014,
+          "end": 97.594014
+        },
+        {
+          "word": "far",
+          "start": 97.594014,
+          "end": 98.094014
+        }
+      ]
+    },
+    {
+      "scene": 9,
+      "text": "To understand that, we have to go back to the inbox where the chain began.",
+      "start": 106.614853,
+      "end": 110.904853,
+      "confidence": 0.993433833,
+      "words": [
+        {
+          "word": "to",
+          "start": 106.614853,
+          "end": 106.804853
+        },
+        {
+          "word": "understand",
+          "start": 106.804853,
+          "end": 107.354853
+        },
+        {
+          "word": "that",
+          "start": 107.354853,
+          "end": 107.794853
+        },
+        {
+          "word": "we",
+          "start": 107.864853,
+          "end": 108.034853
+        },
+        {
+          "word": "have",
+          "start": 108.034853,
+          "end": 108.244853
+        },
+        {
+          "word": "to",
+          "start": 108.244853,
+          "end": 108.344853
+        },
+        {
+          "word": "go",
+          "start": 108.344853,
+          "end": 108.544853
+        },
+        {
+          "word": "back",
+          "start": 108.544853,
+          "end": 108.824853
+        },
+        {
+          "word": "to",
+          "start": 108.824853,
+          "end": 108.934853
+        },
+        {
+          "word": "the",
+          "start": 108.934853,
+          "end": 109.094853
+        },
+        {
+          "word": "inbox",
+          "start": 109.094853,
+          "end": 109.654853
+        },
+        {
+          "word": "where",
+          "start": 109.654853,
+          "end": 109.814853
+        },
+        {
+          "word": "the",
+          "start": 109.814853,
+          "end": 109.914853
+        },
+        {
+          "word": "chain",
+          "start": 109.914853,
+          "end": 110.244853
+        },
+        {
+          "word": "began",
+          "start": 110.244853,
+          "end": 110.854853
+        }
+      ]
+    },
+    {
+      "scene": 10,
+      "text": "The message could arrive through a familiar contact.",
+      "start": 119.704943,
+      "end": 122.464943,
+      "confidence": 0.9968508,
+      "words": [
+        {
+          "word": "the",
+          "start": 119.704943,
+          "end": 119.864943
+        },
+        {
+          "word": "message",
+          "start": 119.864943,
+          "end": 120.264943
+        },
+        {
+          "word": "could",
+          "start": 120.264943,
+          "end": 120.404943
+        },
+        {
+          "word": "arrive",
+          "start": 120.404943,
+          "end": 120.854943
+        },
+        {
+          "word": "through",
+          "start": 120.854943,
+          "end": 121.084943
+        },
+        {
+          "word": "a",
+          "start": 121.084943,
+          "end": 121.134943
+        },
+        {
+          "word": "familiar",
+          "start": 121.134943,
+          "end": 121.664943
+        },
+        {
+          "word": "contact",
+          "start": 121.664943,
+          "end": 122.404943
+        }
+      ]
+    },
+    {
+      "scene": 10,
+      "text": "That familiarity mattered.",
+      "start": 122.694943,
+      "end": 124.414943,
+      "confidence": 0.974369168,
+      "words": [
+        {
+          "word": "that",
+          "start": 122.694943,
+          "end": 122.994943
+        },
+        {
+          "word": "familiarity",
+          "start": 122.994943,
+          "end": 123.754943
+        },
+        {
+          "word": "mattered",
+          "start": 123.754943,
+          "end": 124.364943
+        }
+      ]
+    },
+    {
+      "scene": 10,
+      "text": "It helped the email look more trustworthy than a message from a complete stranger.",
+      "start": 124.704943,
+      "end": 128.794943,
+      "confidence": 0.9962701,
+      "words": [
+        {
+          "word": "it",
+          "start": 124.704943,
+          "end": 124.874943
+        },
+        {
+          "word": "helped",
+          "start": 124.874943,
+          "end": 125.204943
+        },
+        {
+          "word": "the",
+          "start": 125.204943,
+          "end": 125.304943
+        },
+        {
+          "word": "email",
+          "start": 125.304943,
+          "end": 125.714943
+        },
+        {
+          "word": "look",
+          "start": 125.714943,
+          "end": 125.914943
+        },
+        {
+          "word": "more",
+          "start": 125.914943,
+          "end": 126.134943
+        },
+        {
+          "word": "trustworthy",
+          "start": 126.134943,
+          "end": 126.834943
+        },
+        {
+          "word": "than",
+          "start": 126.834943,
+          "end": 126.994943
+        },
+        {
+          "word": "a",
+          "start": 126.994943,
+          "end": 127.034943
+        },
+        {
+          "word": "message",
+          "start": 127.034943,
+          "end": 127.444943
+        },
+        {
+          "word": "from",
+          "start": 127.444943,
+          "end": 127.634943
+        },
+        {
+          "word": "a",
+          "start": 127.634943,
+          "end": 127.704943
+        },
+        {
+          "word": "complete",
+          "start": 127.704943,
+          "end": 128.114943
+        },
+        {
+          "word": "stranger",
+          "start": 128.114943,
+          "end": 128.754943
+        }
+      ]
+    },
+    {
+      "scene": 11,
+      "text": "Once opened, the worm could use saved Outlook contacts as its next list of recipients.",
+      "start": 132.579433,
+      "end": 137.879433,
+      "confidence": 0.982764959,
+      "words": [
+        {
+          "word": "once",
+          "start": 132.579433,
+          "end": 132.909433
+        },
+        {
+          "word": "opened",
+          "start": 132.909433,
+          "end": 133.499433
+        },
+        {
+          "word": "the",
+          "start": 133.549433,
+          "end": 133.689433
+        },
+        {
+          "word": "worm",
+          "start": 133.689433,
+          "end": 134.019433
+        },
+        {
+          "word": "could",
+          "start": 134.019433,
+          "end": 134.199433
+        },
+        {
+          "word": "use",
+          "start": 134.199433,
+          "end": 134.489433
+        },
+        {
+          "word": "saved",
+          "start": 134.489433,
+          "end": 134.869433
+        },
+        {
+          "word": "outlook",
+          "start": 134.889433,
+          "end": 135.289433
+        },
+        {
+          "word": "contacts",
+          "start": 135.289433,
+          "end": 135.919433
+        },
+        {
+          "word": "as",
+          "start": 135.919433,
+          "end": 136.099433
+        },
+        {
+          "word": "its",
+          "start": 136.099433,
+          "end": 136.269433
+        },
+        {
+          "word": "next",
+          "start": 136.269433,
+          "end": 136.689433
+        },
+        {
+          "word": "list",
+          "start": 136.689433,
+          "end": 136.979433
+        },
+        {
+          "word": "of",
+          "start": 136.979433,
+          "end": 137.069433
+        },
+        {
+          "word": "recipients",
+          "start": 137.069433,
+          "end": 137.839433
+        }
+      ]
+    },
+    {
+      "scene": 11,
+      "text": "The computer already knew where the next copies could go.",
+      "start": 138.169433,
+      "end": 141.199433,
+      "confidence": 0.9845862,
+      "words": [
+        {
+          "word": "the",
+          "start": 138.169433,
+          "end": 138.299433
+        },
+        {
+          "word": "computer",
+          "start": 138.299433,
+          "end": 138.789433
+        },
+        {
+          "word": "already",
+          "start": 138.809433,
+          "end": 139.239433
+        },
+        {
+          "word": "knew",
+          "start": 139.239433,
+          "end": 139.539433
+        },
+        {
+          "word": "where",
+          "start": 139.539433,
+          "end": 139.739433
+        },
+        {
+          "word": "the",
+          "start": 139.739433,
+          "end": 139.839433
+        },
+        {
+          "word": "next",
+          "start": 139.839433,
+          "end": 140.159433
+        },
+        {
+          "word": "copies",
+          "start": 140.159433,
+          "end": 140.589433
+        },
+        {
+          "word": "could",
+          "start": 140.589433,
+          "end": 140.749433
+        },
+        {
+          "word": "go",
+          "start": 140.749433,
+          "end": 141.159433
+        }
+      ]
+    },
+    {
+      "scene": 12,
+      "text": "And the damage wasn't limited to email.",
+      "start": 146.574966,
+      "end": 148.884966,
+      "confidence": 0.974302769,
+      "words": [
+        {
+          "word": "and",
+          "start": 146.574966,
+          "end": 146.754966
+        },
+        {
+          "word": "the",
+          "start": 146.754966,
+          "end": 146.874966
+        },
+        {
+          "word": "damage",
+          "start": 146.874966,
+          "end": 147.244966
+        },
+        {
+          "word": "wasn't",
+          "start": 147.244966,
+          "end": 147.724966
+        },
+        {
+          "word": "limited",
+          "start": 147.724966,
+          "end": 148.134966
+        },
+        {
+          "word": "to",
+          "start": 148.134966,
+          "end": 148.274966
+        },
+        {
+          "word": "email",
+          "start": 148.274966,
+          "end": 148.834966
+        }
+      ]
+    },
+    {
+      "scene": 12,
+      "text": "Files on infected computers could be damaged too.",
+      "start": 149.094966,
+      "end": 152.164966,
+      "confidence": 0.985347331,
+      "words": [
+        {
+          "word": "files",
+          "start": 149.094966,
+          "end": 149.684966
+        },
+        {
+          "word": "on",
+          "start": 149.684966,
+          "end": 149.814966
+        },
+        {
+          "word": "infected",
+          "start": 149.814966,
+          "end": 150.304966
+        },
+        {
+          "word": "computers",
+          "start": 150.304966,
+          "end": 150.904966
+        },
+        {
+          "word": "could",
+          "start": 150.904966,
+          "end": 151.044966
+        },
+        {
+          "word": "be",
+          "start": 151.044966,
+          "end": 151.154966
+        },
+        {
+          "word": "damaged",
+          "start": 151.154966,
+          "end": 151.724966
+        },
+        {
+          "word": "too",
+          "start": 151.724966,
+          "end": 152.124966
+        }
+      ]
+    },
+    {
+      "scene": 13,
+      "text": "Meanwhile, the flood of copies created another problem.",
+      "start": 159.583968,
+      "end": 162.883968,
+      "confidence": 0.983555,
+      "words": [
+        {
+          "word": "meanwhile",
+          "start": 159.583968,
+          "end": 160.253968
+        },
+        {
+          "word": "the",
+          "start": 160.273968,
+          "end": 160.403968
+        },
+        {
+          "word": "flood",
+          "start": 160.403968,
+          "end": 160.743968
+        },
+        {
+          "word": "of",
+          "start": 160.743968,
+          "end": 160.833968
+        },
+        {
+          "word": "copies",
+          "start": 160.833968,
+          "end": 161.333968
+        },
+        {
+          "word": "created",
+          "start": 161.333968,
+          "end": 161.823968
+        },
+        {
+          "word": "another",
+          "start": 161.853968,
+          "end": 162.333968
+        },
+        {
+          "word": "problem",
+          "start": 162.333968,
+          "end": 162.863968
+        }
+      ]
+    },
+    {
+      "scene": 13,
+      "text": "Mail systems filled with malicious messages.",
+      "start": 163.123968,
+      "end": 166.103968,
+      "confidence": 0.979907751,
+      "words": [
+        {
+          "word": "mail",
+          "start": 163.123968,
+          "end": 163.523968
+        },
+        {
+          "word": "systems",
+          "start": 163.523968,
+          "end": 164.043968
+        },
+        {
+          "word": "filled",
+          "start": 164.043968,
+          "end": 164.633968
+        },
+        {
+          "word": "with",
+          "start": 164.653968,
+          "end": 164.813968
+        },
+        {
+          "word": "malicious",
+          "start": 164.813968,
+          "end": 165.353968
+        },
+        {
+          "word": "messages",
+          "start": 165.353968,
+          "end": 166.023968
+        }
+      ]
+    },
+    {
+      "scene": 13,
+      "text": "Some organizations slowed or took email services offline while they responded.",
+      "start": 166.413968,
+      "end": 171.013968,
+      "confidence": 0.9899328,
+      "words": [
+        {
+          "word": "some",
+          "start": 166.413968,
+          "end": 166.733968
+        },
+        {
+          "word": "organizations",
+          "start": 166.733968,
+          "end": 167.563968
+        },
+        {
+          "word": "slowed",
+          "start": 167.563968,
+          "end": 168.033968
+        },
+        {
+          "word": "or",
+          "start": 168.033968,
+          "end": 168.233968
+        },
+        {
+          "word": "took",
+          "start": 168.233968,
+          "end": 168.493968
+        },
+        {
+          "word": "email",
+          "start": 168.523968,
+          "end": 168.903968
+        },
+        {
+          "word": "services",
+          "start": 168.903968,
+          "end": 169.433968
+        },
+        {
+          "word": "offline",
+          "start": 169.433968,
+          "end": 170.023968
+        },
+        {
+          "word": "while",
+          "start": 170.023968,
+          "end": 170.173968
+        },
+        {
+          "word": "they",
+          "start": 170.173968,
+          "end": 170.303968
+        },
+        {
+          "word": "responded",
+          "start": 170.303968,
+          "end": 170.993968
+        }
+      ]
+    },
+    {
+      "scene": 14,
+      "text": "At the U.S. Department of Health and Human Services alone, about three million malicious messages were recorded.",
+      "start": 173.549773,
+      "end": 179.909773,
+      "confidence": 0.9792095,
+      "words": [
+        {
+          "word": "at",
+          "start": 173.549773,
+          "end": 173.719773
+        },
+        {
+          "word": "the",
+          "start": 173.719773,
+          "end": 173.859773
+        },
+        {
+          "word": "u",
+          "start": 173.859773,
+          "end": 173.999773
+        },
+        {
+          "word": "s",
+          "start": 173.999773,
+          "end": 174.179773
+        },
+        {
+          "word": "department",
+          "start": 174.179773,
+          "end": 174.659773
+        },
+        {
+          "word": "of",
+          "start": 174.659773,
+          "end": 174.759773
+        },
+        {
+          "word": "health",
+          "start": 174.759773,
+          "end": 175.049773
+        },
+        {
+          "word": "and",
+          "start": 175.049773,
+          "end": 175.139773
+        },
+        {
+          "word": "human",
+          "start": 175.139773,
+          "end": 175.479773
+        },
+        {
+          "word": "services",
+          "start": 175.479773,
+          "end": 175.979773
+        },
+        {
+          "word": "alone",
+          "start": 175.979773,
+          "end": 176.589773
+        },
+        {
+          "word": "about",
+          "start": 176.769773,
+          "end": 177.129773
+        },
+        {
+          "word": "three",
+          "start": 177.129773,
+          "end": 177.499773
+        },
+        {
+          "word": "million",
+          "start": 177.499773,
+          "end": 178.119773
+        },
+        {
+          "word": "malicious",
+          "start": 178.119773,
+          "end": 178.619773
+        },
+        {
+          "word": "messages",
+          "start": 178.619773,
+          "end": 179.109773
+        },
+        {
+          "word": "were",
+          "start": 179.109773,
+          "end": 179.269773
+        },
+        {
+          "word": "recorded",
+          "start": 179.269773,
+          "end": 179.869773
+        }
+      ]
+    },
+    {
+      "scene": 14,
+      "text": "Some email services there were disrupted for as long as six days.",
+      "start": 180.239773,
+      "end": 184.439773,
+      "confidence": 0.989490151,
+      "words": [
+        {
+          "word": "some",
+          "start": 180.239773,
+          "end": 180.599773
+        },
+        {
+          "word": "email",
+          "start": 180.599773,
+          "end": 180.959773
+        },
+        {
+          "word": "services",
+          "start": 180.959773,
+          "end": 181.459773
+        },
+        {
+          "word": "there",
+          "start": 181.459773,
+          "end": 181.689773
+        },
+        {
+          "word": "were",
+          "start": 181.689773,
+          "end": 181.819773
+        },
+        {
+          "word": "disrupted",
+          "start": 181.819773,
+          "end": 182.399773
+        },
+        {
+          "word": "for",
+          "start": 182.399773,
+          "end": 182.579773
+        },
+        {
+          "word": "as",
+          "start": 182.579773,
+          "end": 182.729773
+        },
+        {
+          "word": "long",
+          "start": 182.729773,
+          "end": 183.089773
+        },
+        {
+          "word": "as",
+          "start": 183.089773,
+          "end": 183.249773
+        },
+        {
+          "word": "six",
+          "start": 183.249773,
+          "end": 183.709773
+        },
+        {
+          "word": "days",
+          "start": 183.709773,
+          "end": 184.359773
+        }
+      ]
+    },
+    {
+      "scene": 15,
+      "text": "At NASA, at least one thousand files were damaged.",
+      "start": 186.509592,
+      "end": 189.929592,
+      "confidence": 0.941274047,
+      "words": [
+        {
+          "word": "at",
+          "start": 186.509592,
+          "end": 186.709592
+        },
+        {
+          "word": "nasa",
+          "start": 186.709592,
+          "end": 187.319592
+        },
+        {
+          "word": "at",
+          "start": 187.339592,
+          "end": 187.529592
+        },
+        {
+          "word": "least",
+          "start": 187.529592,
+          "end": 187.819592
+        },
+        {
+          "word": "one",
+          "start": 187.819592,
+          "end": 188.139592
+        },
+        {
+          "word": "thousand",
+          "start": 188.139592,
+          "end": 188.699592
+        },
+        {
+          "word": "files",
+          "start": 188.699592,
+          "end": 189.159592
+        },
+        {
+          "word": "were",
+          "start": 189.159592,
+          "end": 189.289592
+        },
+        {
+          "word": "damaged",
+          "start": 189.289592,
+          "end": 189.839592
+        }
+      ]
+    },
+    {
+      "scene": 15,
+      "text": "Some were restored.",
+      "start": 190.149592,
+      "end": 191.409592,
+      "confidence": 0.98582,
+      "words": [
+        {
+          "word": "some",
+          "start": 190.149592,
+          "end": 190.519592
+        },
+        {
+          "word": "were",
+          "start": 190.519592,
+          "end": 190.669592
+        },
+        {
+          "word": "restored",
+          "start": 190.669592,
+          "end": 191.309592
+        }
+      ]
+    },
+    {
+      "scene": 15,
+      "text": "Others were not.",
+      "start": 191.549592,
+      "end": 192.629592,
+      "confidence": 0.953234732,
+      "words": [
+        {
+          "word": "others",
+          "start": 191.549592,
+          "end": 191.999592
+        },
+        {
+          "word": "were",
+          "start": 191.999592,
+          "end": 192.149592
+        },
+        {
+          "word": "not",
+          "start": 192.149592,
+          "end": 192.589592
+        }
+      ]
+    },
+    {
+      "scene": 16,
+      "text": "Even after the spread slowed, the work was far from over.",
+      "start": 196.579909,
+      "end": 200.269909,
+      "confidence": 0.9762489,
+      "words": [
+        {
+          "word": "even",
+          "start": 196.579909,
+          "end": 196.919909
+        },
+        {
+          "word": "after",
+          "start": 196.949909,
+          "end": 197.339909
+        },
+        {
+          "word": "the",
+          "start": 197.339909,
+          "end": 197.449909
+        },
+        {
+          "word": "spread",
+          "start": 197.449909,
+          "end": 197.789909
+        },
+        {
+          "word": "slowed",
+          "start": 197.789909,
+          "end": 198.409909
+        },
+        {
+          "word": "the",
+          "start": 198.469909,
+          "end": 198.619909
+        },
+        {
+          "word": "work",
+          "start": 198.619909,
+          "end": 198.969909
+        },
+        {
+          "word": "was",
+          "start": 198.969909,
+          "end": 199.179909
+        },
+        {
+          "word": "far",
+          "start": 199.179909,
+          "end": 199.609909
+        },
+        {
+          "word": "from",
+          "start": 199.609909,
+          "end": 199.789909
+        },
+        {
+          "word": "over",
+          "start": 199.789909,
+          "end": 200.219909
+        }
+      ]
+    },
+    {
+      "scene": 16,
+      "text": "Teams still had to clean systems, restore files, and bring email services back.",
+      "start": 200.559909,
+      "end": 205.479909,
+      "confidence": 0.9939364,
+      "words": [
+        {
+          "word": "teams",
+          "start": 200.559909,
+          "end": 200.989909
+        },
+        {
+          "word": "still",
+          "start": 200.989909,
+          "end": 201.309909
+        },
+        {
+          "word": "had",
+          "start": 201.309909,
+          "end": 201.479909
+        },
+        {
+          "word": "to",
+          "start": 201.479909,
+          "end": 201.599909
+        },
+        {
+          "word": "clean",
+          "start": 201.599909,
+          "end": 201.969909
+        },
+        {
+          "word": "systems",
+          "start": 201.969909,
+          "end": 202.589909
+        },
+        {
+          "word": "restore",
+          "start": 202.629909,
+          "end": 203.119909
+        },
+        {
+          "word": "files",
+          "start": 203.119909,
+          "end": 203.709909
+        },
+        {
+          "word": "and",
+          "start": 203.739909,
+          "end": 203.929909
+        },
+        {
+          "word": "bring",
+          "start": 203.929909,
+          "end": 204.199909
+        },
+        {
+          "word": "email",
+          "start": 204.199909,
+          "end": 204.579909
+        },
+        {
+          "word": "services",
+          "start": 204.579909,
+          "end": 205.069909
+        },
+        {
+          "word": "back",
+          "start": 205.069909,
+          "end": 205.459909
+        }
+      ]
+    },
+    {
+      "scene": 17,
+      "text": "The technology mattered.",
+      "start": 208.634943,
+      "end": 210.164943,
+      "confidence": 0.9497906,
+      "words": [
+        {
+          "word": "the",
+          "start": 208.634943,
+          "end": 208.764943
+        },
+        {
+          "word": "technology",
+          "start": 208.764943,
+          "end": 209.434943
+        },
+        {
+          "word": "mattered",
+          "start": 209.434943,
+          "end": 210.044943
+        }
+      ]
+    },
+    {
+      "scene": 17,
+      "text": "But human trust mattered too.",
+      "start": 210.864943,
+      "end": 212.934943,
+      "confidence": 0.972439647,
+      "words": [
+        {
+          "word": "but",
+          "start": 210.864943,
+          "end": 211.014943
+        },
+        {
+          "word": "human",
+          "start": 211.014943,
+          "end": 211.444943
+        },
+        {
+          "word": "trust",
+          "start": 211.444943,
+          "end": 212.034943
+        },
+        {
+          "word": "mattered",
+          "start": 212.034943,
+          "end": 212.434943
+        },
+        {
+          "word": "too",
+          "start": 212.434943,
+          "end": 212.894943
+        }
+      ]
+    },
+    {
+      "scene": 17,
+      "text": "Trust.",
+      "start": 214.484943,
+      "end": 215.224943,
+      "confidence": 0.9558914,
+      "words": [
+        {
+          "word": "trust",
+          "start": 214.484943,
+          "end": 215.174943
+        }
+      ]
+    },
+    {
+      "scene": 18,
+      "text": "The devices are different now.",
+      "start": 221.708163,
+      "end": 223.368163,
+      "confidence": 0.9700909,
+      "words": [
+        {
+          "word": "the",
+          "start": 221.708163,
+          "end": 221.828163
+        },
+        {
+          "word": "devices",
+          "start": 221.828163,
+          "end": 222.388163
+        },
+        {
+          "word": "are",
+          "start": 222.388163,
+          "end": 222.538163
+        },
+        {
+          "word": "different",
+          "start": 222.538163,
+          "end": 222.938163
+        },
+        {
+          "word": "now",
+          "start": 222.938163,
+          "end": 223.288163
+        }
+      ]
+    },
+    {
+      "scene": 18,
+      "text": "A suspicious message might arrive by email, text, social media, or behind a QR code.",
+      "start": 223.628163,
+      "end": 229.118163,
+      "confidence": 0.9596073,
+      "words": [
+        {
+          "word": "a",
+          "start": 223.628163,
+          "end": 223.758163
+        },
+        {
+          "word": "suspicious",
+          "start": 223.758163,
+          "end": 224.278163
+        },
+        {
+          "word": "message",
+          "start": 224.278163,
+          "end": 224.708163
+        },
+        {
+          "word": "might",
+          "start": 224.708163,
+          "end": 224.918163
+        },
+        {
+          "word": "arrive",
+          "start": 224.918163,
+          "end": 225.318163
+        },
+        {
+          "word": "by",
+          "start": 225.318163,
+          "end": 225.518163
+        },
+        {
+          "word": "email",
+          "start": 225.518163,
+          "end": 226.118163
+        },
+        {
+          "word": "text",
+          "start": 226.168163,
+          "end": 226.738163
+        },
+        {
+          "word": "social",
+          "start": 226.758163,
+          "end": 227.178163
+        },
+        {
+          "word": "media",
+          "start": 227.178163,
+          "end": 227.658163
+        },
+        {
+          "word": "or",
+          "start": 227.708163,
+          "end": 227.938163
+        },
+        {
+          "word": "behind",
+          "start": 227.938163,
+          "end": 228.258163
+        },
+        {
+          "word": "a",
+          "start": 228.258163,
+          "end": 228.328163
+        },
+        {
+          "word": "q",
+          "start": 228.328163,
+          "end": 228.558163
+        },
+        {
+          "word": "r",
+          "start": 228.558163,
+          "end": 228.738163
+        },
+        {
+          "word": "code",
+          "start": 228.738163,
+          "end": 229.098163
+        }
+      ]
+    },
+    {
+      "scene": 18,
+      "text": "But the basic trick can still feel familiar:",
+      "start": 229.508163,
+      "end": 232.278163,
+      "confidence": 0.9917443,
+      "words": [
+        {
+          "word": "but",
+          "start": 229.518163,
+          "end": 229.678163
+        },
+        {
+          "word": "the",
+          "start": 229.678163,
+          "end": 229.818163
+        },
+        {
+          "word": "basic",
+          "start": 229.818163,
+          "end": 230.238163
+        },
+        {
+          "word": "trick",
+          "start": 230.238163,
+          "end": 230.638163
+        },
+        {
+          "word": "can",
+          "start": 230.638163,
+          "end": 230.848163
+        },
+        {
+          "word": "still",
+          "start": 230.848163,
+          "end": 231.248163
+        },
+        {
+          "word": "feel",
+          "start": 231.248163,
+          "end": 231.598163
+        },
+        {
+          "word": "familiar",
+          "start": 231.598163,
+          "end": 232.248163
+        }
+      ]
+    },
+    {
+      "scene": 18,
+      "text": "make the message seem trustworthy…",
+      "start": 232.608163,
+      "end": 234.848163,
+      "confidence": 0.998999953,
+      "words": [
+        {
+          "word": "make",
+          "start": 232.608163,
+          "end": 232.918163
+        },
+        {
+          "word": "the",
+          "start": 232.918163,
+          "end": 233.028163
+        },
+        {
+          "word": "message",
+          "start": 233.028163,
+          "end": 233.498163
+        },
+        {
+          "word": "seem",
+          "start": 233.498163,
+          "end": 233.888163
+        },
+        {
+          "word": "trustworthy",
+          "start": 233.888163,
+          "end": 234.748163
+        }
+      ]
+    },
+    {
+      "scene": 18,
+      "text": "then push for action.",
+      "start": 235.458163,
+      "end": 236.988163,
+      "confidence": 0.970017,
+      "words": [
+        {
+          "word": "then",
+          "start": 235.458163,
+          "end": 235.858163
+        },
+        {
+          "word": "push",
+          "start": 235.908163,
+          "end": 236.188163
+        },
+        {
+          "word": "for",
+          "start": 236.188163,
+          "end": 236.418163
+        },
+        {
+          "word": "action",
+          "start": 236.418163,
+          "end": 236.928163
+        }
+      ]
+    },
+    {
+      "scene": 19,
+      "text": "One message.",
+      "start": 239.7,
+      "end": 240.74,
+      "confidence": 0.9717384,
+      "words": [
+        {
+          "word": "one",
+          "start": 239.7,
+          "end": 240.04
+        },
+        {
+          "word": "message",
+          "start": 240.04,
+          "end": 240.68
+        }
+      ]
+    },
+    {
+      "scene": 19,
+      "text": "One moment of trust.",
+      "start": 241.37,
+      "end": 242.97,
+      "confidence": 0.9957617,
+      "words": [
+        {
+          "word": "one",
+          "start": 241.37,
+          "end": 241.8
+        },
+        {
+          "word": "moment",
+          "start": 241.8,
+          "end": 242.21
+        },
+        {
+          "word": "of",
+          "start": 242.21,
+          "end": 242.32
+        },
+        {
+          "word": "trust",
+          "start": 242.32,
+          "end": 242.92
+        }
+      ]
+    },
+    {
+      "scene": 19,
+      "text": "A worldwide lesson.",
+      "start": 243.76,
+      "end": 245.32,
+      "confidence": 0.901419759,
+      "words": [
+        {
+          "word": "a",
+          "start": 243.76,
+          "end": 243.89
+        },
+        {
+          "word": "worldwide",
+          "start": 243.89,
+          "end": 244.74
+        },
+        {
+          "word": "lesson",
+          "start": 244.74,
+          "end": 245.27
+        }
+      ]
+    },
+    {
+      "scene": 19,
+      "text": "ILOVEYOU.",
+      "start": 246.58,
+      "end": 247.54,
+      "confidence": 0.9655335,
+      "words": [
+        {
+          "word": "i",
+          "start": 246.58,
+          "end": 246.8
+        },
+        {
+          "word": "love",
+          "start": 246.8,
+          "end": 247.16
+        },
+        {
+          "word": "you",
+          "start": 247.16,
+          "end": 247.51
+        }
+      ]
+    },
+    {
+      "scene": 19,
+      "text": "Two thousand.",
+      "start": 248.25,
+      "end": 249.22,
+      "confidence": 0.998999953,
+      "words": [
+        {
+          "word": "two",
+          "start": 248.26,
+          "end": 248.55
+        },
+        {
+          "word": "thousand",
+          "start": 248.55,
+          "end": 249.17
+        }
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "old": 0,
+      "time": 0
+    },
+    {
+      "old": 0.5,
+      "time": 0.38
+    },
+    {
+      "old": 3.7,
+      "time": 2.63
+    },
+    {
+      "old": 8,
+      "time": 12
+    },
+    {
+      "old": 8.3,
+      "time": 12.504875
+    },
+    {
+      "old": 15,
+      "time": 16.014875
+    },
+    {
+      "old": 22,
+      "time": 25
+    },
+    {
+      "old": 22.3,
+      "time": 25.48483
+    },
+    {
+      "old": 29,
+      "time": 29.06483
+    },
+    {
+      "old": 36,
+      "time": 38
+    },
+    {
+      "old": 36.4,
+      "time": 38.589751
+    },
+    {
+      "old": 42.8,
+      "time": 42.209751
+    },
+    {
+      "old": 49,
+      "time": 50
+    },
+    {
+      "old": 49.4,
+      "time": 50.43
+    },
+    {
+      "old": 57.3,
+      "time": 53.95
+    },
+    {
+      "old": 65,
+      "time": 65
+    },
+    {
+      "old": 65.3,
+      "time": 65.349955
+    },
+    {
+      "old": 73.3,
+      "time": 69.839955
+    },
+    {
+      "old": 81,
+      "time": 80
+    },
+    {
+      "old": 81.4,
+      "time": 80.6
+    },
+    {
+      "old": 88.4,
+      "time": 84.49
+    },
+    {
+      "old": 97,
+      "time": 95
+    },
+    {
+      "old": 98,
+      "time": 95.464014
+    },
+    {
+      "old": 107,
+      "time": 106
+    },
+    {
+      "old": 115,
+      "time": 108.424853
+    },
+    {
+      "old": 120,
+      "time": 119
+    },
+    {
+      "old": 120.4,
+      "time": 119.584943
+    },
+    {
+      "old": 127.4,
+      "time": 122.574943
+    },
+    {
+      "old": 134,
+      "time": 132
+    },
+    {
+      "old": 134.4,
+      "time": 132.459433
+    },
+    {
+      "old": 141.4,
+      "time": 138.049433
+    },
+    {
+      "old": 149,
+      "time": 146
+    },
+    {
+      "old": 149.4,
+      "time": 146.454966
+    },
+    {
+      "old": 155.4,
+      "time": 148.974966
+    },
+    {
+      "old": 163,
+      "time": 159
+    },
+    {
+      "old": 163.4,
+      "time": 159.463968
+    },
+    {
+      "old": 170.4,
+      "time": 163.003968
+    },
+    {
+      "old": 178,
+      "time": 173
+    },
+    {
+      "old": 178.3,
+      "time": 173.429773
+    },
+    {
+      "old": 183.2,
+      "time": 176.649773
+    },
+    {
+      "old": 188.2,
+      "time": 180.119773
+    },
+    {
+      "old": 192,
+      "time": 186
+    },
+    {
+      "old": 192.3,
+      "time": 186.389592
+    },
+    {
+      "old": 197.4,
+      "time": 190.029592
+    },
+    {
+      "old": 200.2,
+      "time": 191.429592
+    },
+    {
+      "old": 203,
+      "time": 196
+    },
+    {
+      "old": 203.4,
+      "time": 196.459909
+    },
+    {
+      "old": 209.3,
+      "time": 200.439909
+    },
+    {
+      "old": 216,
+      "time": 208
+    },
+    {
+      "old": 216.3,
+      "time": 208.514943
+    },
+    {
+      "old": 220.2,
+      "time": 210.744943
+    },
+    {
+      "old": 224.2,
+      "time": 214.364943
+    },
+    {
+      "old": 229,
+      "time": 221
+    },
+    {
+      "old": 229.3,
+      "time": 221.588163
+    },
+    {
+      "old": 233.2,
+      "time": 229.388163
+    },
+    {
+      "old": 236.2,
+      "time": 232.488163
+    },
+    {
+      "old": 240,
+      "time": 239
+    },
+    {
+      "old": 240.2,
+      "time": 239.58
+    },
+    {
+      "old": 242.5,
+      "time": 241.25
+    },
+    {
+      "old": 244.8,
+      "time": 243.64
+    },
+    {
+      "old": 247.2,
+      "time": 246.46
+    },
+    {
+      "old": 250.1,
+      "time": 249.6
+    },
+    {
+      "old": 252,
+      "time": 251
+    }
+  ],
+  "mastering": {
+    "target_lufs": -16,
+    "target_dbtp": -1,
+    "measured": {
+      "input_i": "-21.67",
+      "input_tp": "-3.45",
+      "input_lra": "7.90",
+      "input_thresh": "-32.07",
+      "output_i": "-16.19",
+      "output_tp": "-1.00",
+      "output_lra": "7.70",
+      "output_thresh": "-26.59",
+      "normalization_type": "dynamic",
+      "target_offset": "0.19"
+    },
+    "result": {
+      "input_i": "-21.67",
+      "input_tp": "-3.45",
+      "input_lra": "7.90",
+      "input_thresh": "-32.07",
+      "output_i": "-16.03",
+      "output_tp": "-1.00",
+      "output_lra": "7.70",
+      "output_thresh": "-26.43",
+      "normalization_type": "dynamic",
+      "target_offset": "0.03"
+    }
+  }
+}

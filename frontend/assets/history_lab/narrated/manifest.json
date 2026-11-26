@@ -1,0 +1,975 @@
+{
+  "schema_version": "history-narrated-review-1.0.0",
+  "film_version": "iloveyou-narrated-1.0.0",
+  "duration_seconds": 251,
+  "status": "OWNER_APPROVED_LOCAL_NONCOMMERCIAL_INTEGRATION",
+  "chapters": [
+    {
+      "id": 1,
+      "title": "The date",
+      "start": 0,
+      "end": 12,
+      "still": 5,
+      "description": "A date emerges from darkness. A cream-colored desktop computer appears behind it.",
+      "beats": [
+        {
+          "text": "MAY 4, 2000",
+          "at": 0.38,
+          "until": 2.489375,
+          "kind": "FACT",
+          "claim": "GAO-181 p.2: outbreak date."
+        },
+        {
+          "text": "One email was about to travel\nfar beyond one inbox.",
+          "at": 2.63,
+          "until": 12,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        }
+      ],
+      "firstPhrase": 0,
+      "phraseCount": 3,
+      "still_file": "still-01.jpg",
+      "narration": [
+        "On May fourth, 2000, one email was about to travel far beyond a single inbox.",
+        "It looked simple.",
+        "It wouldn't stay that way."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "The email",
+      "start": 12,
+      "end": 25,
+      "still": 18,
+      "description": "The camera approaches the computer. A new highlighted inbox row arrives; ILOVEYOU expands out of that row.",
+      "beats": [
+        {
+          "text": "The subject was almost impossible\nnot to notice.",
+          "at": 12.504875,
+          "until": 15.752934701492537,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "ILOVEYOU",
+          "at": 16.014875,
+          "until": 25,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: email subject."
+        }
+      ],
+      "firstPhrase": 3,
+      "phraseCount": 3,
+      "still_file": "still-02.jpg",
+      "narration": [
+        "The subject was almost impossible not to notice.",
+        "ILOVEYOU.",
+        "And because copies could arrive through familiar contacts, the message could look surprisingly ordinary."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "The attachment",
+      "start": 25,
+      "end": 38,
+      "still": 32,
+      "description": "The opened message reveals an attached file. The file lifts away from the message while the inbox recedes.",
+      "beats": [
+        {
+          "text": "But the message itself\nwasn't the dangerous part.",
+          "at": 25.48483,
+          "until": 28.904531492537313,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: computers unaffected unless attachment opened and allowed to run."
+        },
+        {
+          "text": "The attachment was.",
+          "at": 29.06483,
+          "until": 38,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: malicious attachment."
+        }
+      ],
+      "firstPhrase": 6,
+      "phraseCount": 2,
+      "still_file": "still-03.jpg",
+      "narration": [
+        "But the message itself wasn't the dangerous part.",
+        "The attachment was."
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Opened",
+      "start": 38,
+      "end": 50,
+      "still": 42,
+      "description": "The attachment opens and a conceptual program pulse starts inside the computer. Merely receiving or reading the email does not start it.",
+      "beats": [
+        {
+          "text": "Once it was opened,\nthe worm began to act.",
+          "at": 38.589751,
+          "until": 41.983501,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: attachment opened and allowed to run; owner retains wording, visual explicitly depicts this attachment execution."
+        },
+        {
+          "text": "And it didn't stay\non one computer.",
+          "at": 42.209751,
+          "until": 50,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.1-2: outgoing copies."
+        }
+      ],
+      "firstPhrase": 8,
+      "phraseCount": 2,
+      "still_file": "still-04.jpg",
+      "narration": [
+        "When the attachment was opened, the worm began to act.",
+        "And it didn't stay on one computer."
+      ]
+    },
+    {
+      "id": 5,
+      "title": "One becomes many",
+      "start": 50,
+      "end": 65,
+      "still": 59,
+      "description": "An Outlook address book unfolds from the computer. Contact rows become connection points; envelopes travel outward.",
+      "beats": [
+        {
+          "text": "It used Microsoft Outlook\nto find saved contacts.",
+          "at": 50.43,
+          "until": 53.816329113924056,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: Outlook address books."
+        },
+        {
+          "text": "And sent copies of itself\nthrough the address book.",
+          "at": 53.95,
+          "until": 65,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: entries receive copies."
+        }
+      ],
+      "firstPhrase": 10,
+      "phraseCount": 2,
+      "still_file": "still-05.jpg",
+      "narration": [
+        "It used Microsoft Outlook to find saved contacts and send copies of itself to them.",
+        "The computer already had the next list of recipients."
+      ]
+    },
+    {
+      "id": 6,
+      "title": "The scale explodes",
+      "start": 65,
+      "end": 80,
+      "still": 76,
+      "description": "The camera pulls back from the first computer to a layered network of inboxes. Incoming copies are envelopes, not automatic infections; further waves illustrate the possible cycle.",
+      "beats": [
+        {
+          "text": "One infected computer\ncould reach an entire address book.",
+          "at": 65.349955,
+          "until": 69.67158,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: all address-book entries targeted."
+        },
+        {
+          "text": "And every new copy\ncould start the cycle again.",
+          "at": 69.839955,
+          "until": 80,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.1-2: conditional propagation, not automatic execution."
+        }
+      ],
+      "firstPhrase": 12,
+      "phraseCount": 2,
+      "still_file": "still-06.jpg",
+      "narration": [
+        "That meant one infected computer could reach many more people at once.",
+        "And every new copy had the chance to repeat the cycle."
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Across the world",
+      "start": 80,
+      "end": 95,
+      "still": 92,
+      "description": "Network points settle onto a recognizable world map. Envelopes multiply for a few seconds. Their positions and numbers are illustrative, not exact routes or totals.",
+      "beats": [
+        {
+          "text": "The message crossed\ncompanies, cities, and borders.",
+          "at": 80.6,
+          "until": 84.26771428571428,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.2-4: international spread and diverse institutions."
+        },
+        {
+          "text": "Within hours,\norganizations around the world\nwere fighting the same outbreak.",
+          "at": 84.49,
+          "until": 95,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.2-4: May 4 spread and response."
+        }
+      ],
+      "firstPhrase": 14,
+      "phraseCount": 2,
+      "still_file": "still-07.jpg",
+      "narration": [
+        "The spread moved quickly across organizations and borders.",
+        "Within hours, institutions around the world were dealing with the same outbreak."
+      ]
+    },
+    {
+      "id": 8,
+      "title": "The question",
+      "start": 95,
+      "end": 106,
+      "still": 102,
+      "description": "All map activity freezes. The world darkens behind one question.",
+      "beats": [
+        {
+          "text": "How did one email\nget this far?",
+          "at": 95.464014,
+          "until": 105.41466744444445,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        }
+      ],
+      "firstPhrase": 16,
+      "phraseCount": 1,
+      "still_file": "still-08.jpg",
+      "narration": [
+        "So how did one email get this far?"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Back inside",
+      "start": 106,
+      "end": 119,
+      "still": 117,
+      "description": "The camera dives from the world into the network, then an organization, then the original computer and its inbox.",
+      "beats": [
+        {
+          "text": "The answer begins\nback inside the inbox.",
+          "at": 108.424853,
+          "until": 119,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        }
+      ],
+      "firstPhrase": 17,
+      "phraseCount": 1,
+      "still_file": "still-09.jpg",
+      "narration": [
+        "To understand that, we have to go back to the inbox where the chain began."
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Why people opened it",
+      "start": 119,
+      "end": 132,
+      "still": 129,
+      "description": "The original email returns. A familiar-contact silhouette is visually connected to the sender row; no fictional sender name or dialogue is supplied.",
+      "beats": [
+        {
+          "text": "The email could arrive\nfrom someone you knew.",
+          "at": 119.584943,
+          "until": 122.40408585714286,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: appeared to come from a known sender."
+        },
+        {
+          "text": "That made curiosity\nmuch easier to trust.",
+          "at": 122.574943,
+          "until": 132,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Interpretation of the known-sender mechanism, not a victim quotation or claim about every recipient."
+        }
+      ],
+      "firstPhrase": 18,
+      "phraseCount": 3,
+      "still_file": "still-10.jpg",
+      "narration": [
+        "The message could arrive through a familiar contact.",
+        "That familiarity mattered.",
+        "It helped the email look more trustworthy than a message from a complete stranger."
+      ]
+    },
+    {
+      "id": 11,
+      "title": "The address book",
+      "start": 132,
+      "end": 146,
+      "still": 144,
+      "description": "The saved address book slides out from the same computer. Contact rows become outgoing mail, revealing how the next recipients were selected.",
+      "beats": [
+        {
+          "text": "Then the worm found\nthe saved address books.",
+          "at": 132.459433,
+          "until": 137.73000442857142,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: searches address books."
+        },
+        {
+          "text": "The computer already knew\nwho to send the next copies to.",
+          "at": 138.049433,
+          "until": 146,
+          "kind": "FACT",
+          "claim": "GAO-181 p.1: preexisting entries supply destinations; no claim of human intent."
+        }
+      ],
+      "firstPhrase": 21,
+      "phraseCount": 2,
+      "still_file": "still-11.jpg",
+      "narration": [
+        "Once opened, the worm could use saved Outlook contacts as its next list of recipients.",
+        "The computer already knew where the next copies could go."
+      ]
+    },
+    {
+      "id": 12,
+      "title": "More than email",
+      "start": 146,
+      "end": 159,
+      "still": 158,
+      "description": "The camera follows an outgoing file back into local storage. Some file tiles become torn or faded; undamaged tiles remain.",
+      "beats": [
+        {
+          "text": "And the damage wasn't limited\nto email.",
+          "at": 146.454966,
+          "until": 148.806966,
+          "kind": "FACT",
+          "claim": "GAO-181 p.2: file damage."
+        },
+        {
+          "text": "Files on infected computers\ncould be damaged too.",
+          "at": 148.974966,
+          "until": 159,
+          "kind": "FACT",
+          "claim": "GAO-181 p.2: selected file types overwritten or replaced."
+        }
+      ],
+      "firstPhrase": 23,
+      "phraseCount": 2,
+      "still_file": "still-12.jpg",
+      "narration": [
+        "And the damage wasn't limited to email.",
+        "Files on infected computers could be damaged too."
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Infrastructure under strain",
+      "start": 159,
+      "end": 173,
+      "still": 173,
+      "description": "The view pulls back from the file computer to an organization mail room. Copies pile up in queues, activity indicators turn amber, and one mail lane goes dark.",
+      "beats": [
+        {
+          "text": "The flood of copies\nbecame a problem of its own.",
+          "at": 159.463968,
+          "until": 162.80168228571426,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.1,4,7: message volume and disruption."
+        },
+        {
+          "text": "Email systems slowed,\nfilled up, or were taken offline.",
+          "at": 163.003968,
+          "until": 173,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.4-8: overloaded and disconnected systems."
+        }
+      ],
+      "firstPhrase": 25,
+      "phraseCount": 3,
+      "still_file": "still-13.jpg",
+      "narration": [
+        "Meanwhile, the flood of copies created another problem.",
+        "Mail systems filled with malicious messages.",
+        "Some organizations slowed or took email services offline while they responded."
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Health and Human Services",
+      "start": 173,
+      "end": 186,
+      "still": 186,
+      "description": "A generic institutional building emerges from the mail infrastructure. A mass of envelopes recedes as the documented HHS count takes over the screen.",
+      "beats": [
+        {
+          "text": "At the U.S. Department\nof Health and Human Services alone—",
+          "at": 173.429773,
+          "until": 176.51834442857145,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: the affected institution is HHS."
+        },
+        {
+          "text": "about 3 million malicious messages.",
+          "at": 176.649773,
+          "until": 179.980973,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: approximate HHS count, not global total."
+        },
+        {
+          "text": "Some email services there\nwere disrupted for days.",
+          "at": 180.119773,
+          "until": 186,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: some components up to six days."
+        }
+      ],
+      "firstPhrase": 28,
+      "phraseCount": 2,
+      "still_file": "still-14.jpg",
+      "narration": [
+        "At the U.S. Department of Health and Human Services alone, about three million malicious messages were recorded.",
+        "Some email services there were disrupted for as long as six days."
+      ]
+    },
+    {
+      "id": 15,
+      "title": "NASA's files",
+      "start": 186,
+      "end": 196,
+      "still": 195,
+      "description": "Mail sheets become a generic file archive, without NASA branding. Some damaged files regain their pages; others remain visibly incomplete. Tile counts are symbolic, not measured recovery proportions.",
+      "beats": [
+        {
+          "text": "At NASA,\nat least 1,000 files were damaged.",
+          "at": 186.389592,
+          "until": 189.88684690196078,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: NASA lower bound."
+        },
+        {
+          "text": "Some were restored.",
+          "at": 190.029592,
+          "until": 191.32959200000002,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: some recovered from backups."
+        },
+        {
+          "text": "Others were not.",
+          "at": 191.429592,
+          "until": 196,
+          "kind": "FACT",
+          "claim": "GAO-181 p.7: others not recovered as reported, no claim that later recovery was impossible."
+        }
+      ],
+      "firstPhrase": 30,
+      "phraseCount": 3,
+      "still_file": "still-15.jpg",
+      "narration": [
+        "At NASA, at least one thousand files were damaged.",
+        "Some were restored.",
+        "Others were not."
+      ]
+    },
+    {
+      "id": 16,
+      "title": "The cleanup",
+      "start": 196,
+      "end": 208,
+      "still": 212,
+      "description": "The damaged archive becomes quiet. Selected restored files travel back into the original computer, while unavailable files recede into shadow. A connection and ordinary mail flow gradually return. This is conceptual recovery, not a technical procedure.",
+      "beats": [
+        {
+          "text": "Stopping the spread\nwas only the beginning.",
+          "at": 196.459909,
+          "until": 200.23753611864407,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.7-8: repair after containment."
+        },
+        {
+          "text": "Teams still had to clean systems,\nrestore files, and bring email back.",
+          "at": 200.439909,
+          "until": 208,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.7-9: reloads, recovery, mail restoration."
+        }
+      ],
+      "firstPhrase": 33,
+      "phraseCount": 2,
+      "still_file": "still-16.jpg",
+      "narration": [
+        "Even after the spread slowed, the work was far from over.",
+        "Teams still had to clean systems, restore files, and bring email services back."
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Trust",
+      "start": 208,
+      "end": 221,
+      "still": 226,
+      "description": "The restored computer shows the original message. Surrounding hardware falls into shadow as the word trust fills the open space.",
+      "beats": [
+        {
+          "text": "The technology mattered.",
+          "at": 208.514943,
+          "until": 210.63058402564104,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "But so did something much simpler:",
+          "at": 210.744943,
+          "until": 214.18394300000003,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "trust.",
+          "at": 214.364943,
+          "until": 221,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Editorial synthesis of known-sender social engineering, not a measured causal share."
+        }
+      ],
+      "firstPhrase": 35,
+      "phraseCount": 3,
+      "still_file": "still-17.jpg",
+      "narration": [
+        "The technology mattered.",
+        "But human trust mattered too.",
+        "Trust."
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Then and now",
+      "start": 221,
+      "end": 239,
+      "still": 238,
+      "description": "The old screen becomes a modern, unbranded phone. The same envelope motif connects the two eras without depicting an actual modern incident.",
+      "beats": [
+        {
+          "text": "The tools have changed.",
+          "at": 221.588163,
+          "until": 228.98816300000001,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "The trick hasn't disappeared.",
+          "at": 229.388163,
+          "until": 232.28149633333334,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "Make someone trust the message.\nMake them act.",
+          "at": 232.488163,
+          "until": 239,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Defensive recognition of a persuasion pattern, not operational advice."
+        }
+      ],
+      "firstPhrase": 38,
+      "phraseCount": 5,
+      "still_file": "still-18.jpg",
+      "narration": [
+        "The devices are different now.",
+        "A suspicious message might arrive by email, text, social media, or behind a QR code.",
+        "But the basic trick can still feel familiar:",
+        "make the message seem trustworthy…",
+        "then push for action."
+      ]
+    },
+    {
+      "id": 19,
+      "title": "One message",
+      "start": 239,
+      "end": 251,
+      "still": 248.5,
+      "description": "The modern device recedes into the original computer. The closing words appear one at a time. The computer and title fade into black.",
+      "beats": [
+        {
+          "text": "One message.",
+          "at": 239.58,
+          "until": 241.10478260869567,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "One moment of trust.",
+          "at": 241.25,
+          "until": 243.43217391304344,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "A worldwide lesson.",
+          "at": 243.64,
+          "until": 246.22500000000002,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        },
+        {
+          "text": "ILOVEYOU\n2000",
+          "at": 246.46,
+          "until": 249.49172413793104,
+          "kind": "FACT",
+          "claim": "GAO-181 pp.1-2: outbreak identity and year."
+        },
+        {
+          "text": "Cyber History Lab",
+          "at": 249.6,
+          "until": 250.77894736842106,
+          "kind": "EDITORIAL BRIDGE",
+          "claim": "Narrative framing, not a measured historical claim."
+        }
+      ],
+      "firstPhrase": 43,
+      "phraseCount": 5,
+      "still_file": "still-19.jpg",
+      "narration": [
+        "One message.",
+        "One moment of trust.",
+        "A worldwide lesson.",
+        "ILOVEYOU.",
+        "Two thousand."
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "text": "On May fourth, 2000, one email was about\nto travel far beyond a single",
+      "start": 0.5,
+      "end": 6.050000000000001
+    },
+    {
+      "text": "inbox.",
+      "start": 6.07,
+      "end": 7.17
+    },
+    {
+      "text": "It looked simple.",
+      "start": 7.3,
+      "end": 8.41
+    },
+    {
+      "text": "It wouldn't stay that way.",
+      "start": 8.74,
+      "end": 10.23
+    },
+    {
+      "text": "The subject was almost impossible not to\nnotice.",
+      "start": 12.624875,
+      "end": 15.834875
+    },
+    {
+      "text": "ILOVEYOU.",
+      "start": 16.134875,
+      "end": 17.294874999999998
+    },
+    {
+      "text": "And because copies could arrive through\nfamiliar contacts, the message",
+      "start": 17.584875,
+      "end": 21.374875
+    },
+    {
+      "text": "could look surprisingly ordinary.",
+      "start": 21.394875,
+      "end": 23.334875
+    },
+    {
+      "text": "But the message itself wasn't the\ndangerous part.",
+      "start": 25.60483,
+      "end": 28.48483
+    },
+    {
+      "text": "The attachment was.",
+      "start": 29.18483,
+      "end": 30.73483
+    },
+    {
+      "text": "When the attachment was opened, the worm\nbegan to act.",
+      "start": 38.709751,
+      "end": 42.109750999999996
+    },
+    {
+      "text": "And it didn't stay on one computer.",
+      "start": 42.329751,
+      "end": 44.509751
+    },
+    {
+      "text": "It used Microsoft Outlook to find saved\ncontacts and send copies of itself",
+      "start": 50.55,
+      "end": 55.33
+    },
+    {
+      "text": "to them.",
+      "start": 55.35,
+      "end": 56.309999999999995
+    },
+    {
+      "text": "The computer already had the next list of\nrecipients.",
+      "start": 56.33,
+      "end": 59.559999999999995
+    },
+    {
+      "text": "That meant one infected computer could\nreach many more people at once.",
+      "start": 65.469955,
+      "end": 69.79995500000001
+    },
+    {
+      "text": "And every new copy had the chance to\nrepeat the cycle.",
+      "start": 69.959955,
+      "end": 73.34995500000001
+    },
+    {
+      "text": "The spread moved quickly across\norganizations and borders.",
+      "start": 80.72,
+      "end": 84.37
+    },
+    {
+      "text": "Within hours, institutions around the\nworld were dealing with the same",
+      "start": 84.61,
+      "end": 88.71000000000001
+    },
+    {
+      "text": "outbreak.",
+      "start": 88.73,
+      "end": 89.83
+    },
+    {
+      "text": "So how did one email get this far?",
+      "start": 95.584014,
+      "end": 98.244014
+    },
+    {
+      "text": "To understand that, we have to go back to\nthe inbox where the chain began.",
+      "start": 106.614853,
+      "end": 111.00485300000001
+    },
+    {
+      "text": "The message could arrive through a\nfamiliar contact.",
+      "start": 119.704943,
+      "end": 122.55494300000001
+    },
+    {
+      "text": "That familiarity mattered.",
+      "start": 122.694943,
+      "end": 124.514943
+    },
+    {
+      "text": "It helped the email look more trustworthy\nthan a message from a complete",
+      "start": 124.704943,
+      "end": 128.094943
+    },
+    {
+      "text": "stranger.",
+      "start": 128.114943,
+      "end": 129.214943
+    },
+    {
+      "text": "Once opened, the worm could use saved\nOutlook contacts as its next list of",
+      "start": 132.579433,
+      "end": 137.049433
+    },
+    {
+      "text": "recipients.",
+      "start": 137.069433,
+      "end": 138.149433
+    },
+    {
+      "text": "The computer already knew where the next\ncopies could go.",
+      "start": 138.169433,
+      "end": 141.309433
+    },
+    {
+      "text": "And the damage wasn't limited to email.",
+      "start": 146.574966,
+      "end": 148.98496600000001
+    },
+    {
+      "text": "Files on infected computers could be\ndamaged too.",
+      "start": 149.094966,
+      "end": 152.274966
+    },
+    {
+      "text": "Meanwhile, the flood of copies created\nanother problem.",
+      "start": 159.583968,
+      "end": 163.013968
+    },
+    {
+      "text": "Mail systems filled with malicious\nmessages.",
+      "start": 163.123968,
+      "end": 166.173968
+    },
+    {
+      "text": "Some organizations slowed or took email\nservices offline while they",
+      "start": 166.413968,
+      "end": 170.283968
+    },
+    {
+      "text": "responded.",
+      "start": 170.303968,
+      "end": 171.403968
+    },
+    {
+      "text": "At the U.S. Department of Health and Human\nServices alone, about three",
+      "start": 173.549773,
+      "end": 177.479773
+    },
+    {
+      "text": "million malicious messages were recorded.",
+      "start": 177.499773,
+      "end": 180.01977300000001
+    },
+    {
+      "text": "Some email services there were disrupted\nfor as long as six days.",
+      "start": 180.239773,
+      "end": 184.509773
+    },
+    {
+      "text": "At NASA, at least one thousand files were\ndamaged.",
+      "start": 186.509592,
+      "end": 189.98959200000002
+    },
+    {
+      "text": "Some were restored.",
+      "start": 190.149592,
+      "end": 191.45959200000001
+    },
+    {
+      "text": "Others were not.",
+      "start": 191.549592,
+      "end": 192.73959200000002
+    },
+    {
+      "text": "Even after the spread slowed, the work was\nfar from over.",
+      "start": 196.579909,
+      "end": 200.369909
+    },
+    {
+      "text": "Teams still had to clean systems, restore\nfiles, and bring email services",
+      "start": 200.559909,
+      "end": 205.04990899999999
+    },
+    {
+      "text": "back.",
+      "start": 205.069909,
+      "end": 206.169909
+    },
+    {
+      "text": "The technology mattered.",
+      "start": 208.634943,
+      "end": 210.194943
+    },
+    {
+      "text": "But human trust mattered too.",
+      "start": 210.864943,
+      "end": 213.04494300000002
+    },
+    {
+      "text": "Trust.",
+      "start": 214.484943,
+      "end": 215.58494299999998
+    },
+    {
+      "text": "The devices are different now.",
+      "start": 221.708163,
+      "end": 223.438163
+    },
+    {
+      "text": "A suspicious message might arrive by\nemail, text, social media, or behind",
+      "start": 223.628163,
+      "end": 228.238163
+    },
+    {
+      "text": "a QR code.",
+      "start": 228.258163,
+      "end": 229.358163
+    },
+    {
+      "text": "But the basic trick can still feel\nfamiliar:",
+      "start": 229.518163,
+      "end": 232.398163
+    },
+    {
+      "text": "make the message seem trustworthy…",
+      "start": 232.608163,
+      "end": 234.898163
+    },
+    {
+      "text": "then push for action.",
+      "start": 235.458163,
+      "end": 237.07816300000002
+    },
+    {
+      "text": "One message.",
+      "start": 239.7,
+      "end": 240.83
+    },
+    {
+      "text": "One moment of trust.",
+      "start": 241.37,
+      "end": 243.07
+    },
+    {
+      "text": "A worldwide lesson.",
+      "start": 243.76,
+      "end": 245.42000000000002
+    },
+    {
+      "text": "ILOVEYOU.",
+      "start": 246.58,
+      "end": 247.68
+    },
+    {
+      "text": "Two thousand.",
+      "start": 248.26,
+      "end": 249.35999999999999
+    }
+  ],
+  "videos": [
+    {
+      "filename": "iloveyou-narrated-web.mp4",
+      "bytes": 34329862,
+      "sha256": "7cc4f4e3c3fd89a7512919a9da233de9e3ef1685766c0fe772db81fa8c3a2aa3",
+      "metadata": {
+        "fps": 30,
+        "width": 1920,
+        "height": 1080,
+        "durationInSeconds": 251.008,
+        "codec": "h264",
+        "canPlayInVideoTag": true,
+        "supportsSeeking": true,
+        "colorSpace": "bt470bg",
+        "audioCodec": "aac",
+        "audioFileExtension": "aac",
+        "pixelFormat": "yuvj420p"
+      }
+    },
+    {
+      "filename": "iloveyou-narrated-reduced.mp4",
+      "bytes": 11888582,
+      "sha256": "6163c488ec976ea604342bf1378136790d4c88394b98f7941137576c36241e17",
+      "metadata": {
+        "fps": 30,
+        "width": 1920,
+        "height": 1080,
+        "durationInSeconds": 251.008,
+        "codec": "h264",
+        "canPlayInVideoTag": true,
+        "supportsSeeking": true,
+        "colorSpace": "bt601",
+        "audioCodec": "aac",
+        "audioFileExtension": "aac",
+        "pixelFormat": "yuv420p"
+      }
+    }
+  ],
+  "publication_title": "ILOVEYOU · 2000 | elevenlabs.io",
+  "generation_plan_owner_reported": "Free",
+  "commercial_use_cleared": false
+}

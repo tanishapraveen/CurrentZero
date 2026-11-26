@@ -1,0 +1,143 @@
+@font-face {
+  font-family: HistorySans;
+  src: url("roboto-regular.ttf");
+}
+@font-face {
+  font-family: HistorySans;
+  src: url("roboto-bold.ttf");
+  font-weight: 700;
+}
+:root {
+  color-scheme: dark;
+  font-family: HistorySans, Arial, sans-serif;
+  color: #e2eef4;
+  background: #0c1720;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1400px;
+  padding: 28px 28px 64px;
+  margin: auto;
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 20px;
+  gap: 4px 24px;
+}
+.eyebrow {
+  grid-column: 1/-1;
+  color: #a0c9d5;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin: 0 0 7px;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 42px);
+  margin: 0;
+  font-weight: 700;
+}
+h1 span {
+  font-weight: 400;
+  color: #8aa5b5;
+  font-size: 22px;
+  margin-left: 12px;
+}
+.subtitle {
+  color: #c7d9e1;
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #142935;
+  border-radius: 10px;
+  border: 1px solid #435864;
+}
+.controls {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0 12px;
+}
+button {
+  font: inherit;
+  background: #c1e5e5;
+  color: #153238;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 22px;
+  min-height: 48px;
+  cursor: pointer;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+}
+input {
+  width: 20px;
+  height: 20px;
+  accent-color: #a7dbe0;
+}
+#status,
+#note {
+  color: #b4c8d1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+details {
+  border-top: 1px solid #38505d;
+  padding: 16px 0;
+  line-height: 1.6;
+}
+summary {
+  cursor: pointer;
+  font-size: 17px;
+  min-height: 40px;
+}
+li {
+  margin-bottom: 14px;
+}
+a {
+  color: #a5e1f0;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+video:focus-visible {
+  outline: 3px solid #ffc979;
+  outline-offset: 5px;
+}
+@media (max-width: 640px) {
+  main {
+    padding: 20px 12px 40px;
+  }
+  header {
+    display: block;
+  }
+  .subtitle {
+    margin-top: 8px;
+  }
+  ol {
+    padding-left: 24px;
+  }
+  .controls {
+    gap: 14px;
+  }
+  #status {
+    flex-basis: 100%;
+  }
+}

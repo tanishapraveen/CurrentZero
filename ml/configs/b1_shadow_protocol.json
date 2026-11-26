@@ -1,0 +1,240 @@
+{
+  "protocol_schema_version": "b1-shadow-protocol-1.0.0",
+  "sprint": "3C-B",
+  "purpose": "controlled-shadow-evaluation-and-role-b-policy-validation",
+  "approval_state": "research_only_dark",
+  "frozen_at": "2026-08-15T00:00:00Z",
+  "bindings": {
+    "starting_commit": "f0a31f6c1b54205af112e4d61f6631315bdb3a86",
+    "artifact_id": "x2b-b1-domain-preserving-source-class-balanced",
+    "artifact_version": "1.0.0-research.1",
+    "artifact_manifest_sha256": "180c73b2f88e52bf8944ab2ee285efa2b21003c4b969d2980cc83a3fc00125d6",
+    "b1m_reconstruction_protocol_sha256": "47ca56aaa5bdb35edb929d60a2eea67c6723a49356a249cb26e10de39d045d5c",
+    "role_b_policy_version": "role-b-research-policy-1.0.0",
+    "operating_threshold": 0.6245134472846985,
+    "threshold_input": "uncalibrated_positive_class_probability",
+    "authored_corpus_path": "ml/configs/b1_shadow_authored_corpus.json",
+    "authored_corpus_sha256": "d5b925f483a7a327a0e9d084d3835c4053ab5c7a7f316e4f2ef3775ac7623f76",
+    "authored_case_count": 148,
+    "development_database_path": "ml/data/processed/x2a-url-development-1.0.0/development.sqlite3",
+    "development_database_sha256": "86690a2ee4a33d44a0d2aa858f2c79d38738520fe07ccf634912af380301777b",
+    "development_database_bytes": 1323446272,
+    "development_database_schema_sha256": "b05a20d1e714c834dbc21f27851f2afa6cbeea8915cbef8c29e3bc68c1dfdcbb",
+    "retention_deadline": "2026-09-10"
+  },
+  "private_validation_corpus": {
+    "partition": "validation",
+    "expected_rows": 80679,
+    "allowed_columns": [
+      "record_id",
+      "source",
+      "label",
+      "features",
+      "partition_name",
+      "domain_preserving_suffix_text"
+    ],
+    "source_class_counts": [
+      {"source": "phiusiil-non-final", "label": 0, "count": 16729},
+      {"source": "phiusiil-non-final", "label": 1, "count": 10159},
+      {"source": "phreshphish-train", "label": 0, "count": 26986},
+      {"source": "phreshphish-train", "label": 1, "count": 26805}
+    ],
+    "forbidden_partitions": ["train", "calibration"],
+    "complete_stream_required": true,
+    "sampling_forbidden": true,
+    "row_state_cardinality": 1
+  },
+  "database_access": {
+    "read_only": true,
+    "immutable_where_supported": true,
+    "query_only": true,
+    "verify_identity_before": true,
+    "verify_identity_after": true,
+    "raw_url_reconstruction_forbidden": true,
+    "privacy_normalized_text_is_not_submitted_destination": true
+  },
+  "authored_corpus": {
+    "expected_rows": 148,
+    "network_contact": false,
+    "accuracy_metrics_included": false,
+    "threshold_stress_metrics_excluded": [
+      "accuracy",
+      "fpr",
+      "recall",
+      "calibration"
+    ]
+  },
+  "truth_table": {
+    "minimum_combinations": 36,
+    "risk_levels": ["low_risk", "caution", "high_risk"],
+    "confidence_levels": ["low", "moderate", "high"],
+    "empirical_states": [
+      "available_negative",
+      "available_positive",
+      "unavailable",
+      "artifact_failure"
+    ],
+    "risk_may_decrease": false,
+    "confidence_may_increase": false,
+    "empirical_evidence_may_be_created": false
+  },
+  "taxonomy": {
+    "shadow_band_outcomes": [
+      "agreement_low",
+      "agreement_caution",
+      "agreement_high",
+      "empirical_raise_low_to_caution",
+      "empirical_raise_caution_to_high",
+      "empirical_unavailable",
+      "artifact_failure"
+    ],
+    "shadow_relationships": [
+      "supported_by_deterministic_evidence",
+      "weak_deterministic_context",
+      "model_only_concern",
+      "empirical_negative_disagreement",
+      "known_synthetic_expected_behavior",
+      "uncertain",
+      "empirical_unavailable",
+      "artifact_failure"
+    ],
+    "agreement_semantics": "component_band_agreement_not_ground_truth_correctness"
+  },
+  "support_classification": {
+    "supported_by_deterministic_evidence": "one_or_more_medium_or_high_suspicious_indicators",
+    "weak_deterministic_context": "only_low_importance_suspicious_indicators",
+    "model_only_concern": "empirical_positive_with_no_deterministic_suspicious_indicator",
+    "known_synthetic_expected_behavior": "authored_fixture_annotation",
+    "uncertain": "no_defensible_interpretation"
+  },
+  "development_shadow_metrics": [
+    "preservation_rate",
+    "escalation_rate",
+    "low_to_caution_count_rate",
+    "caution_to_high_count_rate",
+    "empirical_negative_disagreement",
+    "model_only_escalation",
+    "confidence_reductions",
+    "unavailable_failure_rates",
+    "public_result_equivalence",
+    "deterministic_concern_fpr",
+    "shadow_concern_fpr",
+    "absolute_concern_fpr_change",
+    "deterministic_high_fpr",
+    "shadow_high_fpr",
+    "absolute_high_fpr_change",
+    "concern_recall_change",
+    "high_recall_change",
+    "low_to_caution_precision",
+    "caution_to_high_precision",
+    "b1_negative_caution_phishing_rate",
+    "b1_negative_high_phishing_rate",
+    "paired_confusion_transitions",
+    "brier_score",
+    "log_loss",
+    "ten_bin_ece",
+    "x2b_metric_reproduction"
+  ],
+  "shadow_policy_validation_gates": {
+    "overall_benign_concern_fpr_increase_max_percentage_points": 0.50,
+    "each_source_benign_concern_fpr_increase_max_percentage_points": 1.00,
+    "overall_benign_high_fpr_increase_max_percentage_points": 0.25,
+    "each_source_benign_high_fpr_increase_max_percentage_points": 0.50,
+    "low_to_caution_precision_minimum": 0.80,
+    "caution_to_high_precision_minimum": 0.90,
+    "b1_negative_caution_phishing_rate_maximum": 0.10,
+    "b1_negative_high_phishing_rate_maximum": 0.05,
+    "minimum_labeled_support_per_escalation_branch": 200,
+    "insufficient_support_outcome": "role_b_shadow_evidence_insufficient",
+    "overall_ece_maximum": 0.03,
+    "each_source_ece_maximum": 0.07,
+    "large_bin_minimum_count": 1000,
+    "large_bin_absolute_gap_maximum": 0.10,
+    "wilson_interval_confidence": 0.95,
+    "post_result_bootstrap_forbidden": true
+  },
+  "artifact_lifecycle": {
+    "successful_loads_per_evaluation_process": 1,
+    "immutable_service_reuse": true,
+    "instrument_validation_count": true,
+    "instrument_file_open_count": true,
+    "instrument_inference_count": true,
+    "cross_process_validation_required": true,
+    "integrity_weakening_for_performance_forbidden": true
+  },
+  "benchmark": {
+    "fresh_process_loads": 20,
+    "validated_reloads": 100,
+    "warm_sequential_inferences": 10000,
+    "concurrent_batches": 100,
+    "concurrency_levels": [1, 8, 32],
+    "warm_p95_max_ms": 50,
+    "warm_p99_max_ms": 75,
+    "every_request_max_ms": 250,
+    "eight_request_p95_max_ms": 150,
+    "steady_incremental_memory_max_mib": 32,
+    "peak_incremental_memory_max_mib": 64,
+    "fresh_load_target_ms": 100,
+    "fresh_load_target_is_provisional_non_blocking": true
+  },
+  "private_row_output_allowlist": [
+    "run_local_opaque_id",
+    "source_stratum",
+    "label",
+    "deterministic_band",
+    "empirical_threshold_boolean",
+    "shadow_outcome",
+    "support_class",
+    "failure_status"
+  ],
+  "private_output_forbidden": [
+    "raw_url",
+    "normalized_readable_url",
+    "query_value",
+    "fragment",
+    "private_identifier",
+    "feature_blob",
+    "per_row_raw_score",
+    "per_row_calibrated_probability"
+  ],
+  "public_influence_forbidden": [
+    "api_response",
+    "temporary_snapshot",
+    "saved_history",
+    "investigator",
+    "knowledge_check",
+    "today_you_learned",
+    "flutter"
+  ],
+  "approved_outcomes": {
+    "positive": [
+      "role_b_shadow_policy_pass",
+      "level_2_engineering_ready"
+    ],
+    "positive_qualifier": "Independent or prospective confirmation is still required before controlled Level-2 beta activation.",
+    "negative": "role_b_shadow_policy_fail",
+    "inconclusive": "role_b_shadow_evidence_insufficient",
+    "infrastructure_failure": "sprint_3c_b_gate_failure",
+    "forbidden_outcome": "level_2_ready"
+  },
+  "blocked": [
+    "public_risk_change",
+    "public_confidence_change",
+    "flutter_empirical_ui",
+    "empirical_probability_ui",
+    "investigator_empirical_claim",
+    "knowledge_check_empirical_input",
+    "normal_history_persistence",
+    "b1_retraining",
+    "threshold_movement",
+    "recalibration",
+    "b2_development",
+    "external_dataset_acquisition",
+    "sealed_test_access",
+    "level_2_activation",
+    "production_classification",
+    "public_artifact_distribution",
+    "automatic_retention_extension",
+    "automatic_database_deletion"
+  ]
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ILOVEYOU — connected story preview</title>
+    <link rel="stylesheet" href="review.css" />
+    <link rel="icon" href="still-01.jpg" type="image/jpeg" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">HISTORY LAB · WORK IN PROGRESS</p>
+        <h1>Inside the ILOVEYOU email</h1>
+        <p>
+          <span id="intro"
+            >The opening now continues into the message, its attached file, and
+            how copies spread.</span
+          >
+          <span id="duration"
+            >1 min 45 sec · Silent · Wording is still a draft</span
+          >
+        </p>
+      </header>
+      <section aria-label="Story player">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="still-01.jpg"
+          aria-label="ILOVEYOU connected story preview"
+        >
+          <source src="story.mp4" type="video/mp4" />
+          <track
+            kind="captions"
+            src="captions.vtt"
+            srclang="en"
+            label="English"
+          />
+          Your browser cannot play this video. The illustrated transcript below
+          tells the same story.
+        </video>
+        <div id="static-view" hidden>
+          <img id="still" src="still-01.jpg" alt="" />
+          <p id="still-caption"></p>
+          <p id="still-description"></p>
+          <div class="row">
+            <button id="previous" type="button">Previous scene</button
+            ><span id="position"></span
+            ><button id="next" type="button">Next scene</button>
+          </div>
+        </div>
+        <div class="row controls">
+          <button id="start-new" type="button">Watch the new part (0:24)</button
+          ><button id="replay" type="button">Replay from start</button
+          ><label
+            ><input id="reduced" type="checkbox" /> Still scenes instead of
+            animation</label
+          >
+        </div>
+        <p id="error" role="status" hidden>
+          The movie could not load. You can still read the illustrated
+          transcript below.
+        </p>
+      </section>
+      <details id="transcript">
+        <summary>Read the illustrated transcript</summary>
+        <ol id="transcript-list"></ol>
+      </details>
+      <footer>
+        <p>
+          Re-created scenes, not real recordings. Contact entries, message
+          counts, paths, and timing are illustrations. No real attachment is
+          opened or sent.
+        </p>
+        <p id="remaining">
+          This preview stops before the planned chapters about damage and
+          recovery. It is not yet integrated into the app.
+        </p>
+        <p>
+          Historical source:
+          <a
+            href="https://www.gao.gov/assets/t-aimd-00-171.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GAO testimony, May 10, 2000</a
+          >
+          ·
+          <a
+            href="https://www.gao.gov/assets/t-aimd-00-181.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GAO testimony, May 18, 2000</a
+          >
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="review.mjs"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-19",
+  "request": "Broaden Attack Anatomy beyond brand and userinfo deception",
+  "status": "DEPLOYED_PUBLIC_BROWSER_VERIFIED_LOCAL_DATABASE_BLOCKED",
+  "root_cause": "URL composition only recognized three individual deception evidence IDs and omitted structural-plus-action-wording combinations",
+  "composition_policy_version": "result-composition-policy-2.2.2",
+  "new_combinations": {
+    "required": "suspicious_url_tokens plus one eligible detected structural clue",
+    "structural_clues": [
+      "ip_address_hostname",
+      "known_url_shortener",
+      "unencrypted_http_scheme",
+      "many_subdomains",
+      "long_url",
+      "unusual_path_separators"
+    ],
+    "eligible_input_types": ["url", "qr"],
+    "eligible_risks": ["caution", "high_risk"],
+    "http_outcome": "Additional transport warning only when HTTP evidence is actually present, with its own evidence reference",
+    "existing_deception_patterns": "preserved and prioritized"
+  },
+  "boundaries": {
+    "detector_scores_and_thresholds": "unchanged",
+    "raw_urls_retained_in_composition": false,
+    "private_context_used_as_evidence": false,
+    "unseen_page_contents_claimed": false,
+    "destination_urls_visited": false,
+    "external_model_calls": 0,
+    "screenshot_ui": "still hidden; no frontend deployment in this update"
+  },
+  "verification": {
+    "new_backend_regression_cases": 39,
+    "new_flutter_widget_cases": 2,
+    "focused_backend_tests_passed": 112,
+    "full_backend_tests_passed": 1302,
+    "full_backend_tests_skipped": 2,
+    "postgres_and_local_services_tests_deselected": 44,
+    "coverage_gate": "not run; regression commands used --no-cov",
+    "flutter_result_tests_passed": 39,
+    "ruff": "passed",
+    "mypy_changed_source_files": "3 passed",
+    "public_api_synthetic_checks_passed": 8,
+    "public_browser": "Exact reported example returns High Risk and all three Attack Anatomy explanations; Read all parts works",
+    "public_browser_console_errors": 0,
+    "local_backend_health": "200 after restart",
+    "local_browser": "Blocked at anonymous session bootstrap; Docker container inventory returns HTTP 500 and bootstrap request times out",
+    "local_service_settings": "unchanged; Docker restart not attempted"
+  },
+  "deployment": {
+    "public_origin": "https://currentzero.144-24-18-73.sslip.io",
+    "wheel_sha256": "7815e3ab9695786a7a04be6c5a12980c65c2ebfca37503402294058e4c1556ca",
+    "rollback_package": "/opt/currentzero/backend-before-anatomy-20261019.tar.gz",
+    "api_and_caddy": "active",
+    "environment_credentials_firewall": "unchanged",
+    "service_warning": "systemd reported an on-disk unit change; no daemon-reload or unit-file edit was performed"
+  },
+  "git": "No commit or push; unrelated work preserved",
+  "human_acceptance": "Pending owner review"
+}

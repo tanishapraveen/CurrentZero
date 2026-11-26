@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-24",
+  "scope": "Social Engineering Basics Verify now interaction and Phish or Legit rapid-round timing; URL Detective redesign remains a proposal.",
+  "status": "DEPLOYED_PUBLIC_BROWSER_VERIFIED",
+  "changes": [
+    "Removed the silent prerequisite that prevented Verify now from responding before close today was selected.",
+    "Both clues now respond in either order and provide immediate explanatory feedback; both still precede the next learning section.",
+    "Changed rapid-round duration and labels from 75 to 35 seconds, including replay reset and the start button.",
+    "Preserved untimed learning mode and the feedback-reading pause.",
+    "Corrected speed-star scoring: a fast answer must also be correct."
+  ],
+  "verification": {
+    "lesson_and_game_regressions_passed": 65,
+    "execution_note": "63 existing/interaction/timer tests passed in the final full run. Two added speed-star tests initially referenced the wrong test selector; after correction, both passed in a focused rerun.",
+    "static_analysis": "No issues found",
+    "web_build": "PASS",
+    "live_lesson": "Verify now clicked first gives immediate feedback; selecting close today next reveals the anatomy and the next section.",
+    "live_game": "Rapid 35 sec and Start 35-second round labels verified; observed countdown, expiry at 0 with Round complete, and a restarted countdown after Play another round. No browser console errors.",
+    "automated_timing_checks": [
+      "35 seconds at start and 33 after two elapsed seconds",
+      "Feedback pauses the timer",
+      "Round ends at 35 active answering seconds",
+      "Replay resets to 35 seconds",
+      "Untimed mode remains active beyond 35 seconds",
+      "Correct fast calls earn stars; incorrect fast calls do not"
+    ],
+    "proofs": [
+      "tmp/currentzero-lesson-game-20261024/verify-now-working.jpg",
+      "tmp/currentzero-lesson-game-20261024/rapid-35-seconds.jpg"
+    ],
+    "known_nonblocking_warnings": [
+      "Existing unused Cupertino font-family build warning",
+      "Archive extraction timestamp skew between build machine and server"
+    ]
+  },
+  "url_detective_audit": {
+    "challenge_count": 12,
+    "beginner_challenges": 6,
+    "advanced_challenges": 6,
+    "all_challenge_kind": "URL_PART",
+    "repetition": "Heavy example.invalid reuse, small per-mode pools, and a deterministic initial sequence on reopening.",
+    "changes_this_turn": "None; proposal pending owner approval.",
+    "proposed_direction": "Varied short detective cases with different mechanics, a larger balanced example bank, no-repeat case selection, interactive tools, and visible consequences instead of repeated URL-part questions."
+  },
+  "deployment": {
+    "url": "https://currentzero.144-24-18-73.sslip.io/",
+    "frontend_only": true,
+    "main_js_sha256": "370dad837f612ea5ad6d9499cb9fb59cddf60fc8e690c6feeeac8bfa32e1a6ce",
+    "archive_sha256": "fae21d40e389b5ac4bde8365b8caf1f72fd3c5aba6d6d39873492a0c3e84087c",
+    "rollback_directory": "/srv/currentzero/web-before-lesson-game-20261024",
+    "backend_restarted": false,
+    "accounts_enabled": false,
+    "screenshot_ui_enabled": false,
+    "prior_qr_loading_fix_preserved": true
+  },
+  "privacy_and_scope": {
+    "new_provider_calls": 0,
+    "private_data_used": false,
+    "credential_contents_read_or_logged": false,
+    "detector_behavior_changed": false,
+    "history_labs_changed": false,
+    "unrelated_work_preserved": true,
+    "commit_or_push": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "history-cinematic-ledger-1.0.0",
+  "film_version": "iloveyou-cinematic-1.0.0",
+  "source": {
+    "id": "GAO-181",
+    "title": "Information Security: Update on the Impact of the Love Bug Virus",
+    "url": "https://www.gao.gov/assets/t-aimd-00-181.pdf",
+    "date": "2000-05-18",
+    "verified": "2026-10-10",
+    "locators": "Printed page numbers, not PDF viewer indices"
+  },
+  "claims": [
+    { "id": "C-HHS", "status": "supported", "locator": "p.7", "scope": "HHS only", "claim": "Approximately three million malicious messages; some components' email disruption lasted days, with the reported maximum six days." },
+    { "id": "C-NASA", "status": "supported", "locator": "p.7", "scope": "NASA files as reported in May 2000", "claim": "At least one thousand files damaged; some recovered from backups and others not recovered as reported. No permanent-loss claim or measured recovery percentage." },
+    { "id": "C-EXECUTION", "status": "supported", "locator": "p.1", "scope": "Attachment, not email receipt", "claim": "The attachment must be opened and allowed to run. The owner retained the short line Once it was opened, the worm began to act. The animation explicitly shows the previously isolated attachment opening into conceptual software activity." }
+  ],
+  "per_line_ledger": "tools/history_lab_motion/src/cinematic/script.ts: every beat has FACT or EDITORIAL BRIDGE and a claim/locator or interpretation boundary; exported verbatim to the review manifest and transcript.",
+  "visual_boundaries": [
+    "No executable attachment, code, actual victim or fictional dialogue.",
+    "Envelope quantities, file-tile proportions, institution architecture and map coordinates are illustrative, not measurements or exact routes.",
+    "Delivery of a copy is not automatic infection; only the original attachment execution sequence receives the conceptual program pulse.",
+    "Generic NASA archive: no agency logo or exact interior reconstruction.",
+    "Recovery leaves unresolved file gaps; no universal recovery claim.",
+    "Modern device is an editorial comparison, not an identified incident.",
+    "No global loss total, worldwide infected-computer count, held geographic attribution or legal claim is admitted."
+  ],
+  "owner_resolution": {
+    "date": "2026-10-10",
+    "scene_4_copy": "Keep Once it was opened, the worm began to act. exactly; make the attachment the unmistakable visual subject.",
+    "timing": "252 seconds / 4:12 explicitly approved, superseding the approximate 3-4 minute target."
+  },
+  "status": "Prepared for owner review; not final human acceptance"
+}

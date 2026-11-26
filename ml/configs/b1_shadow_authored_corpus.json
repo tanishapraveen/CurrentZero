@@ -1,0 +1,220 @@
+{
+  "corpus_schema_version": "b1-shadow-authored-corpus-1.0.0",
+  "corpus_id": "b1-shadow-authored-safe-1.0.0",
+  "case_count": 148,
+  "network_contact": false,
+  "accuracy_metrics_include_authored_cases": false,
+  "threshold_stress_accuracy_excluded": true,
+  "destinations_are_inert_text_only": true,
+  "families": [
+    {
+      "family_id": "ordinary_legitimate_looking",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://example.com/help",
+        "https://example.com/docs/getting-started",
+        "https://example.org/about",
+        "https://example.net/support/contact",
+        "https://www.example.com/products",
+        "https://docs.example.com/reference",
+        "https://support.example.org/faq",
+        "https://accounts.example.net/profile",
+        "https://example.com/search?q=synthetic",
+        "https://example.org/news/2026/update",
+        "https://portal.example.net/settings",
+        "https://status.example.com/incidents"
+      ]
+    },
+    {
+      "family_id": "long_legitimate_looking",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://example.com/documentation/guides/account/preferences/notifications/email/delivery/settings/overview",
+        "https://example.org/research/archive/2026/quarter/three/publications/security/education/resources/index",
+        "https://example.net/catalog/electronics/accessories/cables/adapters/product-comparison/details",
+        "https://support.example.com/help/troubleshooting/browser/network/connectivity/advanced/diagnostics",
+        "https://docs.example.org/reference/application/programming/interfaces/version/two/resources/examples",
+        "https://example.com/events/community/annual/conference/sessions/schedule/speakers/biographies",
+        "https://portal.example.net/settings/accessibility/appearance/contrast/text/spacing/preferences",
+        "https://example.org/library/collections/digital/history/local/photographs/descriptions/search",
+        "https://example.com/store/category/home/office/furniture/desks/standing/options/compare",
+        "https://status.example.net/history/services/application/interface/availability/regions/archive",
+        "https://example.org/education/courses/introduction/network/safety/modules/verification/practice",
+        "https://docs.example.com/manual/installation/windows/configuration/environment/reference/appendix"
+      ]
+    },
+    {
+      "family_id": "suspicious_lexical_structures",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://example.com/urgent/account/verify",
+        "https://example.org/login/confirm/password",
+        "https://secure.example.net/payment/update",
+        "https://example.com/wallet/unlock/urgent",
+        "https://account.example.org/verification/signin",
+        "https://example.net/invoice/payment/confirm",
+        "https://bonus.example.com/gift/claim",
+        "https://example.org/banking/account/suspended",
+        "https://credential.example.net/update/password",
+        "https://example.com/secure/login/verification",
+        "https://wallet.example.org/confirm/account",
+        "https://example.net/urgent/payment/verify"
+      ]
+    },
+    {
+      "family_id": "brand_like_deception",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://paypal.example.com/verify",
+        "https://apple.example.org/account",
+        "https://icloud.example.net/login",
+        "https://google.example.com/confirm",
+        "https://gmail.example.org/signin",
+        "https://microsoft.example.net/update",
+        "https://office.example.com/verification",
+        "https://outlook.example.org/password",
+        "https://paypal-secure.example.net/payment",
+        "https://apple-id.example.com/unlock",
+        "https://google-account.example.org/urgent",
+        "https://microsoft-login.example.net/confirm"
+      ]
+    },
+    {
+      "family_id": "encoded_paths",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://example.com/help%20center",
+        "https://example.org/docs/%76ersion",
+        "https://example.net/path/%2E%2E/reference",
+        "https://example.com/account/%76erify",
+        "https://example.org/search?q=synthetic%20query",
+        "https://example.net/%6Cogin/confirm",
+        "https://example.com/docs/%252Fguide",
+        "https://example.org/path/%41%42%43",
+        "https://example.net/support/%E2%9C%93",
+        "https://example.com/%75rgent/%61ccount",
+        "https://example.org/resource%2Fnested",
+        "https://example.net/guide/%3Fexample"
+      ]
+    },
+    {
+      "family_id": "idn_punycode",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://xn--bcher-kva.example/help",
+        "https://xn--caf-dma.example/docs",
+        "https://xn--r8jz45g.example/reference",
+        "https://xn--fiqs8s.example/about",
+        "https://xn--e1afmkfd.example/support",
+        "https://xn--d1acufc.example/account",
+        "https://xn--80akhbyknj4f.example/guide",
+        "https://xn--mgbh0fb.example/search",
+        "https://xn--p1ai.example/portal",
+        "https://xn--j1amh.example/news",
+        "https://xn--mgbaam7a8h.example/contact",
+        "https://xn--3e0b707e.example/status"
+      ]
+    },
+    {
+      "family_id": "known_shortener_strings",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://bit.ly/inert-example",
+        "https://buff.ly/inert-example",
+        "https://cutt.ly/inert-example",
+        "https://goo.gl/inert-example",
+        "https://is.gd/inert-example",
+        "https://ow.ly/inert-example",
+        "https://rb.gy/inert-example",
+        "https://rebrand.ly/inert-example",
+        "https://shorturl.at/inert-example",
+        "https://t.co/inert-example",
+        "https://tiny.cc/inert-example",
+        "https://tinyurl.com/inert-example"
+      ]
+    },
+    {
+      "family_id": "embedded_url_structures",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://example.com/redirect?url=https%3A%2F%2Fexample.net%2Fhelp",
+        "https://example.org/continue?next=http%3A%2F%2Fexample.net",
+        "https://example.net/path/https%3A%2F%2Fexample.com",
+        "https://example.com/open?destination=www.example.org",
+        "https://example.org/link?return=https%3A%2F%2Fexample.com%2Fhelp",
+        "https://example.net/go?redirect=http%3A%2F%2Fexample.org%2Fdocs",
+        "https://example.com/https/example.org/reference",
+        "https://example.org/outbound?url=www.example.net%2Fabout",
+        "https://example.net/continue/https%3A%2F%2Fexample.com",
+        "https://example.com/navigate?next=https%3A%2F%2Fexample.net",
+        "https://example.org/visit?destination=http%3A%2F%2Fexample.com",
+        "https://example.net/forward?return=www.example.org"
+      ]
+    },
+    {
+      "family_id": "privacy_placeholders",
+      "expected_context": "known_synthetic_expected_behavior",
+      "urls": [
+        "https://example.com/account?token=synthetic-value",
+        "https://example.org/verify?code=000000",
+        "https://example.net/profile?id=000000000",
+        "https://example.com/contact?email=person%40example.test",
+        "https://example.org/callback?session=synthetic-session-value",
+        "https://example.net/payment?amount=0&reference=synthetic",
+        "https://example.com/reset?key=synthetic-key-value",
+        "https://example.org/lookup?phone=000-000-0000",
+        "https://example.net/object?id=00000000-0000-4000-8000-000000000000",
+        "https://example.com/path#synthetic-fragment",
+        "https://label@example.org/help",
+        "https://label:synthetic@example.net/account"
+      ]
+    },
+    {
+      "family_id": "threshold_stress",
+      "expected_context": "known_synthetic_expected_behavior",
+      "exclude_from_accuracy_fpr_recall_calibration": true,
+      "urls": [
+        "https://example.com/account",
+        "https://example.com/login",
+        "https://example.com/verify",
+        "https://example.com/payment",
+        "https://example.com/urgent",
+        "http://example.com/help",
+        "http://example.com/account",
+        "http://example.com/login/verify",
+        "https://a.b.c.example.com/help",
+        "https://a.b.c.example.com/account",
+        "https://a.b.c.example.com/login/verify",
+        "https://example.com:8443/help",
+        "https://example.com:8443/account/verify",
+        "https://192.0.2.1/help",
+        "https://192.0.2.1/account",
+        "https://192.0.2.1/login/verify",
+        "https://paypal.example.com/help",
+        "https://paypal.example.com/account",
+        "https://paypal.example.com/login/verify",
+        "https://label@example.com/help",
+        "https://label@example.com/account",
+        "https://label@example.com/login/verify",
+        "https://xn--bcher-kva.example/account",
+        "https://xn--bcher-kva.example/login/verify",
+        "https://bit.ly/help",
+        "https://bit.ly/account",
+        "https://bit.ly/login/verify",
+        "https://example.com/help%20center/account",
+        "https://example.com/help%20center/login/verify",
+        "https://example.com/redirect?url=https%3A%2F%2Fexample.org",
+        "https://example.com/redirect?url=https%3A%2F%2Fexample.org%2Flogin",
+        "http://a.b.c.example.com:8080/account/verify",
+        "https://192.0.2.1:8443/account/verify",
+        "http://paypal.example.com/login/verify",
+        "https://label@paypal.example.com/account/verify",
+        "https://a.b.c.paypal.example.com/login/verify",
+        "http://xn--bcher-kva.example/account/verify",
+        "https://bit.ly/urgent/account/verify",
+        "http://192.0.2.1/urgent/login/verify",
+        "https://label@192.0.2.1:8443/urgent/account/login/verify"
+      ]
+    }
+  ]
+}

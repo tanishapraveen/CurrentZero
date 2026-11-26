@@ -1,0 +1,117 @@
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+!.env.compose.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+credentials/
+
+# Python virtual environments, caches, builds, and test output
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+build/
+dist/
+*.egg-info/
+
+# Dart and Flutter generated state
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/app/debug.keystore
+**/android/app/upload-keystore.jks
+**/build/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local databases and service data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.postgres-data/
+postgres-data/
+mailpit-data/
+
+# Docker Desktop local state is kept in named volumes, never in the repository.
+.docker-data/
+
+# Submitted or decoded private content
+uploads/
+submissions/
+private-inputs/
+captured-images/
+screenshots/
+tmp/
+temp/
+
+# Private or generated model artifacts
+ml/data/raw/
+ml/data/external/
+ml/data/processed/
+ml/runs/
+ml/artifacts/private/
+ml/artifacts/generated/
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+*.pt
+*.pth
+*.h5
+*.safetensors
+
+# Governed OCR build inputs are fetched and hash-verified locally.
+backend/ocr_runtime/inputs/
+
+# Logs, runtime files, and generated reports
+*.log
+logs/
+*.pid
+*.sock
+test-results/
+reports/generated/
+
+# Local tool caches
+.cache/
+.fvm/
+.android/
+.gradle/
+node_modules/
+# Generated voice media remains local; Free-plan attribution is in product titles.
+frontend/assets/history_lab/narrated/*.mp4

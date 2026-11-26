@@ -1,0 +1,14 @@
+[Unit]
+Description=CurrentZero restricted local screenshot broker
+
+[Socket]
+ListenStream=/run/currentzero-ocr.sock
+SocketMode=0660
+SocketUser=root
+SocketGroup=currentzero
+Accept=yes
+MaxConnections=2
+Backlog=2
+
+[Install]
+WantedBy=sockets.target

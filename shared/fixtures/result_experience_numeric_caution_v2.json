@@ -1,0 +1,192 @@
+{
+  "schema_version": "result-experience-2.2.0",
+  "input_type": "url",
+  "provider_mode": "deterministic",
+  "grounding_status": "not_required",
+  "fallback_used": false,
+  "fallback_reason": "provider_disabled",
+  "risk": "caution",
+  "confidence": "moderate",
+  "primary_explanation": {
+    "claim_id": "primary_finding",
+    "title": "The destination name deserves a closer look",
+    "explanation": "This website name may be easy to misread. Compare it with the company's address that you already know.",
+    "evidence_ids": [
+      "ip_address_hostname"
+    ],
+    "uncertainty_ids": [
+      "active_destination_inspection",
+      "dns_and_network_location"
+    ]
+  },
+  "immediate_safe_action": {
+    "action_id": "immediate_safe_action",
+    "summary": "Pause and verify the destination before taking the requested action.",
+    "source_action_id": "detector_recommended_action",
+    "source_step_index": null,
+    "wording_version": "immediate-action-wording-1.0.0"
+  },
+  "teaching_cards": [
+    {
+      "finding_id": "teaching_finding_1",
+      "title": "Find the registered domain",
+      "observed": "The website name has a detail that could be misleading or hard to read.",
+      "why_it_matters": "A convincing brand word in a subdomain does not prove that the brand controls the registered domain.",
+      "pattern": "Imitation domains can combine familiar names with extra words or place a brand name before an unrelated registered domain.",
+      "safer_action": "Verify the registered domain, or use an official app or saved bookmark instead of the supplied link.",
+      "remember": "Read the registered domain before trusting a familiar-looking name.",
+      "evidence_ids": [
+        "ip_address_hostname"
+      ],
+      "educational_concept": "suspicious_domains"
+    },
+    {
+      "finding_id": "teaching_finding_2",
+      "title": "Read a web address in sections",
+      "observed": "The way this address is written may make it harder to see where it leads.",
+      "why_it_matters": "Extra words elsewhere in the address can distract from the real host or hide an unexpected request.",
+      "pattern": "Misleading links often place reassuring words in the path, query, or subdomain where they do not identify the destination owner.",
+      "safer_action": "Pause before opening a link and identify the host and registered domain first.",
+      "remember": "The host identifies the destination; familiar words elsewhere do not prove who controls it.",
+      "evidence_ids": [
+        "suspicious_url_tokens"
+      ],
+      "educational_concept": "url_structure"
+    }
+  ],
+  "next_steps": [
+    {
+      "step_id": "next_step_1",
+      "text": "Do not use the submitted link for sign-in or payment yet.",
+      "source_action_id": "detector_recommended_action",
+      "source_step_index": 0
+    },
+    {
+      "step_id": "next_step_2",
+      "text": "Compare the registered domain with a trusted source.",
+      "source_action_id": "detector_recommended_action",
+      "source_step_index": 1
+    },
+    {
+      "step_id": "next_step_3",
+      "text": "If you are unsure, contact the sender using a number, app, or website you already trust.",
+      "source_action_id": "detector_recommended_action",
+      "source_step_index": 2
+    }
+  ],
+  "attack_anatomy": {
+    "status": "available",
+    "items": [
+      {
+        "item_id": "anatomy_hook",
+        "category": "hook",
+        "title": "Opening Move",
+        "summary": "Words in a link can make it sound like a useful task, such as an account check. Here, the destination is a numeric address instead of a website name you can recognize.",
+        "basis": "inferred",
+        "evidence_ids": [
+          "ip_address_hostname",
+          "suspicious_url_tokens"
+        ],
+        "educational_concepts": [
+          "suspicious_domains",
+          "url_structure"
+        ],
+        "source_action_id": null
+      },
+      {
+        "item_id": "anatomy_likely_goal",
+        "category": "likely_goal",
+        "title": "Possible Goal",
+        "summary": "An attacker could want you to trust those words and continue without checking who runs the destination.",
+        "basis": "inferred",
+        "evidence_ids": [
+          "ip_address_hostname",
+          "suspicious_url_tokens"
+        ],
+        "educational_concepts": [
+          "suspicious_domains",
+          "url_structure"
+        ],
+        "source_action_id": null
+      },
+      {
+        "item_id": "anatomy_potential_outcome",
+        "category": "potential_outcome",
+        "title": "If It Worked",
+        "summary": "If the page then asked for a password or payment, you could give it to the wrong person. The words in the link do not verify the page.",
+        "basis": "inferred",
+        "evidence_ids": [
+          "ip_address_hostname",
+          "suspicious_url_tokens"
+        ],
+        "educational_concepts": [
+          "suspicious_domains",
+          "url_structure"
+        ],
+        "source_action_id": null
+      }
+    ],
+    "empty_reason": null
+  },
+  "strategy": null,
+  "reusable_lessons": [
+    {
+      "lesson_id": "lesson_1",
+      "title": "Check which website the link belongs to",
+      "takeaway": "A familiar brand word can appear in someone else's link. Check the main website name.",
+      "evidence_ids": [
+        "ip_address_hostname"
+      ],
+      "educational_concept": "suspicious_domains"
+    },
+    {
+      "lesson_id": "lesson_2",
+      "title": "Read the destination before the decoration",
+      "takeaway": "Check the website name before trusting familiar words elsewhere in a link.",
+      "evidence_ids": [
+        "suspicious_url_tokens"
+      ],
+      "educational_concept": "url_structure"
+    }
+  ],
+  "safer_example": {
+    "example_id": "safer_example_suspicious_domains",
+    "concept_id": "suspicious_domains",
+    "title": "A notice without a hidden destination",
+    "synthetic": true,
+    "example_text": "Example Service has an account update. Review it by opening a saved bookmark or the official app rather than following a message link.",
+    "differences": [
+      {
+        "difference_id": "destination_not_hidden",
+        "title": "No hidden destination",
+        "explanation": "The message does not ask the reader to trust a disguised address."
+      },
+      {
+        "difference_id": "reader_chosen_route",
+        "title": "Use the app you know",
+        "explanation": "You choose how to check, instead of using the message's link."
+      }
+    ],
+    "evidence_ids": [
+      "ip_address_hostname"
+    ],
+    "disclaimer": "This example shows clearer communication patterns, but clear wording alone does not prove that a message is legitimate."
+  },
+  "recommended_action_id": "detector_recommended_action",
+  "recommended_action": {
+    "summary": "Pause and verify the destination before taking the requested action.",
+    "steps": [
+      "Do not use the submitted link for sign-in or payment yet.",
+      "Compare the registered domain with a trusted source.",
+      "If you are unsure, contact the sender using a number, app, or website you already trust."
+    ]
+  },
+  "analysis_versions": {
+    "model_version": "development-rule-predictor-1.0.0",
+    "feature_schema_version": "url-lexical-1.1.0",
+    "decoder_version": null,
+    "policy_version": "passive-url-policy-1.0.0"
+  },
+  "catalog_version": "education-catalog-1.2.0",
+  "composition_policy_version": "result-composition-policy-2.2.2"
+}

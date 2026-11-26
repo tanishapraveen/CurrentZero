@@ -1,0 +1,144 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, sans-serif;
+  background: #07141e;
+  color: #eceddf;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px clamp(16px, 4vw, 56px);
+}
+.eyebrow {
+  color: #dfbf79;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+}
+h1 {
+  font:
+    400 clamp(2rem, 4vw, 3.2rem) Georgia,
+    serif;
+  margin: 14px 0;
+}
+p {
+  line-height: 1.55;
+}
+header p {
+  max-width: 900px;
+  color: #c7d5cb;
+}
+header span {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 7px;
+  color: #b5c6c0;
+}
+video,
+#still {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #07141e;
+  border-radius: 12px;
+}
+[hidden] {
+  display: none !important;
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.controls {
+  margin: 18px 0 28px;
+}
+button,
+summary,
+label {
+  min-height: 48px;
+}
+button {
+  border: 1px solid #668e85;
+  color: #f4ead5;
+  background: #18383d;
+  border-radius: 8px;
+  padding: 12px 17px;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover {
+  background: #285253;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 8px;
+}
+input {
+  width: 21px;
+  height: 21px;
+  accent-color: #dfbf79;
+}
+:focus-visible {
+  outline: 3px solid #ffd778;
+  outline-offset: 4px;
+}
+summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: #dfbf79;
+}
+details {
+  border-block: 1px solid #36534e;
+}
+ol {
+  padding-left: 24px;
+}
+li {
+  margin-bottom: 30px;
+  max-width: 1000px;
+}
+li img {
+  width: min(100%, 640px);
+  display: block;
+  border-radius: 8px;
+}
+h2 {
+  font:
+    400 1.55rem Georgia,
+    serif;
+}
+footer {
+  margin-top: 26px;
+  max-width: 980px;
+  font-size: 0.9rem;
+  color: #b5c6c0;
+}
+a {
+  color: #a8d9dc;
+}
+#static-view {
+  border: 1px solid #45675e;
+  border-radius: 12px;
+  padding: 14px;
+}
+#still-caption {
+  font-size: 1.3rem;
+  color: #f4ead5;
+}
+#error {
+  color: #ffd778;
+}

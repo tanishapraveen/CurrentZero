@@ -1,0 +1,98 @@
+{
+  "schema_version": "history-incident-closure-1.0.0",
+  "incident_id": "HISTORY_LAB_ILOVEYOU_2000",
+  "status": "PENDING_FINAL_HUMAN_APPROVAL",
+  "prepared_on": "2026-10-10",
+  "final_acceptance_date": null,
+  "complete": false,
+  "runtime_seconds": 252,
+  "film_version": "iloveyou-cinematic-1.1.0",
+  "authoring": {
+    "tool_package_version": "0.1.0",
+    "remotion_version": "4.0.534",
+    "source_commit": "cc8f983f8f7c3284adb75bfc833ab2936e75e183",
+    "approved_script_sha256": "c34e41702e85d689e0cd81630c28406cc354b1c779aa7e94c74d1667fcbd3e12",
+    "script_beats": 43,
+    "scenes": 19
+  },
+  "master_export": {
+    "path": "tools/history_lab_motion/out/cinematic-r2/iloveyou-cinematic-master.mp4",
+    "sha256": "4260903313f59c22ad2319eb23f8415879d004773ca6075afe8a43ed550c3b2e",
+    "bytes": 48709759,
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "codec": "h264",
+    "audio": false,
+    "last_decoded_frame_max_rgb": 0
+  },
+  "runtime_export": {
+    "path": "tools/history_lab_motion/out/cinematic-r2/iloveyou-cinematic-web.mp4",
+    "sha256": "6254eb79596c3f7d5ce7f314d8384dd0425472356658287bb614a6a90e060994",
+    "bytes": 30609195,
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "faststart": true,
+    "audio": false,
+    "last_decoded_frame_max_rgb": 0
+  },
+  "transcript": "tools/history_lab_motion/out/cinematic-r2/review/transcript.html",
+  "subtitles": "tools/history_lab_motion/out/cinematic-r2/review/captions.vtt",
+  "reduced_motion": {
+    "review_route": "http://127.0.0.1:7386/?motion=reduce",
+    "manifest": "tools/history_lab_motion/out/cinematic-r2/review/manifest.json",
+    "still_frames": 19,
+    "equivalent_script_beats": 43,
+    "navigation": "manual; no autoplay"
+  },
+  "keyframe_contact_sheet": {
+    "path": "tools/history_lab_motion/out/cinematic-r2/review/final-contact-sheet.png",
+    "frames": 28
+  },
+  "factual_ledger": {
+    "path": "shared/content/history_lab/iloveyou_2000/cinematic_claims.json",
+    "version": "history-cinematic-ledger-1.0.0",
+    "source_review_status": "SUPPORTED_CLAIMS_VALIDATED_NO_NEW_FACTS_ADMITTED",
+    "source_review_date": "2026-10-10",
+    "qualification": "Unchanged script baseline; visual quantities are illustrative. NASA recovery is as reported in May 2000, not a permanent-loss claim. Attachment execution is distinct from receiving email."
+  },
+  "verification": {
+    "authoring_tests_passed": 41,
+    "history_regressions_passed": 63,
+    "flutter_widget_tests_passed": 11,
+    "transition_windows_reviewed": 38,
+    "unique_transition_frames_reviewed": 1177,
+    "native_web": {
+      "status": "PASS",
+      "complete_playback_seconds": 252.0122,
+      "observed_frames": 7556,
+      "dropped_frames": 0,
+      "buffering_events": 0,
+      "console_errors": 0,
+      "external_requests": 0
+    },
+    "flutter_web_isolated_repeat": {
+      "status": "PASS",
+      "complete_playback_seconds": 252.0506,
+      "observed_frames": 7560,
+      "dropped_frames": 11,
+      "buffering_events": 2,
+      "console_errors": 0,
+      "external_requests": 0,
+      "qualification": "The first concurrent run failed to finish within the bounded deadline and is retained separately. The repeat passed against unchanged media; this does not prove the cause of the first failure or guarantee zero drops on other devices."
+    },
+    "android": "NOT_VERIFIED_NO_CONNECTED_DEVICE"
+  },
+  "review_routes": {
+    "normal": "http://127.0.0.1:7386/",
+    "flutter": "http://127.0.0.1:7387/"
+  },
+  "main_product_integration": false,
+  "other_incident_started": false,
+  "remaining_gates": [
+    "Explicit final owner acceptance",
+    "Physical Android playback verification",
+    "Human assistive-technology review is not inferred from automated semantics checks"
+  ]
+}

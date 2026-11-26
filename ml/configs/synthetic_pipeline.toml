@@ -1,0 +1,48 @@
+experiment_id = "synthetic-pipeline-verification-1.0.0"
+experiment_timestamp = "2026-07-29T00:00:00Z"
+dataset_manifest = "ml/fixtures/synthetic/dataset_manifest.json"
+output_directory = "ml/artifacts/generated/synthetic-pipeline-verification-1.0.0"
+python_seed = 20260729
+numpy_seed = 20260729
+sklearn_seed = 20260729
+thread_count = 1
+selection_metric = "f1"
+selection_tie_priority = ["transparent_logistic", "constrained_tree"]
+synthetic_disclaimer = "Synthetic pipeline verification metrics; not empirical product performance; not suitable for model selection claims; not suitable for production approval."
+
+[split]
+split_version = "group-stratified-split-1.0.0"
+seed = 20260729
+train_ratio = 0.4
+validation_ratio = 0.2
+calibration_ratio = 0.2
+test_ratio = 0.2
+
+[logistic]
+solver = "liblinear"
+penalty = "l2"
+c = 1.0
+max_iter = 500
+
+[tree]
+criterion = "gini"
+max_depth = 3
+min_samples_leaf = 2
+
+[calibration]
+method = "platt-logit-1.0.0"
+solver = "liblinear"
+c = 1000.0
+max_iter = 500
+minimum_samples_per_class = 4
+input_clip_epsilon = 1e-9
+
+[thresholds]
+method = "fixed-synthetic-research-policy-1.0.0"
+caution_minimum = 0.35
+high_risk_minimum = 0.70
+
+[evaluation]
+ece_bins = 5
+threshold_grid = [0.10, 0.25, 0.50, 0.75, 0.90]
+final_test_reason = "synthetic pipeline verification final evaluation"

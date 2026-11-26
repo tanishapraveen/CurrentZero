@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-19",
+  "request": "Temporarily hide the screenshot analyzer",
+  "scope": "Frontend visibility only; implementation and backend settings preserved",
+  "status": "LOCAL_AND_PUBLIC_VERIFIED",
+  "feature_flag": "ENABLE_SCREENSHOT_ANALYSIS=false",
+  "behavior": {
+    "home_shortcut": "hidden",
+    "analyzer_menu_card": "hidden",
+    "old_screenshot_route": "shows the available detector menu, not an upload form",
+    "remaining_detectors": ["link", "QR", "email", "SMS"]
+  },
+  "verification": {
+    "navigation_and_home_tests_passed": 43,
+    "new_regression_tests": 3,
+    "dart_analyze": "No issues found",
+    "local_and_public_release_builds": "passed",
+    "bootstrap_javascript_syntax": "passed",
+    "local_browser": "home shortcuts, four-option menu, and old screenshot route verified",
+    "public_browser": "home shortcuts, four-option menu, and old screenshot route verified",
+    "public_browser_console_errors": 0,
+    "public_health": "ok",
+    "public_main_js_sha256": "13b83eebe376c109aed8b98459b0909064bc22dd61138ecc821ac1a20afaa442"
+  },
+  "deployment": {
+    "local_build": "frontend/build/web-home-review",
+    "public_build": "frontend/build/web-competition",
+    "public_origin": "https://currentzero.144-24-18-73.sslip.io",
+    "public_rollback_copy": "/srv/currentzero/web-before-hide-screenshot-20261019",
+    "backend_restarted": false,
+    "credentials_or_firewall_changed": false,
+    "files_deleted": false
+  },
+  "git": "No commit or push; unrelated work preserved"
+}

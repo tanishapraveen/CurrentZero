@@ -1,0 +1,194 @@
+{
+  "schema_version": "history-owner-script-1.0.0",
+  "incident_id": "wannacry_2017",
+  "title": "WannaCry — When the Files Locked",
+  "script_version": "wannacry-owner-1.0.1",
+  "owner_approval_date": "2026-10-11",
+  "stage": "VISUAL_PROOF_ONLY",
+  "duration_policy": "Owner approved approximately 5-6 minutes; full-film timing remains provisional until actual narration.",
+  "approved_corrections": [
+    {
+      "scene": 15,
+      "original": "The malware was checking whether a particular internet domain existed.",
+      "replacement": "The malware was checking whether it could reach a particular internet address."
+    },
+    {
+      "scene": 21,
+      "screen_text": "ONE WEAKNESS. ONE OUTBREAK. A WORLDWIDE WARNING.",
+      "reason": "Owner preapproved alternative avoids unsupported millions claim."
+    }
+  ],
+  "scenes": [
+    {
+      "estimated_time": "0:00–0:25",
+      "narration": [
+        "On May twelfth, 2017, an ordinary workday was beginning.\n\nAcross hospitals, offices, and organizations, computers were doing what they always did—\n\nhelping people work.\n\nThen some of those screens changed."
+      ],
+      "id": 1,
+      "title": "AN ORDINARY DAY"
+    },
+    {
+      "estimated_time": "0:25–0:43",
+      "narration": [
+        "The computer was still there.\n\nThe files were still there.\n\nBut people could no longer open them normally.",
+        "WannaCry had encrypted them."
+      ],
+      "id": 2,
+      "title": "THE SCREEN CHANGES"
+    },
+    {
+      "estimated_time": "0:43–1:05",
+      "narration": [
+        "Encryption changes readable data into a form that cannot be understood without the right way to unlock it.\n\nWannaCry used that idea maliciously.\n\nIt locked files—\n\nthen demanded payment."
+      ],
+      "id": 3,
+      "title": "WHAT “ENCRYPTED” MEANS"
+    },
+    {
+      "estimated_time": "1:05–1:18",
+      "narration": [
+        "That kind of malware is called ransomware.\n\nIt blocks access to data or systems and demands money in return."
+      ],
+      "id": 4,
+      "title": "DEFINE RANSOMWARE"
+    },
+    {
+      "estimated_time": "1:18–1:32",
+      "narration": [
+        "But WannaCry had another feature that made this outbreak especially dangerous.",
+        "It could move from one vulnerable Windows computer to another."
+      ],
+      "id": 5,
+      "title": "THE NEXT SURPRISE"
+    },
+    {
+      "estimated_time": "1:32–1:48",
+      "narration": [
+        "A network is simply a group of connected computers that can communicate and share resources.\n\nAnd that connection gave WannaCry a path."
+      ],
+      "id": 6,
+      "title": "WHAT A NETWORK IS"
+    },
+    {
+      "estimated_time": "1:48–2:06",
+      "narration": [
+        "WannaCry could use a weakness in Windows file-sharing systems to reach other vulnerable computers.\n\nNo new attachment had to be opened each time."
+      ],
+      "id": 7,
+      "title": "ONE COMPUTER REACHES ANOTHER"
+    },
+    {
+      "estimated_time": "2:06–2:28",
+      "narration": [
+        "Here is the part that makes the story even more striking.\n\nMicrosoft had released a security update on March fourteenth—\n\nnearly two months before the outbreak.\n\nThat update fixed the weakness WannaCry would later use."
+      ],
+      "id": 8,
+      "title": "THE UPDATE"
+    },
+    {
+      "estimated_time": "2:28–2:40",
+      "narration": [
+        "A security update can look like routine maintenance.\n\nBut sometimes it closes a real security hole."
+      ],
+      "id": 9,
+      "title": "WHAT AN UPDATE REALLY CAN DO"
+    },
+    {
+      "estimated_time": "2:40–2:56",
+      "narration": [
+        "For systems that were still vulnerable, the pattern could continue.\n\nOne affected computer became several.\n\nAnd several could become an organization struggling to keep normal work running."
+      ],
+      "id": 10,
+      "title": "SCALE BUILDS"
+    },
+    {
+      "estimated_time": "2:56–3:14",
+      "narration": [
+        "For the NHS, this wasn't simply an IT inconvenience.\n\nComputers supported appointments, communication, and everyday hospital work.\n\nWhen those systems became unavailable, normal services were disrupted."
+      ],
+      "id": 11,
+      "title": "RETURN TO THE HOSPITAL"
+    },
+    {
+      "estimated_time": "3:14–3:32",
+      "narration": [
+        "At least eighty-one NHS trusts and five hundred ninety-five GP practices in England were affected.\n\nNHS England directly recorded six thousand nine hundred twelve cancelled appointments.\n\nLater analysis suggested the true number was higher."
+      ],
+      "id": 12,
+      "title": "NHS SCALE REVEAL"
+    },
+    {
+      "estimated_time": "3:32–3:45",
+      "narration": [
+        "Behind those numbers were people trying to keep services running with fewer of the digital tools they normally relied on."
+      ],
+      "id": 13,
+      "title": "HUMAN CONSEQUENCES"
+    },
+    {
+      "estimated_time": "3:45–4:00",
+      "narration": [
+        "In the middle of the outbreak, a security researcher noticed something unusual in WannaCry's behavior."
+      ],
+      "id": 14,
+      "title": "SOMETHING UNEXPECTED"
+    },
+    {
+      "estimated_time": "4:00–4:18",
+      "narration": [
+        "The malware was checking whether it could reach a particular internet address.\n\nThe researcher registered that domain.\n\nWhen WannaCry could reach it, many new infections stopped."
+      ],
+      "id": 15,
+      "title": "THE KILL SWITCH"
+    },
+    {
+      "estimated_time": "4:18–4:30",
+      "narration": [
+        "But slowing new infections did not magically repair computers that had already been affected."
+      ],
+      "id": 16,
+      "title": "IMPORTANT DISTINCTION"
+    },
+    {
+      "estimated_time": "4:30–4:48",
+      "narration": [
+        "Stopping the outbreak and recovering from it were two different jobs.\n\nTeams still had to secure systems, restore what they could, and bring services back."
+      ],
+      "id": 17,
+      "title": "RECOVERY"
+    },
+    {
+      "estimated_time": "4:48–5:04",
+      "narration": [
+        "One fact still stands out.\n\nThe security update that fixed the weakness existed before WannaCry arrived.\n\nBut real organizations are complicated—\n\nwith older computers, critical software, and systems that cannot always be changed quickly."
+      ],
+      "id": 18,
+      "title": "THE PATCH WAS ALREADY THERE"
+    },
+    {
+      "estimated_time": "5:04–5:18",
+      "narration": [
+        "That is why security updates and preparation matter before an emergency begins.\n\nAn update is not just a new feature.\n\nSometimes, it closes a door that an attack is already looking for."
+      ],
+      "id": 19,
+      "title": "WHAT THE UPDATE MEANS"
+    },
+    {
+      "estimated_time": "5:18–5:34",
+      "narration": [
+        "When the computers came back, the lesson was bigger than ransomware.\n\nCybersecurity isn't only about protecting a screen or a file.\n\nIt can also be about keeping the services people depend on available."
+      ],
+      "id": 20,
+      "title": "RETURN TO THE ORDINARY DAY"
+    },
+    {
+      "estimated_time": "5:34–5:50",
+      "narration": [
+        "WannaCry turned one known weakness into a worldwide warning.\n\nThe files locked.\n\nThe lesson didn't.",
+        "WannaCry.\n\nTwenty seventeen."
+      ],
+      "id": 21,
+      "title": "ENDING"
+    }
+  ]
+}

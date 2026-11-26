@@ -1,0 +1,33 @@
+{
+  "schema_version": "history-recovery-claims-1.0.0",
+  "scope": "Additive 105-168 second review chapter; original pilot ledger is unchanged.",
+  "reviewed_on": "2026-10-09",
+  "source_url": "https://www.gao.gov/assets/t-aimd-00-171.pdf",
+  "existing_claim_bindings": ["H07", "H08", "H09"],
+  "claims": [
+    {
+      "claim_id": "R01",
+      "wording": "Some Department of Defense machines required complete software reloads.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed p.3, military CERT discussion"
+        }
+      ],
+      "status": "supported",
+      "uncertainty": "Some machines, not all. A software reload does not establish restoration of lost personal files. The repair desk is illustrative."
+    },
+    {
+      "claim_id": "R02",
+      "wording": "The Department of Defense response took several days to get under control; operational changes varied. Many affected agencies reported mission-critical operations were not affected.",
+      "source_refs": [
+        {
+          "source_id": "GAO-171",
+          "locator": "printed p.3, paragraphs on federal agencies and military CERT"
+        }
+      ],
+      "status": "supported",
+      "uncertainty": "No universal recovery date, recovery rate, exact repair schedule, or claim that all services or files were restored. Calendar pages are unnumbered."
+    }
+  ]
+}

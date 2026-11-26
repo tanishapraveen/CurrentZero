@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "analysis_id": "00000000-0000-4000-8000-000000000001",
+  "status": "available",
+  "check_id": "check_v2_known_url_shortener",
+  "concept_id": "safe_verification",
+  "question": "Why does this short link need a closer look?",
+  "options": [
+    {
+      "answer_id": "choice_1",
+      "text": "The short-link service has already checked the final website."
+    },
+    {
+      "answer_id": "choice_2",
+      "text": "The visible address does not show the final website it leads to."
+    },
+    {
+      "answer_id": "choice_3",
+      "text": "A shorter address means the link asks for less information."
+    }
+  ],
+  "evidence_ids": [
+    "known_url_shortener"
+  ],
+  "catalog_version": "education-catalog-1.2.0"
+}

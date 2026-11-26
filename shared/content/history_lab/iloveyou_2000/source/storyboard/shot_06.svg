@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Shot 6, return to the same reconstructed inbox</title><desc id="desc">The same unopened email is shown more closely. Generic interface wording is illustrative. No real private message, sender or malware content is shown.</desc>
+<defs><radialGradient id="room-light" cx=".5" cy=".4" r=".65">
+<stop stop-color="#284b57"/><stop offset=".55" stop-color="#102936"/>
+<stop offset="1" stop-color="#060f19"/></radialGradient>
+<linearGradient id="desk-surface" x2="0" y2="1">
+<stop stop-color="#304044"/><stop offset=".4" stop-color="#142931"/>
+<stop offset="1" stop-color="#07121d"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#room-light)"/><g id="return-inbox" transform="translate(290 104) scale(1.70)"><defs xmlns="http://www.w3.org/2000/svg"><linearGradient id="s6-inbox-title" x2="1" y2="0"><stop stop-color="#233e52" /><stop offset="1" stop-color="#658694" /></linearGradient><linearGradient id="s6-inbox-toolbar" x2="0" y2="1"><stop stop-color="#ebece2" /><stop offset="1" stop-color="#bdc7bf" /></linearGradient></defs>
+
+<g xmlns="http://www.w3.org/2000/svg" id="s6-inbox-window" font-family="Arial, sans-serif">
+<rect x="1" y="1" width="598" height="398" rx="4" fill="#cdd4cb" stroke="#7b9290" />
+<path d="M5 1H595Q599 1 599 5V31H1V5Q1 1 5 1Z" fill="url(#s6-inbox-title)" />
+<g transform="translate(12 10)" stroke="#e7e7d1" fill="none"><rect width="15" height="11" rx="1" /><path d="m0 0 7.5 6L15 0" /></g>
+<text x="35" y="21" fill="#fff9e9" font-size="13" font-weight="700">Inbox</text>
+<g fill="#d2d8cb" stroke="#839896"><rect x="541" y="7" width="14" height="15" /><rect x="557" y="7" width="14" height="15" /><rect x="577" y="7" width="14" height="15" /></g>
+<path d="M544 18H552M560 10H568V18H560ZM581 11 588 18M588 11 581 18" fill="none" stroke="#405957" stroke-width="1.5" />
+<rect x="2" y="31" width="596" height="28" fill="#e2e5da" />
+<text x="13" y="50" font-size="12" fill="#344f53">File</text><text x="48" y="50" font-size="12" fill="#344f53">Edit</text><text x="86" y="50" font-size="12" fill="#344f53">View</text><text x="130" y="50" font-size="12" fill="#344f53">Message</text><text x="200" y="50" font-size="12" fill="#344f53">Help</text>
+<rect x="2" y="59" width="596" height="49" fill="url(#s6-inbox-toolbar)" /><path d="M2 108H598" stroke="#7e9691" />
+<g stroke="#5b7b7e" stroke-width="1.5" fill="none"><path d="M19 70H38V84H19ZM19 70 28.5 78 38 70" /><path d="M88 72H105V85H88ZM88 73 96 80 105 73M99 68 104 64 109 68M104 64V72" /><path d="M173 72H192V84H173ZM173 72 182.5 79 192 72M170 67H160L164 63M160 67 164 71" /></g>
+<g fill="#38575c" font-size="10"><text x="14" y="101">New mail</text><text x="82" y="101">Send / receive</text><text x="174" y="101">Reply</text></g>
+<path d="M68 66V101M153 66V101M218 66V101" stroke="#a1b4a9" />
+<rect x="7" y="115" width="125" height="255" fill="#e2e5db" stroke="#acbab0" />
+<text x="16" y="134" font-size="11" fill="#426067" font-weight="700">MAIL FOLDERS</text>
+<rect x="12" y="144" width="114" height="27" fill="#baccc5" />
+<g stroke="#9c9672" fill="#d8c9a0"><path d="M18 152H26L28 155H34V165H18Z" /><path d="M18 185H26L28 188H34V198H18Z" /><path d="M18 218H26L28 221H34V231H18Z" /><path d="M18 251H26L28 254H34V264H18Z" /></g>
+<g fill="#39555a" font-size="12"><text x="42" y="162" font-weight="700">Inbox (1)</text><text x="42" y="195">Outbox</text><text x="42" y="228">Sent mail</text><text x="42" y="261">Deleted</text></g>
+<rect x="139" y="115" width="453" height="255" fill="#f4f3e8" stroke="#a6b8ae" />
+<rect x="140" y="116" width="451" height="24" fill="#dce1d6" />
+<path d="M140 140H591M175 116V140M395 116V140" stroke="#a7b7af" />
+<text x="184" y="132" font-size="11" fill="#4b6467">Message</text><text x="407" y="132" font-size="11" fill="#4b6467">Status</text>
+<g id="s6-unread-row"><rect x="140" y="141" width="451" height="44" fill="#e6cc8a" /><rect x="140" y="141" width="3" height="44" fill="#a2793d" />
+<rect x="152" y="156" width="15" height="12" rx="1" fill="#fff4d5" stroke="#8e764d" /><path d="m152 156 7.5 6L167 156" fill="none" stroke="#8e764d" />
+<text x="185" y="167" font-size="15" font-weight="700" fill="#3d4b45">New message</text><text x="407" y="166" font-size="12" fill="#555e4f">Unread</text></g>
+<path d="M140 186H591M140 217H591M140 249H591M140 281H591M140 313H591M140 345H591" stroke="#dfe4d8" />
+<rect x="581" y="141" width="10" height="228" fill="#e1e5da" /><rect x="583" y="154" width="6" height="61" rx="2" fill="#b4c3b7" />
+<path d="m583 148 3-3 3 3M583 361l3 3 3-3" stroke="#829b91" fill="none" />
+<path d="M6 379H593" stroke="#f6f2dd" />
+<text x="13" y="393" font-size="11" fill="#4a6668">1 unread message</text><text x="457" y="393" font-size="10" fill="#4a6668">Attachment unopened</text>
+</g>
+</g>
+</svg>

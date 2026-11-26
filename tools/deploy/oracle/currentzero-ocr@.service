@@ -1,0 +1,21 @@
+[Unit]
+Description=CurrentZero bounded one-request screenshot worker
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=exec
+User=root
+ExecStart=/opt/currentzero/venv/bin/python -I /opt/currentzero/deployment/ocr_entry.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+RuntimeMaxSec=20
+TimeoutStopSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=192M
+TasksMax=32

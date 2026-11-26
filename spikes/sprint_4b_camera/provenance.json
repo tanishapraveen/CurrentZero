@@ -1,0 +1,23 @@
+{
+  "spike": "SPRINT 4B-D2",
+  "evaluated_on": "2026-08-16",
+  "flutter": "3.44.8",
+  "dart": "3.12.2",
+  "camera": {
+    "version": "0.12.0+2",
+    "publisher": "flutter.dev",
+    "license": "BSD-3-Clause",
+    "pub_sha256": "558230d6ce6ccea856b32d390db7e7b557adf4d9320aa614481bd3f2f608953f"
+  },
+  "camera_android_camerax": {
+    "version": "0.7.4+5",
+    "pub_sha256": "6d8dd23f8ad52c36ae3da7417a59b3c3faa3d1e1b83c983a04ca8383f001233c"
+  },
+  "constraints": {
+    "authoritative_decoder": "existing backend ZXing-C++",
+    "client_decode": false,
+    "capture_files": false,
+    "physical_device": "PHYSICAL_DEVICE_GATE_PENDING",
+    "permanent_adoption": false
+  }
+}
