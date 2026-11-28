@@ -1,6 +1,6 @@
 # Development V1 / Research Demonstration
 
-QuishGuard is an explainable phishing-detection and cybersecurity education
+CurrentZero is an explainable phishing-detection and cybersecurity education
 application for suspicious URLs, QR codes, email, and SMS text. It implements
 real passive analysis, structured evidence, grounded explanations, focused
 practice, and optional account-backed history and progress.
