@@ -1,0 +1,21 @@
+name: Check Byte lessons
+on:
+  push:
+    branches: ['feat/byte-learning-studio']
+permissions:
+  contents: read
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install the project Flutter SDK
+        run: |
+          git clone --branch 3.44.8 --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 058e0af2c2b57e369d905a03ac9748b0ebf543c6
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Analyze, test and compile guest web
+        run: python3 tools/deploy/oracle/build_byte_web.py --check-only
