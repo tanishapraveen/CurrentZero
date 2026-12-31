@@ -5,6 +5,9 @@ import '../../../core/design_system/design_tokens.dart';
 import '../application/learning_studio_controller.dart';
 import '../domain/learning_studio_models.dart';
 import 'anchor_lesson_player.dart';
+import 'case_lesson_player.dart';
+import 'case_plans.dart';
+import 'case_studio.dart';
 import 'closure/closure_lesson_player.dart';
 import 'closure/lesson_plans.dart';
 import 'learning_game_pages.dart';
@@ -17,9 +20,11 @@ class LearningStudioPage extends StatefulWidget {
     required this.controller,
     required this.initialLocation,
     required this.onNavigate,
+    this.byteLessonsEnabled = const bool.fromEnvironment('ENABLE_BYTE_LESSONS'),
     super.key,
   });
 
+  final bool byteLessonsEnabled;
   final LearningStudioController controller;
   final String initialLocation;
   final ValueChanged<String> onNavigate;
@@ -82,6 +87,24 @@ class _LearningStudioPageState extends State<LearningStudioPage> {
         : null;
   }
 
+  bool get _useByte => switch (_queryValue('mode')) {
+    'case' => true,
+    'classic' => false,
+    _ => widget.byteLessonsEnabled,
+  };
+
+  // Ordinary links stay clean in the Byte build. A direct case link still
+  // works in a development build with the feature switched off.
+  void _navigateWithByte(String route) {
+    if (!widget.byteLessonsEnabled &&
+        (route == '/learn' ||
+            casePlans.keys.any((id) => route == '/learn/lesson/$id'))) {
+      widget.onNavigate('$route?mode=case');
+      return;
+    }
+    widget.onNavigate(route);
+  }
+
   String? _queryValue(String key) {
     final queryIndex = widget.initialLocation.indexOf('?');
     if (queryIndex < 0) return null;
@@ -117,6 +140,12 @@ class _LearningStudioPageState extends State<LearningStudioPage> {
       (_, _, final id?, _) => _path(catalog, id),
       (_, _, _, final id?) => _game(id),
       ('/learn/games', _, _, _) => _games(),
+      ('/learn', _, _, _) when _useByte => CaseStudio(
+        key: ValueKey((widget.controller, widget.controller.signedIn)),
+        catalog: catalog,
+        controller: widget.controller,
+        onNavigate: _navigateWithByte,
+      ),
       _ => _home(catalog),
     };
     return Center(
@@ -320,6 +349,19 @@ class _LearningStudioPageState extends State<LearningStudioPage> {
   Widget _lesson(LearningCatalog catalog, String lessonId) {
     final lesson = catalog.lesson(lessonId);
     if (lesson == null) return _notFound('lesson');
+    if (_useByte && casePlans.containsKey(lessonId)) {
+      return CaseLessonPlayer(
+        key: ValueKey((
+          lessonId,
+          lesson.version,
+          widget.controller,
+          widget.controller.signedIn,
+        )),
+        lesson: lesson,
+        controller: widget.controller,
+        onNavigate: _navigateWithByte,
+      );
+    }
     if (PrototypeLessonPlayer.supports(lesson.lessonId)) {
       return PrototypeLessonPlayer(
         lesson: lesson,

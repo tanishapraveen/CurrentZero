@@ -1,0 +1,251 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:security_analyzer_v1/features/learning_studio/application/learning_studio_controller.dart';
+import 'package:security_analyzer_v1/features/learning_studio/data/learning_studio_api.dart';
+import 'package:security_analyzer_v1/features/learning_studio/domain/learning_studio_models.dart';
+import 'package:security_analyzer_v1/features/learning_studio/presentation/learning_studio_page.dart';
+
+void main() {
+  late LearningCatalogSnapshot snapshot;
+  late _Gateway gateway;
+  late LearningStudioController controller;
+  late bool signedIn;
+  late List<String> routes;
+
+  setUpAll(() {
+    final data = jsonDecode(
+      File('assets/learning/v2/catalog.v2.snapshot.json').readAsStringSync(),
+    );
+    snapshot = LearningCatalogSnapshot.fromJson(
+      (data as Map<String, dynamic>).cast<String, Object?>(),
+    );
+  });
+
+  setUp(() async {
+    signedIn = false;
+    routes = [];
+    gateway = _Gateway(snapshot);
+    controller = LearningStudioController(gateway, () => signedIn);
+    await controller.load();
+  });
+
+  Future<void> start(
+    WidgetTester tester, {
+    String id = 'phishing_basics',
+    bool preview = true,
+    bool enabled = false,
+    bool classic = false,
+    bool studio = false,
+    double scale = 1,
+  }) async {
+    final mode = classic ? '?mode=classic' : preview ? '?mode=case' : '';
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(scale),
+            disableAnimations: true,
+          ),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: LearningStudioPage(
+            controller: controller,
+            byteLessonsEnabled: enabled,
+            initialLocation: studio ? '/learn$mode' : '/learn/lesson/$id$mode',
+            onNavigate: routes.add,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> solve(WidgetTester tester, List<String> ids) async {
+    for (final id in ids) {
+      await _tap(tester, 'case-choice-$id');
+      await _tap(tester, 'case-next');
+      expect(tester.takeException(), isNull);
+    }
+  }
+
+  testWidgets('default route stays on the original lesson', (tester) async {
+    await start(tester, preview: false);
+    expect(find.byKey(const Key('case-lesson')), findsNothing);
+    expect(find.byKey(const Key('closure-next')), findsOneWidget);
+  });
+
+  testWidgets('Byte is on the regular Learn and lesson URLs when enabled', (
+    tester,
+  ) async {
+    await start(tester, preview: false, enabled: true, studio: true);
+    expect(find.text('Byte’s Learning Studio'), findsOneWidget);
+    await _tap(tester, 'case-studio-primary');
+    expect(routes.last, '/learn/lesson/phishing_basics');
+    await start(tester, preview: false, enabled: true);
+    expect(find.text('Byte'), findsOneWidget);
+    expect(find.text('Pixel Park Rewards'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back to Learning Studio'));
+    expect(routes.last, '/learn');
+    await start(tester, preview: false, enabled: true, classic: true);
+    expect(find.byKey(const Key('closure-next')), findsOneWidget);
+    expect(find.byKey(const Key('case-lesson')), findsNothing);
+  });
+
+  testWidgets('studio opens a case and resumes its current step', (tester) async {
+    await start(tester, studio: true);
+    expect(find.text('Start learning'), findsOneWidget);
+    expect(find.text('Continue lesson'), findsNothing);
+    await _tap(tester, 'case-studio-primary');
+    expect(routes.last, '/learn/lesson/phishing_basics?mode=case');
+    await start(tester);
+    await solve(tester, ['c']);
+    await start(tester, studio: true);
+    expect(find.text('Continue lesson'), findsOneWidget);
+    await start(tester);
+    expect(find.text('How can Maya check the prize?'), findsOneWidget);
+    await solve(tester, ['b', 'a', 'service']);
+    await start(tester, studio: true);
+    expect(find.text('Start next lesson'), findsOneWidget);
+    expect(controller.casePositions, isEmpty);
+    await _tap(tester, 'case-studio-primary');
+    expect(routes.last, '/learn/lesson/social_engineering_basics?mode=case');
+    expect(gateway.events, isEmpty);
+  });
+
+  testWidgets('all lessons done offers practice', (tester) async {
+    controller.completedLessonIds.addAll(
+      snapshot.catalog.lessons.map((lesson) => lesson.lessonId),
+    );
+    await start(tester, studio: true);
+    expect(find.text('Practice with a game'), findsOneWidget);
+    await _tap(tester, 'case-studio-primary');
+    expect(routes.last, '/learn/games');
+  });
+
+  testWidgets('practice stays local and skips empty completion states', (
+    tester,
+  ) async {
+    await start(tester);
+    await _tap(tester, 'case-choice-b');
+    expect(find.textContaining('coins are the bait'), findsOneWidget);
+    expect(find.byKey(const Key('case-next')), findsNothing);
+    await solve(tester, ['c', 'b', 'a']);
+    expect(controller.answers, isEmpty);
+    await solve(tester, ['service']);
+    expect(controller.completedLessonIds, contains('phishing_basics'));
+    expect(gateway.events, isEmpty);
+    expect(find.textContaining('20 XP'), findsNothing);
+    await _tap(tester, 'case-forward');
+    expect(routes, ['/learn/lesson/social_engineering_basics?mode=case']);
+  });
+
+  testWidgets('one graded attempt, fresh practice after a miss, no repeat XP', (
+    tester,
+  ) async {
+    signedIn = true;
+    controller.accountStateChanged();
+    await start(tester);
+    await solve(tester, ['c', 'b', 'a']);
+    expect(gateway.events, isEmpty);
+    await _tap(tester, 'case-choice-reply');
+    expect(find.byKey(const Key('case-next')), findsNothing);
+    expect(controller.completedLessonIds, isEmpty);
+    await solve(tester, ['service']);
+    expect(find.text('Where would you check your seats?'), findsOneWidget);
+    await _tap(tester, 'case-choice-a');
+    expect(find.byKey(const Key('case-next')), findsNothing);
+    expect(controller.completedLessonIds, isEmpty);
+    await solve(tester, ['c']);
+    expect(gateway.events, [
+      'lesson_interaction_answered:phishing_basics_check:reply',
+      'lesson_completed:phishing_basics_summary:null',
+    ]);
+    await _tap(tester, 'case-replay');
+    await solve(tester, ['c', 'b', 'a', 'service']);
+    expect(find.text('Practice complete'), findsOneWidget);
+    expect(gateway.events, hasLength(2));
+  });
+
+  testWidgets('changing the account resets local steps', (tester) async {
+    await start(tester);
+    await solve(tester, ['c']);
+    expect(find.text('How can Maya check the prize?'), findsOneWidget);
+    signedIn = true;
+    controller.accountStateChanged();
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Tap the line'), findsOneWidget);
+    expect(gateway.events, isEmpty);
+  });
+
+  testWidgets('pressure case fits narrow screens with enlarged copy', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(640, 1800);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await start(tester, id: 'social_engineering_basics', scale: 2);
+    await solve(tester, ['b']);
+    expect(
+      find.text('Is it safe to reply now that the deadline is gone?'),
+      findsOneWidget,
+    );
+    expect(find.text('No. It still asks for your password.'), findsOneWidget);
+    await _tap(tester, 'case-choice-b');
+    expect(find.byKey(const Key('case-next')), findsNothing);
+    await solve(tester, ['a', 'b']);
+    await _tap(tester, 'case-choice-buy');
+    expect(find.byKey(const Key('case-next')), findsNothing);
+    await solve(tester, ['verify', 'a']);
+    expect(controller.completedLessonIds, contains('social_engineering_basics'));
+    expect(gateway.events, isEmpty);
+  });
+}
+
+Future<void> _tap(WidgetTester tester, String key) async {
+  final finder = find.byKey(Key(key));
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+class _Gateway implements LearningStudioGateway {
+  _Gateway(this.snapshot);
+  final LearningCatalogSnapshot snapshot;
+  final List<String> events = [];
+  List<LearningActivityProgress> stored = [];
+  @override
+  Future<LearningCatalogSnapshot> loadCatalog() async => snapshot;
+  @override
+  Future<LearningProgress> loadProgress() async =>
+      LearningProgress(totalXp: 0, activities: stored);
+  @override
+  Future<LearningProgress> recordEvent({
+    required String eventId,
+    required String eventKind,
+    required LearningLesson lesson,
+    required LearningComponent component,
+    String? selectedAnswerId,
+  }) async {
+    events.add('$eventKind:${component.componentId}:$selectedAnswerId');
+    return LearningProgress(
+      totalXp: 0,
+      activities: [
+        LearningActivityProgress(
+          activityId: lesson.lessonId,
+          contentVersion: lesson.version,
+          status: eventKind == 'lesson_completed' ? 'completed' : 'in_progress',
+          lastComponentId: component.componentId,
+          earnedPoints: 0,
+          availablePoints: 1,
+          xpAwarded: eventKind == 'lesson_completed' ? 20 : 0,
+        ),
+      ],
+    );
+  }
+}

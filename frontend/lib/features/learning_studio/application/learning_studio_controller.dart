@@ -30,6 +30,8 @@ final class LearningStudioController extends ChangeNotifier {
   final Set<String> completedLessonIds = <String>{};
   final Set<String> visitedLessonIds = <String>{};
   final Set<String> completedGameIds = <String>{};
+  // In-memory checkpoints only. No practice copy or guest answers are sent.
+  final Map<String, ({int step, bool review})> casePositions = {};
 
   LearningCatalog? get catalog => snapshot?.catalog;
   LearningGameCatalog? get gameCatalog => gameSnapshot?.catalog;
@@ -45,6 +47,7 @@ final class LearningStudioController extends ChangeNotifier {
     completedLessonIds.clear();
     visitedLessonIds.clear();
     completedGameIds.clear();
+    casePositions.clear();
     serverProgress = null;
     progressMessage = current
         ? 'Anonymous practice was not attached to this account.'
@@ -120,6 +123,7 @@ final class LearningStudioController extends ChangeNotifier {
   }
 
   Future<void> complete(LearningLesson lesson) async {
+    casePositions.remove(lesson.lessonId);
     completedLessonIds.add(lesson.lessonId);
     notifyListeners();
     if (!signedIn) {
