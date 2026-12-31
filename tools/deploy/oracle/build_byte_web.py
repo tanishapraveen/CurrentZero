@@ -3,6 +3,8 @@
 Run python tools/deploy/oracle/build_byte_web.py in the checkout containing the
 two approved local films. --check-only runs tests and compiles in a temporary
 directory without requiring the local films or producing a release archive.
+--proxy-output DIR builds only the browser client and matching icon font.
+The existing Oracle server continues to supply all content, videos and APIs.
 """
 
 import argparse
@@ -17,8 +19,9 @@ import tempfile
 
 FRONTEND = Path(__file__).resolve().parents[3] / "frontend"
 FILMS = Path("assets/history_lab/narrated")
+ORIGIN = "https://currentzero.144-24-18-73.sslip.io"
 FLAGS = (
-    "--dart-define=API_BASE_URL=https://currentzero.org",
+    f"--dart-define=API_BASE_URL={ORIGIN}",
     "--dart-define=ENABLE_ACCOUNT_SYSTEM=false",
     "--dart-define=ENABLE_V2_LEARNING_STUDIO=true",
     "--dart-define=ENABLE_BYTE_LESSONS=true",
@@ -42,11 +45,63 @@ def verify_films(folder):
             raise SystemExit(f"History Lab film differs from the approved version at {path}")
 
 
+def proxy_bundle(output, destination):
+    # The production proxy substitutes this exact quoted URL on every request.
+    # Apply the identical edit once so no serverless function is needed.
+    js = (output / "main.dart.js").read_text(encoding="utf-8")
+    literal = json.dumps(ORIGIN)
+    if js.count(literal) != 1:
+        raise SystemExit("Unexpected API base in compiled client. Check proxy compatibility.")
+    js = js.replace(literal, "window.location.origin")
+    if ORIGIN in js or "Maya" not in js or "Byte the Cyber Cat" not in js:
+        raise SystemExit("Unexpected guest bundle. Check Byte and the API base.")
+    public = destination / "public"
+    public.mkdir(parents=True, exist_ok=False)
+    (public / "main.dart.js").write_text(js, encoding="utf-8")
+    names = ["main.dart.js", "flutter_bootstrap.js", "assets/fonts/MaterialIcons-Regular.otf"]
+    if (output / "flutter_service_worker.js").is_file():
+        names.append("flutter_service_worker.js")
+    for name in names[1:]:
+        target = public / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(output / name, target)
+    # Keep the HTML, Flutter asset manifests, videos and API on the current host.
+    # Only the files emitted above are served directly by Vercel.
+    exceptions = "|".join(name.replace(".", r"\.") + "$" for name in names)
+    config = {
+        "framework": None, "outputDirectory": "public", "buildCommand": "npm run build",
+        "headers": [
+            {"source": "/:path*", "headers": [
+                {"key": "Cache-Control", "value": "private, no-store"},
+                {"key": "Vercel-CDN-Cache-Control", "value": "no-store"},
+                {"key": "x-vercel-enable-rewrite-caching", "value": "0"}
+            ]},
+            {"source": "/main.dart.js", "headers": [
+                {"key": "X-Content-Type-Options", "value": "nosniff"}
+            ]}
+        ],
+        "rewrites": [
+            {"source": "/api/currentzero-client", "destination": "/main.dart.js"},
+            {"source": f"/((?!{exceptions}|api/currentzero-client$).*)",
+             "destination": ORIGIN + "/$1"}
+        ]
+    }
+    package = {
+        "name": "currentzero-web-proxy", "version": "1.1.0", "private": True,
+        "scripts": {"build": "node --check public/main.dart.js && node --check public/flutter_bootstrap.js"}
+    }
+    for name, data in (("vercel.json", config), ("package.json", package)):
+        (destination / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    subprocess.run(["npm", "run", "build"], cwd=destination, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-only", action="store_true")
+    mode.add_argument("--proxy-output", type=Path)
     args = parser.parse_args()
-    if not args.check_only:
+    if not (args.check_only or args.proxy_output):
         verify_films(FRONTEND)
     flutter = shutil.which("flutter")
     if not flutter:
@@ -70,6 +125,10 @@ def main():
                 raise SystemExit(f"Missing build output {name}")
         if args.check_only:
             print("Checks complete. No release archive created.")
+            return
+        if args.proxy_output:
+            proxy_bundle(output, args.proxy_output.resolve())
+            print("Proxy bundle built. No videos or server files copied.")
             return
         verify_films(output / "assets")
         archive = Path(scratch) / "web.tar.gz"

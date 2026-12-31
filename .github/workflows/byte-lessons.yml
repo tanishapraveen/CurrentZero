@@ -18,4 +18,11 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 058e0af2c2b57e369d905a03ac9748b0ebf543c6
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - name: Analyze, test and compile guest web
-        run: python3 tools/deploy/oracle/build_byte_web.py --check-only
+        run: python3 tools/deploy/oracle/build_byte_web.py --proxy-output "$RUNNER_TEMP/currentzero-web-proxy"
+      - name: Save tested client for the existing proxy
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: CurrentZero-Byte
+          path: ${{ runner.temp }}/currentzero-web-proxy/
+          if-no-files-found: error
+          retention-days: 7
