@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../core/design_system/design_tokens.dart';
 import '../application/learning_studio_controller.dart';
-import '../domain/learning_studio_models.dart';
 import '../domain/foundation_draft.dart';
+import '../domain/learning_studio_models.dart';
 import 'byte_guide.dart';
+import 'case_plans.dart';
 import 'chapter_challenge.dart';
 import 'foundation_lab.dart';
-import 'case_plans.dart';
 
 /// Only the catalog check and lesson completion use the progress gateway.
 /// Once recorded, the first response is never overwritten by guided practice.
