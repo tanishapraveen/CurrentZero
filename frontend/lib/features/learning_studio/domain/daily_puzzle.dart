@@ -14,7 +14,7 @@ const puzzles = [
   MessagePuzzle('Parcel Express', [
     (text: 'Your delivery is on hold.', suspicious: false,
      why: 'Deliveries do get delayed. Which part asks you to do something risky?'),
-    (text: 'Pay a $0.30 fee', suspicious: true,
+    (text: r'Pay a $0.30 fee', suspicious: true,
      why: 'A tiny fee can be bait for your card details.'),
     (text: 'within 10 minutes.', suspicious: true,
      why: 'That countdown leaves little time to check the claim.'),
