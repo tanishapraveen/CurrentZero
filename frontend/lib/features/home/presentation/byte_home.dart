@@ -18,6 +18,7 @@ class ByteHome extends StatefulWidget {
     required this.onNavigate,
     required this.profile,
     required this.accountEnabled,
+    this.jumpToDaily = false,
     super.key,
   });
 
@@ -25,6 +26,7 @@ class ByteHome extends StatefulWidget {
   final ValueChanged<String> onNavigate;
   final Widget profile;
   final bool accountEnabled;
+  final bool jumpToDaily;
 
   @override
   State<ByteHome> createState() => _ByteHomeState();
@@ -42,6 +44,7 @@ class _ByteHomeState extends State<ByteHome> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _watchDay();
+      if (widget.jumpToDaily) _go('daily');
       if (widget.studio.signedIn) unawaited(widget.studio.load());
     });
   }
@@ -112,7 +115,7 @@ class _ByteHomeState extends State<ByteHome> with WidgetsBindingObserver {
               final name = next == null ? null : casePlans[next.lessonId]?.name ?? next.title;
               return Column(
                 children: [
-                  _Header(
+                  ByteHeader(
                     side: side,
                     onGo: _go,
                     profile: widget.profile,
@@ -196,9 +199,12 @@ class _ByteHomeState extends State<ByteHome> with WidgetsBindingObserver {
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header({required this.side, required this.onGo, required this.profile,
-    required this.compact, required this.dailyDone, required this.accounts});
+class ByteHeader extends StatelessWidget {
+  const ByteHeader({required this.side, required this.onGo, required this.profile,
+    required this.compact, required this.dailyDone, required this.accounts,
+    this.selected = '/', super.key});
+
+  final String selected;
 
   final double side;
   final ValueChanged<String> onGo;
@@ -259,11 +265,11 @@ class _Header extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 5),
                 child: Semantics(
-                  selected: entry.key == '/',
+                  selected: entry.key == selected,
                   child: TextButton(
                     onPressed: () => onGo(entry.key),
                     style: TextButton.styleFrom(
-                      foregroundColor: entry.key == '/' ? _blue : _soft,
+                      foregroundColor: entry.key == selected ? _blue : _soft,
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
                     ),
                     child: Text(entry.value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),

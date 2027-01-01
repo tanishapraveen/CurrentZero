@@ -135,17 +135,21 @@ class _LearningStudioPageState extends State<LearningStudioPage> {
     final lessonId = _identifierAfter('/learn/lesson/');
     final pathId = _identifierAfter('/learn/path/');
     final gameId = _identifierAfter('/learn/games/');
+    if (_useByte && (location == '/learn' ||
+        (pathId != null && catalog.path(pathId) != null))) {
+      return CaseStudio(
+        key: ValueKey((widget.controller, widget.controller.signedIn, pathId)),
+        catalog: catalog,
+        initialChapter: pathId,
+        controller: widget.controller,
+        onNavigate: _navigateWithByte,
+      );
+    }
     final content = switch ((location, lessonId, pathId, gameId)) {
       (_, final id?, _, _) => _lesson(catalog, id),
       (_, _, final id?, _) => _path(catalog, id),
       (_, _, _, final id?) => _game(id),
       ('/learn/games', _, _, _) => _games(),
-      ('/learn', _, _, _) when _useByte => CaseStudio(
-        key: ValueKey((widget.controller, widget.controller.signedIn)),
-        catalog: catalog,
-        controller: widget.controller,
-        onNavigate: _navigateWithByte,
-      ),
       _ => _home(catalog),
     };
     return Center(

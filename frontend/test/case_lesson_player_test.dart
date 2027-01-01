@@ -204,6 +204,88 @@ void main() {
     expect(controller.completedLessonIds, contains('social_engineering_basics'));
     expect(gateway.events, isEmpty);
   });
+  testWidgets('Three chapters expose 24 lessons and all three cases', (tester) async {
+    tester.view.physicalSize = const Size(1360, 940);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await start(tester, studio: true, enabled: true, preview: false);
+    await _tap(tester, 'edit-goal');
+    await _tap(tester, 'daily-goal-3');
+    expect(controller.goal, 3);
+    int count = 0;
+    for (final chapter in snapshot.catalog.paths) {
+      await _tap(tester, 'chapter-${chapter.wireId}');
+      for (final id in chapter.lessonIds) {
+        expect(find.byKey(Key('case-node-$id')), findsOneWidget);
+        count++;
+      }
+      await _tap(tester, 'trail-byte');
+      expect(find.text(snapshot.catalog.lesson(chapter.lessonIds.first)!.summary), findsOneWidget);
+      await _tap(tester, 'chapter-challenge');
+      final i = chapter.pathId.index;
+      const picks = [[1,2],[0,2],[0,1]];
+      const responses = [[2,1],[0,2],[1,0]];
+      await _tap(tester, 'evidence-${[0,1,2][i]}');
+      expect(find.byKey(const Key('challenge-next')),findsNothing);
+      for (final n in picks[i]) {
+        await _tap(tester, 'evidence-$n');
+      }
+      await _tap(tester, 'challenge-next');
+      await _tap(tester, 'action-${responses[i][1]}');
+      expect(controller.checkpoints, isNot(contains(chapter.pathId)));
+      for (final n in responses[i]) {
+        await _tap(tester, 'action-$n');
+      }
+      expect(find.text('Case closed!'),findsOneWidget);
+      expect(controller.checkpoints,contains(chapter.pathId));
+      await _tap(tester, 'challenge-next');
+      expect(tester.takeException(),isNull);
+    }
+    expect(count,24);
+    expect(controller.goalCount,3);
+    expect(controller.completedLessonIds,isEmpty);
+    expect(gateway.events,isEmpty);
+  });
+
+  testWidgets('Compact chapter chooser and goal work with large text', (tester) async {
+    tester.view.physicalSize = const Size(320, 780);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await start(tester, studio: true, scale: 2);
+    expect(tester.takeException(),isNull);
+    await _tap(tester, 'pick-chapter');
+    await _tap(tester, 'chapter-advanced');
+    expect(find.byKey(const Key('case-node-domain_structure')),findsOneWidget);
+    await _tap(tester, 'edit-goal');
+    await _tap(tester, 'daily-goal-1');
+    expect(controller.goal, 1);
+    expect(tester.takeException(), isNull);
+    await _tap(tester,'case-studio-primary');
+    expect(routes.last, '/learn/lesson/domain_structure');
+  });
+
+  test('Only unique activities count toward the goal and sign-out clears it', () async {
+    final one = snapshot.catalog.lessons[0];
+    final two = snapshot.catalog.lessons[1];
+    controller.visit(one);
+    controller.visit(two);
+    controller.visit(one);
+    expect(controller.continueLesson(),one);
+    controller.rememberPage(one,1);
+    expect(controller.lessonPages[one.lessonId],1);
+    await controller.complete(one);
+    expect(controller.continueLesson(),two);
+    expect(controller.lessonPages,isEmpty);
+    controller.solveCheckpoint(one.pathId);
+    controller.solveCheckpoint(one.pathId);
+    expect(controller.goalCount,2);
+    controller.refreshDay(DateTime.now().add(const Duration(days: 1)));
+    expect(controller.goalCount,0);
+    expect(controller.checkpoints,contains(one.pathId));
+    signedIn = true;
+    controller.accountStateChanged();
+    expect(controller.checkpoints,isEmpty);
+  });
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {

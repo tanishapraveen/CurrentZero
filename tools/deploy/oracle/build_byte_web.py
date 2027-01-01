@@ -59,7 +59,7 @@ def proxy_bundle(output, destination):
     public.mkdir(parents=True, exist_ok=False)
     (public / "main.dart.js").write_text(js, encoding="utf-8")
     names = ["main.dart.js", "flutter_bootstrap.js", "assets/fonts/MaterialIcons-Regular.otf"]
-    names.extend(["assets/assets/home/byte.webp", "assets/assets/home/activities.webp"])
+    names.extend(["assets/assets/home/chapters.webp", "assets/assets/home/byte.webp", "assets/assets/home/activities.webp"])
     if (output / "flutter_service_worker.js").is_file():
         names.append("flutter_service_worker.js")
     for name in names[1:]:

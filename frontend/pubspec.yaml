@@ -64,6 +64,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/home/chapters.webp
     - assets/home/byte.webp
     - assets/home/activities.webp
     - assets/learning/v2/catalog.v2.snapshot.json

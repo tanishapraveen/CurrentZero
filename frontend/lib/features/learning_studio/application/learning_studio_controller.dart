@@ -21,6 +21,40 @@ final class LearningStudioController extends ChangeNotifier {
   bool _lastSignedIn = false;
 
   final daily = DailyPuzzle();
+  final Set<LearningPathId> checkpoints = {};
+  final Map<String, int> lessonPages = {};
+  final Set<String> _today = {};
+  int _day = DailyPuzzle.dayNumber(DateTime.now());
+  int goal = 2;
+  int get goalCount => _today.length;
+
+  void setGoal(int target) {
+    if (target < 1 || target > 3 || target == goal) return;
+    goal = target;
+    notifyListeners();
+  }
+
+  void refreshDay(DateTime now) {
+    daily.newDay(now);
+    final day = DailyPuzzle.dayNumber(now);
+    if (day == _day) return;
+    _day = day;
+    _today.clear();
+    notifyListeners();
+  }
+
+  void solveCheckpoint(LearningPathId id) {
+    refreshDay(DateTime.now());
+    checkpoints.add(id);
+    _today.add('checkpoint-${id.name}');
+    notifyListeners();
+  }
+
+  void rememberPage(LearningLesson lesson, int page) {
+    if (!completedLessonIds.contains(lesson.lessonId)) {
+      lessonPages[lesson.lessonId] = page;
+    }
+  }
 
   @override
   void dispose() {
@@ -57,6 +91,10 @@ final class LearningStudioController extends ChangeNotifier {
     visitedLessonIds.clear();
     completedGameIds.clear();
     casePositions.clear();
+    lessonPages.clear();
+    checkpoints.clear();
+    _today.clear();
+    goal = 2;
     daily.newDay(DateTime.now(), reset: true);
     serverProgress = null;
     progressMessage = current
@@ -95,7 +133,10 @@ final class LearningStudioController extends ChangeNotifier {
 
   void visit(LearningLesson lesson) {
     // Deliberately memory-only. Merely opening a lesson is never sent.
-    if (visitedLessonIds.add(lesson.lessonId)) notifyListeners();
+    if (visitedLessonIds.lastOrNull == lesson.lessonId) return;
+    visitedLessonIds.remove(lesson.lessonId);
+    visitedLessonIds.add(lesson.lessonId);
+    notifyListeners();
   }
 
   void reveal(String componentId) {
@@ -133,6 +174,9 @@ final class LearningStudioController extends ChangeNotifier {
   }
 
   Future<void> complete(LearningLesson lesson) async {
+    refreshDay(DateTime.now());
+    _today.add(lesson.lessonId);
+    lessonPages.remove(lesson.lessonId);
     casePositions.remove(lesson.lessonId);
     completedLessonIds.add(lesson.lessonId);
     notifyListeners();
@@ -266,19 +310,19 @@ final class LearningStudioController extends ChangeNotifier {
   LearningLesson? continueLesson() {
     final catalog = this.catalog;
     if (catalog == null) return null;
+    for (final lessonId in visitedLessonIds.toList().reversed) {
+      if (completedLessonIds.contains(lessonId)) continue;
+      final lesson = catalog.lesson(lessonId);
+      if (lesson != null) return lesson;
+    }
     for (final activity
         in serverProgress?.activities ?? const <LearningActivityProgress>[]) {
-      if (activity.status == 'in_progress') {
+      if (activity.status == 'in_progress' && !completedLessonIds.contains(activity.activityId)) {
         final lesson = catalog.lesson(activity.activityId);
         if (lesson != null && lesson.version == activity.contentVersion) {
           return lesson;
         }
       }
-    }
-    for (final lessonId in visitedLessonIds.toList().reversed) {
-      if (completedLessonIds.contains(lessonId)) continue;
-      final lesson = catalog.lesson(lessonId);
-      if (lesson != null) return lesson;
     }
     return null;
   }

@@ -27,6 +27,13 @@ class StandardLessonPlayer extends StatefulWidget {
 }
 
 class _StandardLessonPlayerState extends State<StandardLessonPlayer> {
+  @override
+  void initState() {
+    super.initState();
+    final saved = widget.controller.lessonPages[widget.lesson.lessonId];
+    if (saved != null && saved < _total) _index = saved;
+  }
+
   var _index = 0;
   var _visualStoryComplete = false;
 
@@ -79,6 +86,7 @@ class _StandardLessonPlayerState extends State<StandardLessonPlayer> {
       return;
     }
     setState(() => _index -= 1);
+    widget.controller.rememberPage(widget.lesson, _index);
   }
 
   void _continue() {
@@ -88,6 +96,7 @@ class _StandardLessonPlayerState extends State<StandardLessonPlayer> {
       return;
     }
     setState(() => _index += 1);
+    widget.controller.rememberPage(widget.lesson, _index);
   }
 
   @override

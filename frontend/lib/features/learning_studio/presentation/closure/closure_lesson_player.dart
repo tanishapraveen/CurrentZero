@@ -46,6 +46,8 @@ class _ClosureLessonPlayerState extends State<ClosureLessonPlayer> {
   @override
   void initState() {
     super.initState();
+    final saved = widget.controller.lessonPages[widget.lesson.lessonId];
+    if (saved != null && saved <= _plan.chapters.length) _page = saved;
     _wasSignedIn = widget.controller.signedIn;
     widget.controller.addListener(_refresh);
   }
@@ -71,6 +73,7 @@ class _ClosureLessonPlayerState extends State<ClosureLessonPlayer> {
   }
 
   void _go(int page) {
+    widget.controller.rememberPage(widget.lesson, page);
     setState(() => _page = page);
     if (_scroll.hasClients) _scroll.jumpTo(0);
     WidgetsBinding.instance.addPostFrameCallback((_) {

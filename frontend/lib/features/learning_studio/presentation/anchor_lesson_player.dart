@@ -29,6 +29,13 @@ class AnchorLessonPlayer extends StatefulWidget {
 }
 
 class _AnchorLessonPlayerState extends State<AnchorLessonPlayer> {
+  @override
+  void initState() {
+    super.initState();
+    final saved = widget.controller.lessonPages[widget.lesson.lessonId];
+    if (saved != null && saved < _plan.stages.length) _stageIndex = saved;
+  }
+
   var _stageIndex = 0;
   var _finishing = false;
   final ScrollController _scrollController = ScrollController();
@@ -97,6 +104,7 @@ class _AnchorLessonPlayerState extends State<AnchorLessonPlayer> {
 
   void _showStage(int index) {
     setState(() => _stageIndex = index);
+    widget.controller.rememberPage(widget.lesson, _stageIndex);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) _scrollController.jumpTo(0);
     });

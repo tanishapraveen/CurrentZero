@@ -225,6 +225,7 @@ class _AppShellState extends State<AppShell> {
         learning != null) {
       return ByteHome(
         studio: learning,
+        jumpToDaily: Uri.tryParse(widget.routeName)?.queryParameters['daily'] == '1',
         onNavigate: (path) => unawaited(_navigateNamed(path)),
         accountEnabled: widget.accountSystemEnabled,
         profile: _ProfileMenu(
@@ -234,6 +235,41 @@ class _AppShellState extends State<AppShell> {
           onOpenAccount: () => _navigate(AppRoute.account),
           onOpenIntroduction: () => _navigate(AppRoute.introduction),
           onOpenPreferences: () => _navigate(AppRoute.preferences),
+        ),
+      );
+    }
+    if ((widget.route == AppRoute.learn || widget.route == AppRoute.learnPath) &&
+        const bool.fromEnvironment('ENABLE_BYTE_LESSONS') &&
+        widget.v2LearningStudioEnabled && learning != null &&
+        Uri.tryParse(widget.routeName)?.queryParameters['mode'] != 'classic') {
+      final width = MediaQuery.sizeOf(context).width;
+      final edge = width < 600 ? 18.0 : width < 900 ? 32.0 : 52.0;
+      final room = (width - edge * 2).clamp(0.0, 1152.0);
+      return Scaffold(
+        backgroundColor: const Color(0xff080e1b),
+        body: SafeArea(
+          child: Column(children: [
+            ListenableBuilder(
+              listenable: learning.daily,
+              builder: (context, _) => ByteHeader(
+                side: (width - room) / 2,
+                selected: '/learn',
+                compact: room < 895 * MediaQuery.textScalerOf(context).scale(16).clamp(16.0, 48.0) / 16,
+                dailyDone: learning.daily.dailyDone,
+                accounts: widget.accountSystemEnabled,
+                profile: _ProfileMenu(
+                  accountsEnabled: widget.accountSystemEnabled,
+                  controller: widget.accountController,
+                  compact: true,
+                  onOpenAccount: () => _navigate(AppRoute.account),
+                  onOpenIntroduction: () => _navigate(AppRoute.introduction),
+                  onOpenPreferences: () => _navigate(AppRoute.preferences),
+                ),
+                onGo: (path) => unawaited(_navigateNamed(path == 'daily' ? '/?daily=1' : path)),
+              ),
+            ),
+            Expanded(child: _bodyForRoute()),
+          ]),
         ),
       );
     }
