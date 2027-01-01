@@ -341,6 +341,17 @@ void main() {
     });
   }
 
+  testWidgets('Delivery can be checked without interacting with the link', (tester) async {
+    await start(tester,id:'safe_verification');
+    await _tap(tester,'lab-exit');
+    await _tap(tester,'lab-parcel');
+    await _tap(tester,'lab-orders');
+    expect(find.text('Arriving today · No payment due'),findsOneWidget);
+    expect(controller.goalCount,0);
+    await _tap(tester,'case-next');
+    expect(find.text('0 of 3 matched'),findsOneWidget);
+  });
+
   testWidgets('Match in progress survives leaving the lesson and guide', (tester) async {
     const id = 'mfa_basics';
     await start(tester,id:id);
@@ -396,6 +407,7 @@ void main() {
 
 Future<void> _tap(WidgetTester tester, String key) async {
   final finder = find.byKey(Key(key));
+  expect(finder,findsOneWidget,reason:'Expected $key in ${tester.widgetList<Text>(find.byType(Text)).map((w)=>w.data).join(" / ")}');
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
