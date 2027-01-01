@@ -1,7 +1,7 @@
-name: Check Byte lessons
+name: Package private Byte preview resources
 on:
   push:
-    branches: ['feat/byte-learning-studio']
+    branches: ['preview/byte-studio']
 permissions:
   contents: read
 jobs:
@@ -17,12 +17,24 @@ jobs:
           git clone --branch 3.44.8 --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 058e0af2c2b57e369d905a03ac9748b0ebf543c6
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - name: Analyze, test and compile guest web
-        run: python3 tools/deploy/oracle/build_byte_web.py --proxy-output "$RUNNER_TEMP/currentzero-web-proxy"
-      - name: Save tested client for the existing proxy
+      - name: Build the matching Flutter resources for the guest preview
+        working-directory: frontend
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build web --release --no-pub --no-web-resources-cdn --no-wasm-dry-run \
+            --dart-define=API_BASE_URL=https://currentzero.144-24-18-73.sslip.io \
+            --dart-define=ENABLE_ACCOUNT_SYSTEM=false --dart-define=ENABLE_V2_LEARNING_STUDIO=true \
+            --dart-define=ENABLE_BYTE_LESSONS=true --dart-define=ENABLE_INVESTIGATOR_V2=true \
+            --dart-define=ENABLE_SCREENSHOT_ANALYSIS=false
+          cd build/web
+          mkdir -p "$RUNNER_TEMP/byte-resources/canvaskit"
+          cp -r assets icons index.html flutter.js manifest.json favicon.png "$RUNNER_TEMP/byte-resources/"
+          cp -r canvaskit/canvaskit.js canvaskit/canvaskit.wasm canvaskit/chromium "$RUNNER_TEMP/byte-resources/canvaskit/"
+          find "$RUNNER_TEMP/byte-resources" -name '*.symbols' -delete
+      - name: Save matching static resources
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: CurrentZero-Byte
-          path: ${{ runner.temp }}/currentzero-web-proxy/
+          name: Byte-resources
+          path: ${{ runner.temp }}/byte-resources/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
