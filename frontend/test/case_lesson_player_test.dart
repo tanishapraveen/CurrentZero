@@ -290,6 +290,108 @@ void main() {
     controller.accountStateChanged();
     expect(controller.checkpoints,isEmpty);
   });
+  // Exercise the actual catalog and the same transition keys as the guest app.
+  const exercises = {
+    'risk_vs_confidence': [
+      'reveal-1 reveal-0', 'call', 'meter-0-1 meter-1-0 check', '>separate',
+    ],
+    'safe_verification':[
+      'link exit parcel orders',
+      'left-0 right-1 left-1 right-2 left-2 right-0', '>saved', '>school_directory',
+    ],
+    'password_account_security':[
+      'test key-1 key-2 key-0 retest',
+      'order-0 order-2 order-1 order-0', '>unique', '>email',
+    ],
+    'mfa_basics':[
+      'left-2 right-0 left-1 right-2 left-0 right-1',
+      'deny approve approve deny', '>private', '>deny',
+    ],
+    'personal_information_safety':[
+      'hide-0 preview hide-0 hide-1 hide-2 preview',
+      'submit inspect continue form directory forward report', '>name', '>known',
+    ],
+  };
+
+  Future<void> play(WidgetTester tester, List<String> steps) async {
+    for (final step in steps) {
+      for (final action in step.split(' ')) {
+        await _tap(tester,action.startsWith('>') ?
+          'case-choice-${action.substring(1)}' : 'lab-$action');
+        expect(tester.takeException(),isNull,reason:action);
+      }
+      await _tap(tester,'case-next');
+      expect(tester.takeException(),isNull,reason:step);
+    }
+  }
+
+  for (final entry in exercises.entries) {
+    testWidgets('Complete ${entry.key} without sending practice events', (tester) async {
+      tester.view.physicalSize = const Size(1320,870);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await start(tester,id:entry.key,enabled:true,preview:false);
+      await _tap(tester,'guide-open');
+      await _tap(tester,'guide-return');
+      await play(tester,entry.value);
+      expect(controller.completedLessonIds,contains(entry.key));
+      expect(controller.practiceDrafts,isEmpty);
+      expect(gateway.events,isEmpty);
+      expect(controller.goalCount,1);
+    });
+  }
+
+  testWidgets('Match in progress survives leaving the lesson and guide', (tester) async {
+    const id = 'mfa_basics';
+    await start(tester,id:id);
+    await _tap(tester,'lab-left-0');
+    await _tap(tester,'lab-right-1');
+    await _tap(tester,'lab-left-2');
+    await start(tester,studio:true);
+    await _tap(tester,'case-studio-primary');
+    expect(routes.last,'/learn/lesson/mfa_basics?mode=case');
+    await start(tester,id:id);
+    expect(find.text('1 of 3 matched'),findsOneWidget);
+    await _tap(tester,'guide-open');
+    await _tap(tester,'guide-return');
+    await _tap(tester,'lab-right-0');
+    expect(find.text('2 of 3 matched'),findsOneWidget);
+    await _tap(tester,'lab-left-1');
+    await _tap(tester,'lab-right-2');
+    await start(tester,studio:true);
+    await start(tester,id:id);
+    await _tap(tester,'case-next');
+    expect(find.byKey(const Key('lab-approve')),findsOneWidget);
+  });
+
+  testWidgets('Finish the chapter with a review and the school investigation', (tester) async {
+    const id='personal_information_safety';
+    controller.completedLessonIds.addAll(snapshot.catalog.paths.first.lessonIds.where((v)=>v!=id));
+    await start(tester,id:id);
+    await play(tester,exercises[id]!.take(3).toList());
+    await _tap(tester,'case-choice-form');
+    expect(controller.goalCount,0);
+    await solve(tester,['known','ask']);
+    expect(find.text('Try the chapter challenge'),findsOneWidget);
+    await _tap(tester,'case-forward');
+    for(final k in ['evidence-1','evidence-2','challenge-next','action-2','action-1','challenge-next']) {
+      await _tap(tester,k);
+    }
+    expect(controller.goalCount,2);
+    expect(routes.last,'/learn?mode=case');
+  });
+
+  testWidgets('Small phone with large text supports field edits and password recovery', (tester) async {
+    tester.view.physicalSize = const Size(320,830);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final id in ['password_account_security','personal_information_safety']) {
+      await start(tester,id:id,scale:1.5);
+      expect(tester.takeException(),isNull);
+      await play(tester,exercises[id]!);
+      expect(controller.completedLessonIds,contains(id));
+    }
+  });
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {

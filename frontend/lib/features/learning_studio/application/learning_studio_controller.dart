@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/learning_studio_api.dart';
 import '../domain/daily_puzzle.dart';
+import '../domain/foundation_draft.dart';
 import '../domain/learning_game_models.dart';
 import '../domain/learning_studio_models.dart';
 
@@ -73,6 +74,7 @@ final class LearningStudioController extends ChangeNotifier {
   final Set<String> completedLessonIds = <String>{};
   final Set<String> visitedLessonIds = <String>{};
   final Set<String> completedGameIds = <String>{};
+  final Map<String, FoundationDraft> practiceDrafts = {};
   // In-memory checkpoints only. No practice copy or guest answers are sent.
   final Map<String, ({int step, bool review})> casePositions = {};
 
@@ -91,6 +93,7 @@ final class LearningStudioController extends ChangeNotifier {
     visitedLessonIds.clear();
     completedGameIds.clear();
     casePositions.clear();
+    practiceDrafts.clear();
     lessonPages.clear();
     checkpoints.clear();
     _today.clear();
@@ -178,6 +181,7 @@ final class LearningStudioController extends ChangeNotifier {
     _today.add(lesson.lessonId);
     lessonPages.remove(lesson.lessonId);
     casePositions.remove(lesson.lessonId);
+    practiceDrafts.remove(lesson.lessonId);
     completedLessonIds.add(lesson.lessonId);
     notifyListeners();
     if (!signedIn) {

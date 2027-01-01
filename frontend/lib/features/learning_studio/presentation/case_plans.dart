@@ -2,6 +2,10 @@
 // and explanation always come from the current learning catalog.
 import '../domain/learning_studio_models.dart';
 
+part 'foundation_plans.dart';
+
+enum Lab { reveal, evidence, meters, delivery, sources, vault, recovery, factors, prompts, profile, club }
+
 typedef CaseChoice = ({String id, String label, String feedback});
 
 class CaseStep {
@@ -12,7 +16,15 @@ class CaseStep {
     required this.correct,
     this.message,
     this.compare = false,
-  });
+    this.teach,
+  }) : lab = null, success = null;
+
+  const CaseStep.lab(this.lab, this.question, this.teach, this.success)
+      : sender = '', message = null, compare = false, choices = const [], correct = 'done';
+
+  final Lab? lab;
+  final String? teach;
+  final String? success;
 
   final String sender;
   final String? message;
@@ -47,7 +59,7 @@ class CasePlan {
     return CaseStep(
       sender: 'Final check',
       message: component.string('question'),
-      question: 'What would you do?',
+      question: 'Try it on your own.',
       choices: [
         for (final option in options)
           (
@@ -64,6 +76,7 @@ class CasePlan {
 }
 
 const casePlans = <String, CasePlan>{
+  ..._foundations,
   'phishing_basics': CasePlan(
     name: 'Maya’s prize',
     skill: 'You spotted a password trap.',
@@ -74,6 +87,7 @@ const casePlans = <String, CasePlan>{
       CaseStep(
         sender: 'Pixel Park Rewards',
         question: 'Tap the line that puts Maya’s account at risk.',
+        teach: 'Phishing uses a believable story to trick you into sharing something valuable.',
         correct: 'c',
         choices: [
           (
@@ -107,21 +121,21 @@ const casePlans = <String, CasePlan>{
         choices: [
           (
             id: 'a',
-            label: 'Ask the sender for proof',
+            label: 'Ask for proof in the chat',
             feedback:
                 'The sender can make up an answer, too. Try a way to check '
                 'without them.',
           ),
           (
             id: 'b',
-            label: 'Open the game herself and check Rewards',
+            label: 'Open Pixel Park and check Rewards',
             feedback:
                 'Exactly. Maya can find a real prize without giving the '
                 'sender control over where she signs in.',
           ),
           (
             id: 'c',
-            label: 'Use the message link if the logo matches',
+            label: 'Use the link with the game logo',
             feedback:
                 'A copied logo can look real. Which option avoids the '
                 'sender’s link?',
@@ -203,6 +217,7 @@ const casePlans = <String, CasePlan>{
       CaseStep(
         sender: 'School support',
         question: 'Tap the words that try to rush you.',
+        teach: 'Social engineering uses emotions like fear or excitement to influence what you do.',
         correct: 'b',
         choices: [
           (

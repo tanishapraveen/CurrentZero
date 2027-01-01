@@ -13,6 +13,7 @@ import '../../features/home/presentation/byte_home.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/home/presentation/home_preview_page.dart';
 import '../../features/learning_studio/application/learning_studio_controller.dart';
+import '../../features/learning_studio/presentation/case_plans.dart';
 import '../../features/learning_studio/presentation/learning_studio_page.dart';
 import '../../features/message_analysis/data/message_analysis_api.dart';
 import '../../features/message_analysis/domain/message_models.dart';
@@ -237,6 +238,17 @@ class _AppShellState extends State<AppShell> {
           onOpenPreferences: () => _navigate(AppRoute.preferences),
         ),
       );
+    }
+    if (widget.route == AppRoute.learnLesson && widget.v2LearningStudioEnabled &&
+        learning != null && const bool.fromEnvironment('ENABLE_BYTE_LESSONS')) {
+      final uri = Uri.tryParse(widget.routeName);
+      if (uri != null && uri.queryParameters['mode'] != 'classic' &&
+          casePlans.containsKey(uri.pathSegments.lastOrNull)) {
+        return Scaffold(
+          backgroundColor: const Color(0xff080e1b),
+          body: SafeArea(child: _bodyForRoute()),
+        );
+      }
     }
     if ((widget.route == AppRoute.learn || widget.route == AppRoute.learnPath) &&
         const bool.fromEnvironment('ENABLE_BYTE_LESSONS') &&

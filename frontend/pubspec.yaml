@@ -64,6 +64,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/home/byte-moods.webp
     - assets/home/chapters.webp
     - assets/home/byte.webp
     - assets/home/activities.webp
