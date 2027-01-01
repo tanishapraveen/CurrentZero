@@ -131,7 +131,7 @@ class _CaseStudioState extends State<CaseStudio> with WidgetsBindingObserver {
     final path = current;
     final lessons = [
       for (final id in path.lessonIds)
-        if (widget.catalog.lesson(id) case final lesson?) lesson,
+        ?widget.catalog.lesson(id),
     ];
     final prior = resume;
     final continuing = prior != null && prior.pathId == path.pathId;
