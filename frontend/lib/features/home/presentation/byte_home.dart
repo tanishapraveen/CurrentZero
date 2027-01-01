@@ -116,7 +116,7 @@ class _ByteHomeState extends State<ByteHome> with WidgetsBindingObserver {
                     side: side,
                     onGo: _go,
                     profile: widget.profile,
-                    compact: room < 850 * scale,
+                    compact: room < 895 * math.max(1.0, scale),
                     dailyDone: studio.daily.dailyDone,
                     accounts: widget.accountEnabled,
                   ),
@@ -221,6 +221,26 @@ class _Header extends StatelessWidget {
       if (accounts) '/progress': 'Progress',
       if (accounts) '/history': 'History',
     };
+    final logo = InkWell(
+      onTap: () => onGo('/'),
+      borderRadius: BorderRadius.circular(12),
+      child: const SizedBox(
+        height: 48,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(children: [
+            Icon(Icons.verified_user_rounded, size: 35, color: _blue),
+            SizedBox(width: 9),
+            Text.rich(
+              TextSpan(text: 'Current', children: [
+                TextSpan(text: 'Zero', style: TextStyle(color: _blue)),
+              ]),
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 25, letterSpacing: -.9),
+            ),
+          ]),
+        ),
+      ),
+    );
     return Container(
       padding: EdgeInsets.symmetric(horizontal: side),
       height: compact ? 70 : 82,
@@ -230,30 +250,10 @@ class _Header extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Flexible(
-            flex: 10,
-            child: InkWell(
-              onTap: () => onGo('/'),
-              borderRadius: BorderRadius.circular(12),
-              child: const SizedBox(
-                height: 48,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(children: [
-                    Icon(Icons.verified_user_rounded, size: 35, color: _blue),
-                    SizedBox(width: 9),
-                    Text.rich(
-                      TextSpan(text: 'Current', children: [
-                        TextSpan(text: 'Zero', style: TextStyle(color: _blue)),
-                      ]),
-                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 25, letterSpacing: -.9),
-                    ),
-                  ]),
-                ),
-              ),
-            ),
+          Expanded(
+            flex: 2,
+            child: Align(alignment: Alignment.centerLeft, child: logo),
           ),
-          const Spacer(),
           if (!compact) ...[
             for (final entry in links.entries)
               Padding(

@@ -86,6 +86,22 @@ void main() {
     expect(paths, ['/analyze', '/learn', '/analyze', '/learn', '/learn/games']);
   });
 
+  testWidgets('Hints and the first selection keep every tap target in place', (tester) async {
+    await show(tester, 1360);
+    final clues = studio.daily.current.clues;
+    List<Rect> positions() => [
+      for (var i = 0; i < clues.length; i++)
+        tester.getRect(find.byKey(Key('clue-$i'))),
+    ];
+    final initial = positions();
+    for (final suspicious in [false, true]) {
+      final index = clues.indexWhere((c) => c.suspicious == suspicious);
+      studio.daily.choose(index);
+      await tester.pumpAndSettle();
+      expect(positions(), initial);
+    }
+  });
+
   testWidgets('Phone with large text can complete the challenge', (tester) async {
     await show(tester, 320, 2);
     final clues = studio.daily.current.clues;

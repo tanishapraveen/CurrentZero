@@ -55,6 +55,7 @@ class _Prompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final done = puzzle.solved;
     final last = puzzle.last;
+    const explanation = TextStyle(color: _soft, fontSize: 18, height: 1.42);
     final accent = done ? _mint : _gold;
     final feedback = done ? puzzle.current.takeaway
         : last == null ? 'Tap the two red flags in this message.'
@@ -85,7 +86,18 @@ class _Prompt extends StatelessWidget {
         const SizedBox(height: 12),
         Semantics(
           liveRegion: true,
-          child: Text(feedback, style: const TextStyle(color: _soft, fontSize: 18, height: 1.42)),
+          child: Stack(
+            alignment: AlignmentDirectional.centerStart,
+            children: [
+              // Reserve the height of each hint so a tap never shifts the next clue.
+              if (!done)
+                for (final clue in puzzle.current.clues)
+                  ExcludeSemantics(
+                    child: Opacity(opacity: 0, child: Text(clue.why, style: explanation)),
+                  ),
+              Text(feedback, style: explanation),
+            ],
+          ),
         ),
         const SizedBox(height: 21),
         if (done)
@@ -192,22 +204,32 @@ class _Message extends StatelessWidget {
         child: InkWell(
           key: Key('clue-$index'),
           onTap: puzzle.solved ? null : () => puzzle.choose(index),
-          hoverColor: const Color(0xffd5e5ff),
+          hoverColor: found ? Colors.transparent : const Color(0xffd5e5ff),
           focusColor: const Color(0xffb5d5ff),
           borderRadius: BorderRadius.circular(8),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 44),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
-            child: Text(
-              found ? '✓ ${clue.text}' : clue.text,
-              style: TextStyle(
-                color: color, fontSize: 18, height: 1.35,
-                fontWeight: found ? FontWeight.w700 : FontWeight.w500,
-                decoration: found ? TextDecoration.none : TextDecoration.underline,
-                decorationColor: const Color(0xff6986b6),
-                decorationStyle: TextDecorationStyle.dashed,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+                child: Text(
+                  clue.text,
+                  style: TextStyle(
+                    color: color, fontSize: 18, height: 1.35,
+                    fontWeight: FontWeight.w500,
+                    decoration: found ? TextDecoration.none : TextDecoration.underline,
+                    decorationColor: const Color(0xff6986b6),
+                    decorationStyle: TextDecorationStyle.dashed,
+                  ),
+                ),
               ),
-            ),
+              if (found)
+                Positioned(
+                  top: -4, right: -2,
+                  child: Icon(Icons.check_circle_rounded, size: 16, color: color),
+                ),
+            ],
           ),
         ),
       ),

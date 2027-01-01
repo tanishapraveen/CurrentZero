@@ -136,16 +136,16 @@ class _Blink extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 1448, size.height / 1086);
-    for (final eye in const [Offset(746, 520), Offset(944, 455)]) {
+    for (final eye in const [Offset(734, 543), Offset(953, 474)]) {
       canvas.save();
       canvas.translate(eye.dx, eye.dy);
       canvas.rotate(-.32);
-      final height = 96 * amount;
-      final paint = Paint()..color = const Color(0xff071832);
+      final height = 94 * amount;
+      final paint = Paint()..color = const Color(0xff05132b);
       for (final side in [-1, 1]) {
         canvas.drawRRect(
           RRect.fromRectAndRadius(
-            Rect.fromCenter(center: Offset(0, side * (93 - height / 2)), width: 112, height: height),
+            Rect.fromCenter(center: Offset(0, side * (98 - height / 2)), width: 102, height: height),
             const Radius.circular(15),
           ),
           paint,
