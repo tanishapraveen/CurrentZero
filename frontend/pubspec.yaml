@@ -64,6 +64,8 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/home/byte.webp
+    - assets/home/activities.webp
     - assets/learning/v2/catalog.v2.snapshot.json
     - assets/learning/v2/games.v1.snapshot.json
     - assets/history_lab/spike/

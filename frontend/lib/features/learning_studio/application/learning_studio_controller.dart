@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import '../data/learning_studio_api.dart';
+import '../domain/daily_puzzle.dart';
 import '../domain/learning_game_models.dart';
 import '../domain/learning_studio_models.dart';
 
@@ -18,6 +19,14 @@ final class LearningStudioController extends ChangeNotifier {
   final bool Function() _signedIn;
   final Random _random = Random.secure();
   bool _lastSignedIn = false;
+
+  final daily = DailyPuzzle();
+
+  @override
+  void dispose() {
+    daily.dispose();
+    super.dispose();
+  }
 
   LearningCatalogSnapshot? snapshot;
   LearningGameCatalogSnapshot? gameSnapshot;
@@ -48,6 +57,7 @@ final class LearningStudioController extends ChangeNotifier {
     visitedLessonIds.clear();
     completedGameIds.clear();
     casePositions.clear();
+    daily.newDay(DateTime.now(), reset: true);
     serverProgress = null;
     progressMessage = current
         ? 'Anonymous practice was not attached to this account.'

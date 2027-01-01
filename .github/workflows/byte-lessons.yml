@@ -1,7 +1,7 @@
 name: Check Byte lessons
 on:
   push:
-    branches: ['feat/byte-learning-studio']
+    branches: ['feat/byte-learning-studio', 'feat/byte-homepage']
 permissions:
   contents: read
 jobs:

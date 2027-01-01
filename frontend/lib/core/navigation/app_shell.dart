@@ -9,6 +9,7 @@ import '../../features/analysis_workspace/presentation/unified_analyze_page.dart
 import '../../features/education/data/education_api.dart';
 import '../../features/education/presentation/learn_page.dart';
 import '../../features/history_lab/presentation/history_lab_page.dart';
+import '../../features/home/presentation/byte_home.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/home/presentation/home_preview_page.dart';
 import '../../features/learning_studio/application/learning_studio_controller.dart';
@@ -35,6 +36,8 @@ import '../design_system/app_mark.dart';
 import '../design_system/design_tokens.dart';
 import '../preferences/presentation_preferences.dart';
 import 'app_route.dart';
+import 'preview_links.dart'
+    if (dart.library.js_interop) 'preview_links_web.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({
@@ -169,6 +172,11 @@ class _AppShellState extends State<AppShell> {
 
   Future<void> _navigate(AppRoute route, {Object? arguments}) async {
     if (route == widget.route) return;
+    if (!widget.route.isAnalyzerForm &&
+        route.isAnalyzerForm &&
+        openHostedTool(route.path)) {
+      return;
+    }
     if (widget.route.isAnalyzerForm && _hasMeaningfulUnsentInput) {
       if (!await _confirmDiscard()) return;
       if (!mounted) return;
@@ -190,6 +198,7 @@ class _AppShellState extends State<AppShell> {
       setState(() => _hasMeaningfulUnsentInput = false);
     }
     if (!mounted || routeName == widget.routeName) return;
+    if (routeName == '/learn/history' && openHostedTool(routeName)) return;
     if (widget.route.isAnalyzerForm) {
       await Navigator.of(context).pushReplacementNamed(routeName);
     } else {
@@ -205,6 +214,29 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    const useByte = bool.fromEnvironment(
+      'ENABLE_BYTE_HOME',
+      defaultValue: bool.fromEnvironment('ENABLE_BYTE_LESSONS'),
+    );
+    final learning = widget.learningStudioController;
+    if (widget.route == AppRoute.home &&
+        useByte &&
+        widget.v2LearningStudioEnabled &&
+        learning != null) {
+      return ByteHome(
+        studio: learning,
+        onNavigate: (path) => unawaited(_navigateNamed(path)),
+        accountEnabled: widget.accountSystemEnabled,
+        profile: _ProfileMenu(
+          accountsEnabled: widget.accountSystemEnabled,
+          controller: widget.accountController,
+          compact: true,
+          onOpenAccount: () => _navigate(AppRoute.account),
+          onOpenIntroduction: () => _navigate(AppRoute.introduction),
+          onOpenPreferences: () => _navigate(AppRoute.preferences),
+        ),
+      );
+    }
     if (widget.route == AppRoute.home && widget.homeRedesignPreviewEnabled) {
       return Scaffold(
         key: const Key('home-redesign-shell'),
