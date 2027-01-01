@@ -256,7 +256,22 @@ class _CaseStudioState extends State<CaseStudio> with WidgetsBindingObserver {
           if (wide) Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(flex: 67, child: course),
             const SizedBox(width: 28),
-            Expanded(flex: 33, child: aside),
+            // Only pin when every control fits. Short windows and larger
+            // text keep the ordinary scroll behavior so nothing is clipped.
+            Expanded(
+              flex: 33,
+              child: box.maxHeight < 665 * math.max(1.0, scale)
+                  ? aside
+                  : AnimatedBuilder(
+                      animation: _scroll,
+                      child: aside,
+                      builder: (context, child) => Transform.translate(
+                        offset: Offset(0, _scroll.hasClients
+                            ? math.max(0.0, _scroll.offset - 90) : 0),
+                        child: child,
+                      ),
+                    ),
+            ),
           ]) else ...[course, const SizedBox(height: 24), practice],
           if (studio.offline)
             const Text('Using offline lessons.', style: TextStyle(fontSize: 16, color: _muted)),
@@ -475,7 +490,7 @@ class _Goal extends StatelessWidget {
                 value: math.min(1.0, count / studio.goal), backgroundColor: const Color(0xff354258),
                 color: accent, strokeWidth: 3, strokeCap: StrokeCap.round,
               ),
-              Icon(met ? Icons.done_rounded : Icons.bolt_rounded, size: 19, color: accent),
+              Icon(met ? Icons.done_rounded : Icons.flag_rounded, size: 19, color: accent),
             ])),
             const SizedBox(width: 12),
             Flexible(child: Text(met ? 'Goal met · $count today' : 'Daily goal  $count / ${studio.goal}',

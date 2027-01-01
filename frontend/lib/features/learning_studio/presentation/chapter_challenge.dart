@@ -145,7 +145,7 @@ class _ChapterChallengeState extends State<ChapterChallenge> {
           side: BorderSide(color: selected || _miss == i ? accent : const Color(0xff3c5273))),
         child: InkWell(
           key: Key(clues ? 'evidence-$i' : 'action-$i'),
-          onTap: selected ? null : () => _tap(i),
+          onTap: selected || clues && _found.length == 2 ? null : () => _tap(i),
           borderRadius: BorderRadius.circular(14),
           child: Padding(
             padding: const EdgeInsets.all(14),
@@ -166,6 +166,9 @@ class _ChapterChallengeState extends State<ChapterChallenge> {
     final complete = _phase == 2;
     final investigate = _phase == 0;
     final showAction = complete || investigate && _found.length == 2;
+    final messages = investigate
+        ? data.evidence.map((e) => e.why)
+        : [...data.hints, 'First step done. What comes next?'];
     return Dialog(
       backgroundColor: const Color(0xff101b30),
       insetPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 24),
@@ -204,17 +207,21 @@ class _ChapterChallengeState extends State<ChapterChallenge> {
               ]),
               const SizedBox(height: 9),
               for (int i = 0; i < 3; i++) _option(i),
-              if (_hint case final hint?) ...[
-                const SizedBox(height: 12),
-                Semantics(liveRegion: true, child: Text(hint,
-                  style: _body.copyWith(color: _miss == null ? _mint : const Color(0xffffd47a)))),
-              ],
+              const SizedBox(height: 12),
+              // Size this slot using the actual font scale and available width.
+              Stack(alignment: AlignmentDirectional.centerStart, children: [
+                for (final message in messages)
+                  ExcludeSemantics(child: Opacity(opacity: 0, child: Text(message, style: _body))),
+                if (_hint case final hint?)
+                  Semantics(liveRegion: true, child: Text(hint,
+                    style: _body.copyWith(color: _miss == null ? _mint : const Color(0xffffd47a)))),
+              ]),
             ],
-            if (showAction) ...[
+            if (investigate || complete) ...[
               const SizedBox(height: 20),
               FilledButton(
-                key: const Key('challenge-next'),
-                onPressed: complete ? () => Navigator.pop(context,widget.canAdvance) : _next,
+                key: showAction ? const Key('challenge-next') : null,
+                onPressed: !showAction ? null : complete ? () => Navigator.pop(context,widget.canAdvance) : _next,
                 style: FilledButton.styleFrom(backgroundColor: widget.color,
                     foregroundColor: const Color(0xff080e1b), padding: const EdgeInsets.all(15)),
                 child: Text(complete ? widget.canAdvance ? 'Next chapter' : 'Back to the path' : 'Choose your response',

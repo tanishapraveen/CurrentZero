@@ -225,11 +225,15 @@ void main() {
       final i = chapter.pathId.index;
       const picks = [[1,2],[0,2],[0,1]];
       const responses = [[2,1],[0,2],[1,0]];
+      final firstChoice = find.byKey(const Key('evidence-0'));
+      final bounds = tester.getRect(firstChoice);
       await _tap(tester, 'evidence-${[0,1,2][i]}');
+      expect(tester.getRect(firstChoice), bounds);
       expect(find.byKey(const Key('challenge-next')),findsNothing);
       for (final n in picks[i]) {
         await _tap(tester, 'evidence-$n');
       }
+      expect(tester.getRect(firstChoice), bounds);
       await _tap(tester, 'challenge-next');
       await _tap(tester, 'action-${responses[i][1]}');
       expect(controller.checkpoints, isNot(contains(chapter.pathId)));
