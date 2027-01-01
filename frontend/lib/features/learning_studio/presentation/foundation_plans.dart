@@ -61,8 +61,8 @@ const _foundations = <String, CasePlan>{
       ),
     ],
     hints: {
-      'message_number': 'The sender chose that number. Where can you find one the school published?',
-      'reply': 'A reply stays in the same conversation. Leave it to find another route.',
+      'message': 'The sender chose where that button leads. How do you usually open the service?',
+      'reply': 'A reply sends your card details to an unverified sender. Check through a route you already use.',
     },
     review: CaseStep(
       sender:'Account notice',message:'We froze your account. Call the number below for help.',

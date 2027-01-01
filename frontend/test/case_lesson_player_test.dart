@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:security_analyzer_v1/features/learning_studio/application/learning_studio_controller.dart';
 import 'package:security_analyzer_v1/features/learning_studio/data/learning_studio_api.dart';
 import 'package:security_analyzer_v1/features/learning_studio/domain/learning_studio_models.dart';
+import 'package:security_analyzer_v1/features/learning_studio/presentation/case_plans.dart';
 import 'package:security_analyzer_v1/features/learning_studio/presentation/learning_studio_page.dart';
 
 void main() {
@@ -290,6 +291,21 @@ void main() {
     controller.accountStateChanged();
     expect(controller.checkpoints,isEmpty);
   });
+  test('Every Foundations check has feedback for its incorrect answers', () {
+    for (final id in snapshot.catalog.paths.first.lessonIds) {
+      final plan = casePlans[id]!;
+      final check = snapshot.catalog.lesson(id)!.components.singleWhere(
+        (part) => part.kind == LearningComponentKind.knowledgeCheck,
+      );
+      final choices = plan.check(check).choices;
+      expect(
+        plan.hints.keys,
+        unorderedEquals(choices.where((choice) => choice.id != check.correctAnswerId).map((c) => c.id)),
+        reason: id,
+      );
+    }
+  });
+
   // Exercise the actual catalog and the same transition keys as the guest app.
   const exercises = {
     'risk_vs_confidence': [
@@ -297,7 +313,7 @@ void main() {
     ],
     'safe_verification':[
       'link exit parcel orders',
-      'left-0 right-1 left-1 right-2 left-2 right-0', '>saved', '>school_directory',
+      'left-0 right-1 left-1 right-2 left-2 right-0', '>saved', '>saved',
     ],
     'password_account_security':[
       'test key-1 key-2 key-0 retest',
